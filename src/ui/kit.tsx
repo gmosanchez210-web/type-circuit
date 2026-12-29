@@ -1,7 +1,7 @@
 /** Shared pieces. Everything is laid out in 240x160 logical pixels. */
 import { memo, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
 import type { Card } from '../content/schema.ts';
-import { ctx, art, keywordsOf, paletteOf, typeOf } from './content.ts';
+import { ctx, art, isPlaceholder, keywordsOf, paletteOf, typeOf } from './content.ts';
 import { clip, layout, wrap, type FontName } from './font.ts';
 import { useKeys } from './input.ts';
 
@@ -105,7 +105,10 @@ export function MiniCard({ card, w = 18, h = 25, down, onClick, selected, target
   card?: Card; w?: number; h?: number; down?: boolean; onClick?(): void; selected?: boolean; target?: boolean; dim?: boolean; label?: string; children?: ReactNode;
 }) {
   const cls = `mini ${selected ? 'selected' : ''} ${target ? 'target' : ''} ${dim ? 'dim' : ''} ${onClick ? 'live' : ''}`;
-  const body = down || !card ? <CardBack w={w} h={h} /> : <><img src={art(card.artKey, card)} width={w} height={h} alt="" draggable={false} /><Frame card={card} w={w} h={h} /></>;
+  const body = down || !card ? <CardBack w={w} h={h} /> : <><img src={art(card.artKey, card)} width={w} height={h} alt="" draggable={false} />
+    {/* Generated critters all look alike when small, so energy shows its type until it has real art. */}
+    {card.kind === 'energy' && isPlaceholder(card.artKey) && <span className="energymark" style={{ background: paletteOf(card).dark }}><TypeGlyph type={card.types[0]} size={14} /></span>}
+    <Frame card={card} w={w} h={h} /></>;
   const name = label ?? (down || !card ? 'Face-down card' : card.name);
   return onClick
     ? <button type="button" className={cls} style={{ width: w, height: h }} onClick={onClick} aria-label={name}>{body}{children}</button>

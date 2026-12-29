@@ -95,7 +95,7 @@ npm run import -- cards.json --types types-map.json
 - If both sides win at once, the side meeting more win conditions wins; otherwise it is a draw and counts as neither a win nor a loss.
 
 ## Next steps for the art and content pass
-1. TODO(M7): Card art for the 40 slots and 2 leader portraits, added through the manifest.
+1. TODO(M7): Card art for the 40 slots and 2 leader portraits, added through the manifest. The generated portraits do not match the leaders' map sprites (tiles 14 and 15).
 2. TODO(M7): Extend `types.json` to the full type list, then run a real import and work through the report.
 3. TODO(M7): Ops the importer most needs: "if tails, this attack does nothing", optional "you may" triggers, basic-only `attachFromDiscard`, stadium text, switching the active creature.
 4. TODO(M8): Gyms 3 to 8. Each needs a gym, a leader deck and a dialogue entry; the doors are already on the map.

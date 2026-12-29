@@ -254,7 +254,7 @@ function Duel({ gymId, difficulty, initial, replay }: { gymId: string; difficult
       {overlay?.kind === 'pile' && <Pile title={overlay.p === 0 ? 'Your discard pile' : 'Rival discard pile'} cards={discardOf(overlay.p)} onView={view} onClose={() => setOverlay(null)} />}
       {showResult && (
         <Sheet title={s.winner === 0 ? 'You won' : s.winner === 1 ? 'You lost' : "It's a draw"}>
-          <Text width={130}>{`${s.winner === 'draw' ? 'Both sides fell at once.' : REASON[s.winReason!][s.winner!]} ${s.turn} turns.`}</Text>
+          <Text width={130}>{`${s.winner === 'draw' ? 'Both sides fell at once.' : REASON[s.winReason!][s.winner!]} ${s.turn} ${s.turn === 1 ? 'turn' : 'turns'}.`}</Text>
           <div style={{ height: 6 }} />
           <Menu items={[{ label: s.winner === 0 ? 'Open your booster' : 'Continue', run: () => app.go(next.current!) }, { label: 'Save replay', run: () => download(replay, gymId) }]} />
         </Sheet>

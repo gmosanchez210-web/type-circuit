@@ -23,13 +23,13 @@ function freshSave(): Save {
   };
 }
 
-/** Largest scale that keeps every logical pixel a whole number of device pixels. */
+/** Largest scale that keeps every logical pixel a whole number of device pixels. Touch screens fill the width instead. */
 function useScale() {
   const calc = () => {
     const pad = matchMedia('(pointer: coarse) and (orientation: portrait)').matches ? 190 : 0;
     const dpr = devicePixelRatio || 1;
     const raw = Math.min(innerWidth / 240, (innerHeight - pad) / 160);
-    return Math.max(1, Math.floor(raw * dpr) / dpr);
+    return Math.max(1, matchMedia('(pointer: coarse)').matches ? raw : Math.floor(raw * dpr) / dpr);
   };
   const [scale, set] = useState(calc);
   useLayoutEffect(() => {

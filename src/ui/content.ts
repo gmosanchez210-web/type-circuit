@@ -32,6 +32,9 @@ export const paletteOf = (card: Card) => {
 };
 export const art = (key: string, card?: Card): string => resolveArt(manifest, key, card && paletteOf(card)).src;
 
+/** True while a key still shows generated art. */
+export const isPlaceholder = (key: string) => resolveArt(manifest, key).placeholder;
+
 /** Keywords whose ops appear anywhere on the card, including nested effects. */
 export const keywordsOf = (card: Card): Keyword[] => {
   const text = JSON.stringify([card.attacks, card.abilities, card.effects]);

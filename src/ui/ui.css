@@ -39,6 +39,7 @@ button:disabled { cursor: default; } button:focus { outline: none; }
 .mini.selected { transform: translateY(-4px); } .mini.dim { filter: brightness(.62) saturate(.6); }
 .mini.selected::after, .mini.target::after { content: ''; position: absolute; inset: -1px; border: 1px solid var(--gold); pointer-events: none; }
 .mini.target::after { animation: blink 700ms steps(2, jump-none) infinite; } @keyframes blink { to { border-color: var(--kiln); } }
+.energymark { position: absolute; inset: 0; display: grid; place-items: center; }
 .big { position: relative; } .big .bar { position: absolute; left: 4px; right: 4px; padding: 2px 4px; display: flex; align-items: center; justify-content: space-between; min-height: 11px; }
 .cardtext { display: flex; flex-direction: column; gap: 4px; } .cardtext > div { display: flex; flex-direction: column; gap: 2px; }
 
