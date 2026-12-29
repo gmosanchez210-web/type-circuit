@@ -118,7 +118,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "first-firing",
     "number": "003",
     "artKey": "art:card:kilnarch"
@@ -266,7 +266,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "first-firing",
     "number": "007",
     "artKey": "art:card:masonback",
@@ -384,7 +384,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "first-firing",
     "number": "010",
     "artKey": "art:card:bellowyrm"
@@ -499,7 +499,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "first-firing",
     "number": "013",
     "artKey": "art:card:marshmonarch"
@@ -580,7 +580,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "first-firing",
     "number": "015",
     "artKey": "art:card:fogstag"
@@ -660,7 +660,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "first-firing",
     "number": "017",
     "artKey": "art:card:bogbastion",
@@ -772,7 +772,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "first-firing",
     "number": "020",
     "artKey": "art:card:loch-baron"
@@ -1415,7 +1415,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "first-firing",
     "number": "042",
     "artKey": "art:card:saggerhorn"
@@ -1732,7 +1732,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "root-and-rubble",
     "number": "003",
     "artKey": "art:card:boughmother"
@@ -1882,7 +1882,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "root-and-rubble",
     "number": "007",
     "artKey": "art:card:barkbarrow"
@@ -1965,7 +1965,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "root-and-rubble",
     "number": "009",
     "artKey": "art:card:nettlemane"
@@ -2143,7 +2143,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "root-and-rubble",
     "number": "014",
     "artKey": "art:card:old-rootstock"
@@ -2264,7 +2264,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "root-and-rubble",
     "number": "017",
     "artKey": "art:card:tormammoth"
@@ -2396,7 +2396,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "root-and-rubble",
     "number": "021",
     "artKey": "art:card:drillgrub"
@@ -2473,7 +2473,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "root-and-rubble",
     "number": "023",
     "artKey": "art:card:masonjay"
@@ -2652,7 +2652,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "root-and-rubble",
     "number": "028",
     "artKey": "art:card:the-overburden"
@@ -3041,7 +3041,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "live-wire",
     "number": "003",
     "artKey": "art:card:galvanox"
@@ -3120,7 +3120,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "live-wire",
     "number": "005",
     "artKey": "art:card:surgebear"
@@ -3276,7 +3276,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "live-wire",
     "number": "009",
     "artKey": "art:card:kilowattle"
@@ -3458,7 +3458,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "live-wire",
     "number": "014",
     "artKey": "art:card:main-breaker"
@@ -3578,7 +3578,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "live-wire",
     "number": "017",
     "artKey": "art:card:tapestriarch"
@@ -3717,7 +3717,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "live-wire",
     "number": "021",
     "artKey": "art:card:pileram"
@@ -3792,7 +3792,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "live-wire",
     "number": "023",
     "artKey": "art:card:tailorhound"
@@ -3969,7 +3969,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "live-wire",
     "number": "028",
     "artKey": "art:card:the-long-weaver"
@@ -4366,7 +4366,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "last-bell",
     "number": "003",
     "artKey": "art:card:campanarch"
@@ -4577,7 +4577,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "last-bell",
     "number": "009",
     "artKey": "art:card:bellwether"
@@ -4761,7 +4761,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "last-bell",
     "number": "014",
     "artKey": "art:card:old-midnight"
@@ -4885,7 +4885,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "holo",
     "setId": "last-bell",
     "number": "017",
     "artKey": "art:card:nocturnarch"
@@ -5016,7 +5016,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "last-bell",
     "number": "021",
     "artKey": "art:card:hushowl"
@@ -5091,7 +5091,7 @@
     "rules": [],
     "trainerType": null,
     "effects": [],
-    "rarity": "uncommon",
+    "rarity": "rare",
     "setId": "last-bell",
     "number": "023",
     "artKey": "art:card:barrowight"
@@ -5264,7 +5264,7 @@
     ],
     "trainerType": null,
     "effects": [],
-    "rarity": "rare",
+    "rarity": "ultra",
     "setId": "last-bell",
     "number": "028",
     "artKey": "art:card:the-unlit-king"
@@ -5551,5 +5551,384 @@
     "setId": "last-bell",
     "number": "038",
     "artKey": "art:card:lead-boots"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "vitrifawn",
+    "name": "Vitrifawn",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 110,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Clear Step",
+        "cost": ["kiln", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Prism Kick",
+        "cost": ["kiln", "plain", "plain"],
+        "damage": 70,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [
+      "As long as this creature is on your Bench, prevent all damage done to this creature by attacks (both yours and your opponent's)."
+    ],
+    "trainerType": null,
+    "effects": [
+      { "op": "tera_bench_immune" }
+    ],
+    "rarity": "holo",
+    "setId": "first-firing",
+    "number": "049",
+    "artKey": "art:card:vitrifawn"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "kilnarch-unbound",
+    "name": "Kilnarch Unbound",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Glazehog",
+    "hp": 230,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "White Heat",
+        "cost": ["kiln", "kiln", "kiln"],
+        "damage": 190,
+        "text": "Discard 2 Energy from this creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 2 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 4,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards.",
+      "When this creature evolves, your turn ends."
+    ],
+    "trainerType": null,
+    "effects": [
+      { "op": "mega_end_turn", "when": "evolve" }
+    ],
+    "rarity": "secret",
+    "setId": "first-firing",
+    "number": "050",
+    "artKey": "art:card:kilnarch-unbound"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rag-picker",
+    "name": "Rag Picker",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Put the top Item card of your discard pile on the bottom of your deck. Draw a card."
+    ],
+    "trainerType": "item",
+    "effects": [
+      { "op": "recycle_item", "count": 1 },
+      { "op": "draw", "count": 1 }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "051",
+    "artKey": "art:card:rag-picker"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "thornwright",
+    "name": "Thornwright",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Cut Back",
+        "cost": ["orchard", "plain"],
+        "damage": 30,
+        "text": "If your opponent's Active creature is an Evolution creature and is Knocked Out this turn, take 1 more Prize card.",
+        "effects": [
+          { "op": "prize_take_extra", "count": 1 }
+        ]
+      },
+      {
+        "name": "Hedge Wall",
+        "cost": ["orchard", "plain", "plain"],
+        "damage": 60,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "root-and-rubble",
+    "number": "038",
+    "artKey": "art:card:thornwright"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "the-keystone",
+    "name": "The Keystone",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "You can't have more than 1 Solo card in your deck. The creature this card is attached to gets +50 HP."
+    ],
+    "trainerType": "tool",
+    "effects": [
+      { "op": "ace_spec" },
+      {
+        "op": "tool",
+        "modifiers": [
+          { "stat": "maxHp", "amount": 50 }
+        ]
+      }
+    ],
+    "rarity": "secret",
+    "setId": "root-and-rubble",
+    "number": "039",
+    "artKey": "art:card:the-keystone"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "surveyors-mark",
+    "name": "Surveyors Mark",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "The attacks of the creature this card is attached to do 30 more damage to your opponent's Active creature if it is worth 2 or more Prize cards (before applying Weakness and Resistance)."
+    ],
+    "trainerType": "tool",
+    "effects": [
+      { "op": "tool_damage_bonus", "amount": 30, "vs": "grand" }
+    ],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "040",
+    "artKey": "art:card:surveyors-mark"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "swarmstitch",
+    "name": "Swarmstitch",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Many Hands",
+        "cost": ["loom", "plain"],
+        "damage": 10,
+        "damageText": "10+",
+        "text": "This attack does 20 more damage for each of your Benched creatures.",
+        "effects": [
+          { "op": "damage_per_bench", "amount": 20, "of": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "live-wire",
+    "number": "038",
+    "artKey": "art:card:swarmstitch"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "jackpotamus",
+    "name": "Jackpotamus",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 120,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Let It Ride",
+        "cost": ["dynamo", "plain"],
+        "damage": 0,
+        "damageText": "30x",
+        "text": "Flip a coin until you get tails. This attack does 30 damage for each heads.",
+        "effects": [
+          { "op": "coin_multi", "amount": 30 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "holo",
+    "setId": "live-wire",
+    "number": "039",
+    "artKey": "art:card:jackpotamus"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "master-fuse",
+    "name": "Master Fuse",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "You can't have more than 1 Solo card in your deck. Attach up to 3 Basic Energy cards from your discard pile to your Active creature."
+    ],
+    "trainerType": "item",
+    "effects": [
+      { "op": "ace_spec" },
+      {
+        "op": "attachFromDiscard",
+        "count": 3,
+        "basic": true,
+        "target": "active"
+      }
+    ],
+    "rarity": "secret",
+    "setId": "live-wire",
+    "number": "040",
+    "artKey": "art:card:master-fuse"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "last-call",
+    "name": "Last Call",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "You can play this card only if your opponent has 1 Prize card remaining. Shuffle your hand into your deck. Then, draw 4 cards. Draw 2 cards."
+    ],
+    "trainerType": "supporter",
+    "effects": [
+      { "op": "hand_reset", "draw": 4, "comebackPrizes": 1 },
+      { "op": "draw", "count": 2 }
+    ],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "039",
+    "artKey": "art:card:last-call"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "hush-order",
+    "name": "Hush Order",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "The attacks of all creatures do 10 less damage (before applying Weakness and Resistance)."
+    ],
+    "trainerType": "stadium",
+    "effects": [
+      { "op": "stadium_damage_mod", "amount": -10 }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "040",
+    "artKey": "art:card:hush-order"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "the-thirteenth-stroke",
+    "name": "The Thirteenth Stroke",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 160,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "One Too Many",
+        "cost": ["belfry", "belfry", "plain"],
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 20 more damage for each Benched creature (both yours and your opponent's).",
+        "effects": [
+          { "op": "damage_per_bench", "amount": 20, "of": "both" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards.",
+      "As long as this creature is on your Bench, prevent all damage done to this creature by attacks (both yours and your opponent's)."
+    ],
+    "trainerType": null,
+    "effects": [
+      { "op": "tera_bench_immune" }
+    ],
+    "rarity": "secret",
+    "setId": "last-bell",
+    "number": "041",
+    "artKey": "art:card:the-thirteenth-stroke"
   }
 ]

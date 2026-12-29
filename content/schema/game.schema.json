@@ -94,6 +94,33 @@
       ],
       "additionalProperties": false
     },
+    "bossScaling": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "min": {
+            "type": "string",
+            "enum": [
+              "easy",
+              "normal",
+              "hard"
+            ]
+          }
+        },
+        "required": [
+          "seals",
+          "min"
+        ],
+        "additionalProperties": false
+      }
+    },
     "starter": {
       "type": "object",
       "properties": {
@@ -189,6 +216,7 @@
     "playerName",
     "rival",
     "rules",
+    "bossScaling",
     "starter",
     "text"
   ],

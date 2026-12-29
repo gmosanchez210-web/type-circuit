@@ -1,6 +1,6 @@
 /** Scripted full duels played to a winner, plus replay and AI checks. */
 import { describe, expect, it } from 'vitest';
-import { decide, evaluate, type Difficulty } from './ai.ts';
+import { decide, evaluate, scaledDifficulty, type Difficulty } from './ai.ts';
 import { applyAction, createGame, expandDeck, legalActions } from './game.ts';
 import { hashState } from './hash.ts';
 import { newReplay, runReplay, type Replay } from './replay.ts';
@@ -112,6 +112,12 @@ describe('leader AI', () => {
     let now = s;
     while (now.phase !== 'over') { const r = applyAction(ctx, now, decide(ctx, now, 'hard')); now = r.state; if (now.turn > 5) break; }
     expect(now.winner).toBe(0);
+  });
+  it('never drops below the difficulty set for how many seals you hold', () => {
+    const steps = [{ seals: 0, min: 'easy' as const }, { seals: 3, min: 'normal' as const }, { seals: 6, min: 'hard' as const }];
+    expect([0, 3, 8].map((n) => scaledDifficulty('easy', n, steps))).toEqual(['easy', 'normal', 'hard']);
+    expect(scaledDifficulty('hard', 0, steps)).toBe('hard');
+    expect(scaledDifficulty('normal', 0, [{ seals: 2, min: 'hard' }])).toBe('normal');
   });
   it('judges finished duels', () => {
     const s = board(ctx);

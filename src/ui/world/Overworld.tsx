@@ -3,6 +3,7 @@ import { useApp } from '../app-context.tsx';
 import { art, game, gyms, overworld } from '../content.ts';
 import { Menu, Panel, Text } from '../kit.tsx';
 import { useKeys } from '../input.ts';
+import { Money } from '../shop/parts.tsx';
 import { Dialogue } from './Dialogue.tsx';
 import { Seal, Tiers } from './Seal.tsx';
 import { TileMap, type Place } from './TileMap.tsx';
@@ -15,7 +16,7 @@ export function Overworld() {
   const { save, update, go } = useApp();
   const [start] = useState<Place>(save.pos);
   const [mode, setMode] = useState<Mode>(() => {
-    const fresh = !save.badges.length && !save.record.wins && !save.record.losses
+    const fresh = !save.badges.length && !save.wins && !save.losses
       && save.pos.x === overworld.spawn.x && save.pos.y === overworld.spawn.y && !welcomed.has(save.seed);
     welcomed.add(save.seed);
     return fresh ? { is: 'say', lines: game.text.welcome } : { is: 'walk' };
@@ -27,7 +28,11 @@ export function Overworld() {
   const gymAt = (x: number, y: number) => { const d = doorAt(x, y); return d && gyms.find((g) => g.slot === d.slot); };
   const isOpen = (x: number, y: number) => gymAt(x, y)?.requires.every((id) => save.badges.includes(id)) ?? false;
 
+  const shopAt = (x: number, y: number) => overworld.shops.find((s) => s.x === x && s.y === y);
+
   const look = (x: number, y: number) => {
+    const stall = shopAt(x, y);
+    if (stall) return go({ name: 'shop', shopId: stall.shop, next: { name: 'overworld' } });
     const door = doorAt(x, y);
     if (door) return say(gymAt(x, y) ? game.text.locked : game.text.sealed);
     const sign = overworld.signs.find((s) => s.x === x && s.y === y);
@@ -41,7 +46,7 @@ export function Overworld() {
         label={game.title} rows={overworld.rows} start={start} active={mode.is === 'walk'}
         solid={(x, y) => !!doorAt(x, y) && !isOpen(x, y)}
         onInteract={look}
-        onBump={(x, y) => { if (doorAt(x, y)) look(x, y); }}
+        onBump={(x, y) => { if (doorAt(x, y) || shopAt(x, y)) look(x, y); }}
         onMenu={() => setMode({ is: 'menu' })}
         onStep={(at) => {
           const gym = gymAt(at.x, at.y);
@@ -67,8 +72,10 @@ export function Overworld() {
       {mode.is === 'say' && <Dialogue lines={mode.lines} onDone={walk} />}
       {mode.is === 'menu' && (
         <Panel style={{ position: 'absolute', right: 6, top: 6, width: 78, animation: 'settle var(--settle)' }}>
+          <div style={{ padding: '1px 0 5px 9px' }}><Money amount={save.money} /></div>
           <Menu onBack={walk} items={[
             { label: 'Deck', run: () => go({ name: 'deck', next: { name: 'overworld' } }) },
+            { label: 'Collection', run: () => go({ name: 'collection', next: { name: 'overworld' } }) },
             { label: 'Save', run: () => go({ name: 'save', next: { name: 'overworld' } }) },
             { label: 'Seals', run: () => setMode({ is: 'seals' }) },
             { label: 'Title', run: () => setMode({ is: 'quit' }) },
@@ -94,7 +101,7 @@ function Seals({ onClose }: { onClose(): void }) {
     <div className="overlay" onClick={onClose} role="dialog" aria-label="Seals">
       <Panel style={{ position: 'absolute', left: 8, top: 8, width: 224, height: 144 }}>
         <div className="row" style={{ justifyContent: 'space-between', marginBottom: 7 }}>
-          <Text>Seals</Text><Text font="tiny">{`${save.record.wins} won  ${save.record.losses} lost`}</Text>
+          <Text>Seals</Text><Text font="tiny">{`${save.wins} won  ${save.losses} lost`}</Text>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5px 6px' }}>
           {overworld.doors.map(({ slot }) => {

@@ -2,8 +2,8 @@
 
 Every seed card, printed in the importer's input format, imported, and compared with its real effects. Regenerate with `npm run audit:seed`.
 
-- Cards: 160. Fully mapped: 131. At least one manual text: 29
-- Texts with effects: 175. Mapped: 146. Manual: 29. Wrong: 0
+- Cards: 172. Fully mapped: 135. At least one manual text: 37
+- Texts with effects: 189. Mapped: 152. Manual: 37. Wrong: 0
 
 These cards all play correctly in the game. "Manual" means the importer would not recognise the same wording on a real card.
 
@@ -11,27 +11,33 @@ These cards all play correctly in the game. "Manual" means the importer would no
 
 | Keyword | Ops | Texts | Manual | Importer |
 |---|---|---|---|---|
-| Grounds | `stadium` | 7 | 7 | **Manual** |
+| Grounds | `stadium`, `stadium_damage_mod` | 8 | 8 | **Manual** |
 | Reflex | `triggeredAbility` | 6 | 6 | **Manual** |
-| Bounty | `prizeValue` | 2 | 2 | **Manual** |
-| Kit | `tool` | 4 | 2 | Partly manual |
+| Bounty | `prizeValue`, `prize_take_extra` | 3 | 3 | **Manual** |
+| Unbound | `mega_end_turn` | 1 | 1 | **Manual** |
+| Rally | `hand_reset` | 1 | 1 | **Manual** |
+| Recycle | `recycle_item` | 1 | 1 | **Manual** |
+| Kit | `tool`, `tool_damage_bonus` | 6 | 3 | Partly manual |
+| Crowd | `damage_per_bench` | 2 | 1 | Partly manual |
+| Solo | `ace_spec` | 2 | 1 | Partly manual |
 | Aura | `passiveAbility`, `noWeakness` | 10 | 4 | Partly manual |
-| Scout | `draw`, `searchDeck` | 27 | 8 | Partly manual |
-| Salvage | `attachFromDiscard` | 7 | 2 | Partly manual |
+| Salvage | `attachFromDiscard` | 8 | 3 | Partly manual |
+| Scout | `draw`, `searchDeck` | 29 | 10 | Partly manual |
 | (plain damage) | `damage` | 16 | 3 | Partly manual |
 | Routine | `oncePerTurnAbility` | 7 | 1 | Partly manual |
 | Brace | `shield` | 10 | 1 | Partly manual |
 | Afflict | `inflictStatus` | 21 | 1 | Partly manual |
-| Gamble | `coinFlip`, `flipUntilTails` | 22 | 1 | Partly manual |
+| Gamble | `coinFlip`, `flipUntilTails`, `coin_multi` | 23 | 1 | Partly manual |
 | Stoke | `damagePerEnergy` | 4 | 0 | Maps |
 | Grudge | `damagePerCounter` | 9 | 0 | Maps |
 | Whiff | `failAttack` | 5 | 0 | Maps |
-| Vent | `discardEnergy` | 10 | 0 | Maps |
+| Vent | `discardEnergy` | 11 | 0 | Maps |
 | Mend | `heal`, `cureStatuses` | 11 | 0 | Maps |
 | Skip Shot | `benchSnipe` | 9 | 0 | Maps |
 | Anchor | `retreatLock` | 9 | 0 | Maps |
 | Sidestep | `switchSelf` | 8 | 0 | Maps |
 | Summons | `gust` | 9 | 0 | Maps |
+| Glazed | `tera_bench_immune` | 2 | 0 | Maps |
 
 ## Every manual text
 
@@ -66,3 +72,11 @@ These cards all play correctly in the game. "Manual" means the importer would no
 | Evensong Tower | stadium | `stadium` | All Belfry creatures get +20 HP. |
 | Lights Out | stadium | `stadium` | The attacks of all Hollow creatures do 10 more damage (before applying Weakness and Resistance). |
 | Lead Boots | tool | `tool` | The creature this card is attached to takes 10 less damage from attacks (after applying Weakness and Resistance). The creature this card is attached to pays 1 more Energy to retreat. |
+| Kilnarch Unbound | card | `mega_end_turn` | Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards. When this creature evolves, your turn ends. |
+| Rag Picker | item | `recycle_item`, `draw` | Put the top Item card of your discard pile on the bottom of your deck. Draw a card. |
+| Thornwright | attack: Cut Back | `prize_take_extra` | If your opponent's Active creature is an Evolution creature and is Knocked Out this turn, take 1 more Prize card. |
+| Surveyors Mark | tool | `tool_damage_bonus` | The attacks of the creature this card is attached to do 30 more damage to your opponent's Active creature if it is worth 2 or more Prize cards (before applying Weakness and Resistance). |
+| Master Fuse | item | `ace_spec`, `attachFromDiscard` | You can't have more than 1 Solo card in your deck. Attach up to 3 Basic Energy cards from your discard pile to your Active creature. |
+| Last Call | supporter | `hand_reset`, `draw` | You can play this card only if your opponent has 1 Prize card remaining. Shuffle your hand into your deck. Then, draw 4 cards. Draw 2 cards. |
+| Hush Order | stadium | `stadium_damage_mod` | The attacks of all creatures do 10 less damage (before applying Weakness and Resistance). |
+| The Thirteenth Stroke | attack: One Too Many | `damage_per_bench` | This attack does 20 more damage for each Benched creature (both yours and your opponent's). |

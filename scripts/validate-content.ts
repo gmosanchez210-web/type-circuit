@@ -7,6 +7,7 @@ import { join, relative } from 'node:path';
 import { z } from 'zod';
 import * as S from '../src/content/schema.ts';
 import { isLocalArtPath } from '../src/art/resolve.ts';
+import { createEconomy } from '../src/economy/index.ts';
 import { createCtx, deckProblems, expandDeck, registry } from '../src/engine/index.ts';
 import { cardText, textDrift } from './card-text.ts';
 import { render } from './gen-schema.ts';
@@ -41,13 +42,14 @@ export function validate(root = '.') {
   const gyms = load('content/gyms.json', z.array(S.GymSchema));
   const dialogue = load('content/dialogue.json', z.array(S.DialogueSchema));
   const game = load('content/game.json', S.GameSchema);
+  const economy = load('content/economy.json', S.EconomySchema);
   const world = load('content/overworld.json', S.OverworldSchema);
   const manifest = load('public/art/manifest.json', S.ArtManifestSchema);
   for (const name of Object.keys(S.SCHEMAS) as (keyof typeof S.SCHEMAS)[]) {
     const p = join(root, `content/schema/${name}.schema.json`);
     if (!existsSync(p) || readFileSync(p, 'utf8') !== render(name)) err(`content/schema/${name}.schema.json is out of date. Run npm run schema.`);
   }
-  if (!types || !sets || !keywords || !decks || !gyms || !dialogue || !game || !world || !manifest || files.some((f) => !f.cards)) return { errors, warnings, summary: '' };
+  if (!types || !sets || !keywords || !decks || !gyms || !dialogue || !game || !economy || !world || !manifest || files.some((f) => !f.cards)) return { errors, warnings, summary: '' };
   const cards = files.flatMap((f) => f.cards!);
 
   // ---- Cross-references
@@ -102,10 +104,37 @@ export function validate(root = '.') {
   }
   if (uncovered.size) warn(`no keyword explains: ${[...uncovered].join(', ')}`);
 
-  const rarities = new Set(cards.map((c) => c.rarity));
-  for (const s of sets) for (const slot of s.booster) for (const r of Object.keys(slot)) {
-    if (!rarities.has(r) || !cards.some((c) => c.setId === s.id && c.rarity === r)) err(`set ${s.id}: booster rarity "${r}" has no cards`);
+  // ---- Economy
+  const have = (id: string) => cards.some((c) => c.id === id);
+  for (const c of cards.filter((x) => x.rarity !== null)) if (!economy.rarityValue[c.rarity!] && !economy.cardValue[c.id]) (files.some((f) => f.imported && f.cards!.includes(c)) ? warn : err)(`${c.id}: rarity "${c.rarity}" has no value in economy.json`);
+  Object.keys(economy.cardValue).forEach((id) => { if (!have(id)) err(`economy cardValue: unknown card "${id}"`); });
+  unique('packs', economy.packs.map((p) => p.id));
+  unique('shops', economy.shops.map((s) => s.id));
+  const eco = createEconomy(economy, cards, game.rules, ctx.review);
+  for (const p of economy.packs) {
+    const at = `pack ${p.id}`;
+    p.sets.forEach((id) => { if (!sets.some((s) => s.id === id)) err(`${at}: unknown set "${id}"`); });
+    const pool = (r: string) => cards.filter((c) => p.sets.includes(c.setId) && c.rarity === r);
+    let resale = 0;
+    for (const slot of p.slots) {
+      for (const [r, odds] of slot.pool === 'hit' ? Object.entries(p.hitOdds) : [[slot.pool, 1] as const]) {
+        const list = pool(r);
+        if (odds > 0 && list.length < (slot.pool === 'hit' ? 1 : slot.n)) err(`${at}: not enough ${r} cards for its slots`);
+        if (list.length) resale += slot.n * odds * economy.sell.normal * list.reduce((n, c) => n + eco.value(c.id), 0) / list.length;
+      }
+    }
+    if (resale >= p.price) err(`${at}: sells back for ${Math.round(resale)} on average, more than its price of ${p.price}`);
   }
+  for (const s of economy.shops) {
+    const at = `shop ${s.id}`;
+    if (!gyms.some((g) => g.id === s.gym)) err(`${at}: unknown gym "${s.gym}"`);
+    s.specialtyTypes.forEach((t) => type(at, t));
+    s.wants.forEach((id) => { if (!have(id)) err(`${at}: wants unknown card "${id}"`); });
+    s.packs.forEach((id) => { if (!economy.packs.some((p) => p.id === id)) err(`${at}: unknown pack "${id}"`); });
+    if (s.markup <= economy.sell.wanted) err(`${at}: markup ${s.markup} would let players resell singles for a profit`);
+    if (!world.shops.some((x) => x.shop === s.id)) err(`${at}: has no window on the map`);
+  }
+  for (const t of types.types) if (!t.wildcard && !economy.shops.some((s) => s.specialtyTypes.includes(t.id))) err(`economy: no shop sells ${t.id} energy`);
   const deck = (label: string, list: S.DeckEntry[]) => deckProblems(ctx, expandDeck(list)).forEach((m) => err(`${label}: ${m}`));
   decks.forEach((d) => deck(`deck ${d.id}`, d.cards));
   deck('starter deck', game.starter.deck);
@@ -142,7 +171,7 @@ export function validate(root = '.') {
   Object.values(world.legend).forEach((t) => artKeys.add(t.art));
   Object.values(world.player).forEach((k) => artKeys.add(k));
   artKeys.add('art:splash:title');
-  [world.shutDoor, game.rival.art, game.rival.sprite].forEach((k) => artKeys.add(k));
+  [world.shutDoor, game.rival.art, game.rival.sprite, ...economy.shops.map((s) => s.keeper.art)].forEach((k) => artKeys.add(k));
   map('overworld', world.rows);
   walkable('overworld spawn', world.rows, world.spawn);
   if (!reaches(world.rows, world.spawn, world.save)) err('overworld: save point cannot be reached');
@@ -155,6 +184,11 @@ export function validate(root = '.') {
     else if (!gym && !t.solid) err(`door ${d.slot} has no gym but its tile is open`);
     if (!reaches(world.rows, world.spawn, d)) err(`door ${d.slot} cannot be reached`);
   }
+  for (const s of world.shops) {
+    if (!economy.shops.some((x) => x.id === s.shop)) err(`shop window at (${s.x},${s.y}): unknown shop "${s.shop}"`);
+    if (!tileAt(world.rows, s.x, s.y)?.solid) err(`shop window at (${s.x},${s.y}) is not on a solid tile`);
+    if (!reaches(world.rows, world.spawn, s)) err(`shop window at (${s.x},${s.y}) cannot be reached`);
+  }
   for (const s of world.signs) if (!tileAt(world.rows, s.x, s.y)?.solid) err(`sign at (${s.x},${s.y}) is not on a sign tile`);
   for (const g of gyms) {
     const at = `gym ${g.id}`;
@@ -164,6 +198,7 @@ export function validate(root = '.') {
       if (!d) err(`${at}: unknown deck "${id}"`);
       else if (d.tier !== i + 1) err(`${at}: deck "${id}" is tier ${d.tier} but listed as number ${i + 1}`);
     });
+    g.challenges.forEach((id) => { const d = decks.find((x) => x.id === id); if (!d) err(`${at}: unknown challenge deck "${id}"`); else if (d.tier !== 0) err(`${at}: challenge deck "${id}" should be tier 0`); });
     const rivalSpot = { x: g.interior.leader.x - 2, y: g.interior.leader.y + 1 };
     walkable(`${at} rival`, g.interior.rows, rivalSpot);
     if (!dialogue.some((d) => d.id === g.dialogue)) err(`${at}: unknown dialogue "${g.dialogue}"`);
@@ -197,10 +232,10 @@ export function validate(root = '.') {
   const words = new Set([
     ...seed.map((c) => c.name),
     ...types.types.map((t) => t.name), ...gyms.flatMap((g) => [g.name, g.leader.name, g.badge.name]),
-    game.rival.name, ...dialogue.map((d) => d.speaker), ...decks.map((d) => d.name), ...sets.map((s) => s.name),
+    ...economy.shops.flatMap((s) => [s.name, s.keeper.name]), ...economy.packs.map((p) => p.name), game.rival.name, ...dialogue.map((d) => d.speaker), ...decks.map((d) => d.name), ...sets.map((s) => s.name),
   ]);
   // Attack names are often ordinary words, so they only count as whole string literals.
-  const ids = new Set([...seed.flatMap((c) => [...c.attacks, ...c.abilities].map((a) => a.name)), ...cards.map((c) => c.id), ...cards.map((c) => c.name), ...typeIds, ...gyms.map((g) => g.id), ...decks.map((d) => d.id), ...sets.map((s) => s.id)]);
+  const ids = new Set([...seed.flatMap((c) => [...c.attacks, ...c.abilities].map((a) => a.name)), ...cards.map((c) => c.id), ...cards.map((c) => c.name), ...typeIds, ...gyms.map((g) => g.id), ...decks.map((d) => d.id), ...sets.map((s) => s.id), ...economy.shops.map((s) => s.id)]);
   // Built from pieces so this file passes its own check.
   const franchise = new RegExp('pok' + '[eé]' + 'mon', 'i');
   const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -220,6 +255,10 @@ export function validate(root = '.') {
       if (hit) err(`firewall ${at}: content name "${hit[1]}" is hardcoded`);
       for (const [, , text] of line.matchAll(/(['"`])((?:(?!\1).)*)\1/g)) if (ids.has(text)) err(`firewall ${at}: content id or name "${text}" is hardcoded`);
       const from = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/.exec(line)?.[1];
+      if (from && rel.startsWith('src/economy/')) {
+        const target = from.startsWith('.') ? relative(root, join(f, '..', from)).replaceAll('\\', '/') : from;
+        if (target !== 'zod' && target !== 'src/content/schema.ts' && !/^src\/(engine|economy)\//.test(target)) err(`firewall ${at}: the economy may not import ${from}`);
+      }
       if (from && rel.startsWith('src/engine/')) {
         const target = from.startsWith('.') ? relative(root, join(f, '..', from)).replaceAll('\\', '/') : from;
         if (target !== 'zod' && target !== 'src/content/schema.ts' && !target.startsWith('src/engine/')) err(`firewall ${at}: the engine may not import ${from}`);

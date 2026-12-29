@@ -68,6 +68,11 @@ const RULES = [
   [['attack'], `This attack does (\\d+) (more )?damage for each damage counter on (this ${P}|${FOE})\\.`, (m) => ({
     effects: [{ op: 'damagePerCounter', amount: +m[1], of: m[3].startsWith('this') ? 'self' : 'defender' }], mode: m[2] ? 'plus' : 'times', amount: +m[1],
   })],
+  [['attack'], `This attack does (\\d+) (more )?damage for each of your (opponent's )?Benched ${P}\\.`, (m) => ({
+    effects: [{ op: 'damage_per_bench', amount: +m[1], of: m[3] ? 'opponent' : 'self' }], mode: m[2] ? 'plus' : 'times', amount: +m[1],
+  })],
+  [['trainer'], `Shuffle your hand into your deck\\. Then, draw ${N} cards\\.`, (m) => ({ effects: [{ op: 'hand_reset', draw: num(m[1]) }] })],
+  [['trainer', 'tool', 'stadium'], "You can't have more than 1 ACE SPEC card in your deck\\.", () => ({ effects: [{ op: 'ace_spec' }] })],
   [['attack'], 'This attack does (\\d+) more damage\\.', (m) => ({ effects: [{ op: 'damage', amount: +m[1] }], mode: 'plus' })],
   [['attack'], `This ${P} also does (\\d+) damage to itself\\.`, (m) => ({ effects: [{ op: 'damage', amount: +m[1], target: 'self' }] })],
   [['attack'], `This attack (also )?does (\\d+) damage to (\\d) of your opponent's Benched ${P}\\.(?: \\(Don't apply Weakness and Resistance for Benched ${P}\\.\\))?`, (m) => ({
@@ -142,6 +147,7 @@ export function mapText(text, where, type) {
 }
 
 const PRIZE_RULE = new RegExp(`^(?:[^:.]{1,30}: )?When (?:your|this) [^.,]+ is Knocked Out, your opponent takes ${N} Prize cards?\\.$`);
+const BENCH_RULE = new RegExp(`^(?:[^:.]{1,20}: )?As long as this ${P} is on your Bench, prevent all damage done to this ${P} by attacks \\(both yours and your opponent's\\)\\.$`);
 /** Restates turn rules the engine already enforces. Kept as text, needs no effect. */
 const BOILERPLATE = [
   /^You may play (?:any number of Item cards|only (?:1|one) Supporter card) during your turn(?: \(before your attack\))?\.$/,
@@ -229,6 +235,7 @@ export function importCard(src, { knownTypes, typeMap = {} }) {
   if (kind === 'pokemon') {
     let prizeRule = false;
     rules.forEach((r, i) => {
+      if (BENCH_RULE.test(tidy(r))) { cardFx.push({ op: 'tera_bench_immune' }); return; }
       const m = tidy(r).match(PRIZE_RULE);
       if (m && !prizeRule) { prizeRule = true; card.prizeValue = num(m[1]); } else cardFx.push(flag(r, `rules[${i}]`));
     });
@@ -244,7 +251,9 @@ export function importCard(src, { knownTypes, typeMap = {} }) {
   }
 
   if (kind === 'trainer') {
-    const found = new Set(subtypes.map((s) => TRAINERS[s]));
+    // The one-per-deck label carries no meaning beyond the printed rule, which must be there.
+    const solo = rules.some((r) => /^You can't have more than 1 ACE SPEC card in your deck\.$/.test(tidy(r)));
+    const found = new Set(subtypes.filter((s) => !(solo && s === 'ACE SPEC')).map((s) => TRAINERS[s]));
     // Older tools are printed as both Item and Tool.
     if (found.has('tool')) found.delete('item');
     const [type] = found;

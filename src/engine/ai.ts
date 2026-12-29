@@ -10,6 +10,12 @@ import { type HasRng, fork, next, shuffle } from './rng.ts';
 import type { Action, Creature, Ctx, GameState, PlayerId } from './types.ts';
 
 export type Difficulty = 'easy' | 'normal' | 'hard';
+/** Raises a deck's difficulty to the minimum for how many seals the player holds. Never lowers it. */
+export function scaledDifficulty(own: Difficulty, seals: number, steps: { seals: number; min: Difficulty }[]): Difficulty {
+  const order: Difficulty[] = ['easy', 'normal', 'hard'];
+  const floor = steps.filter((x) => seals >= x.seals).at(-1)?.min ?? own;
+  return order[Math.max(order.indexOf(own), order.indexOf(floor))];
+}
 interface Tuning { samples: number; noise: number; blunder: number; threat: number }
 const TUNING: Record<Difficulty, Tuning> = {
   /** Heuristic with heavy noise, and sometimes picks at random. */
@@ -27,6 +33,8 @@ function promise(a: Attack, c: Creature): number {
     else if (e.op === 'benchSnipe') n += Number(e.amount) * 0.6;
     else if (e.op === 'flipUntilTails') n += 30;
     else if (e.op === 'damagePerCounter') n += Number(e.amount) * (c.damage / 10);
+    else if (e.op === 'damage_per_bench') n += Number(e.amount) * 3;
+    else if (e.op === 'coin_multi') n += 30;
     else n += 8;
   }
   return n;

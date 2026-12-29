@@ -21,13 +21,14 @@
     "Y": { "art": "art:tile:33", "solid": true },
     "M": { "art": "art:tile:34", "solid": true },
     "N": { "art": "art:tile:35", "solid": true },
-    "U": { "art": "art:tile:36", "solid": true }
+    "U": { "art": "art:tile:36", "solid": true },
+    "G": { "art": "art:tile:37", "solid": true }
   },
   "rows": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
     "T............................T",
     "T..RRRR..RRRR....RRRR..RRRR..T",
-    "T..HDHH..HDHH....HDHH..HDHH..T",
+    "T..HDHG..HDHG....HDHG..HDHG..T",
     "T...p?....p?......p?....p?...T",
     "T.pppppppppppppppppppppppppp.T",
     "T.p...........pp...........p.T",
@@ -39,7 +40,7 @@
     "T.p.T.......S.pp?f...TT.f..p.T",
     "T.p....T......pp..f......T.p.T",
     "T.pRRRR..RRRR.pp.RRRR..RRRRp.T",
-    "T.pHDHH..HDHH.pp.HDHH..HDHHp.T",
+    "T.pHDHG..HDHG.pp.HDHG..HDHGp.T",
     "T.p.p?....p?..pp..p?....p?.p.T",
     "T.pppppppppppppppppppppppppp.T",
     "T....f.......................T",
@@ -66,6 +67,16 @@
     { "slot": 8, "x": 24, "y": 15 }
   ],
   "shutDoor": "art:tile:8",
+  "shops": [
+    { "shop": "ember-counter", "x": 6, "y": 3 },
+    { "shop": "lockside", "x": 12, "y": 3 },
+    { "shop": "root-cellar", "x": 20, "y": 3 },
+    { "shop": "the-weighbridge", "x": 26, "y": 3 },
+    { "shop": "fuse-box", "x": 6, "y": 15 },
+    { "shop": "the-remnant-table", "x": 12, "y": 15 },
+    { "shop": "bell-rope", "x": 20, "y": 15 },
+    { "shop": "lamp-and-ledger", "x": 26, "y": 15 }
+  ],
   "signs": [
     {
       "x": 5,

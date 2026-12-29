@@ -14,6 +14,11 @@
     "poisonDamage": 10,
     "burnDamage": 20
   },
+  "bossScaling": [
+    { "seals": 0, "min": "easy" },
+    { "seals": 3, "min": "normal" },
+    { "seals": 6, "min": "hard" }
+  ],
   "starter": {
     "name": "Traveler",
     "deck": [
@@ -58,7 +63,8 @@
     "welcome": [
       "Welcome to the Circuit. Eight halls, eight leaders, eight seals.",
       "Each leader has three decks. Beat the first for the seal. The other two are for bragging.",
-      "The terminal by the crossroads saves your game. Press B or Esc for the menu."
+      "The striped window beside each hall is a card shop. The terminal by the crossroads saves your game.",
+      "Press B or Esc for the menu."
     ]
   }
 }

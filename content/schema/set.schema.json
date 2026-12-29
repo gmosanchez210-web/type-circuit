@@ -10,26 +10,11 @@
     "name": {
       "type": "string",
       "minLength": 1
-    },
-    "booster": {
-      "minItems": 1,
-      "type": "array",
-      "items": {
-        "type": "object",
-        "propertyNames": {
-          "type": "string"
-        },
-        "additionalProperties": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        }
-      }
     }
   },
   "required": [
     "id",
-    "name",
-    "booster"
+    "name"
   ],
   "additionalProperties": false
 }

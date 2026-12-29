@@ -1,0 +1,67 @@
+.shop { position: absolute; inset: 0; background: #c9b98f linear-gradient(#0000 7px, #bfae82 7px) 0 0 / 8px 8px; }
+.shophead { position: absolute; inset: 0 0 auto; height: 38px; background: var(--ink); }
+.shophead > img { position: absolute; left: 2px; top: 2px; }
+.shopname { position: absolute; left: 41px; right: 5px; top: 2px; height: 10px; display: flex; align-items: center; justify-content: space-between; }
+.coinmark { flex: none; }
+.bark { position: absolute; left: 41px; right: 3px; top: 13px; height: 23px; padding: 2px 4px; background: var(--paper); }
+.bark::before { content: ''; position: absolute; left: -3px; top: 6px; width: 3px; height: 6px; background: var(--paper); clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+
+.shoptabs { position: absolute; left: 0; right: 0; top: 38px; height: 14px; padding: 0 3px; display: flex; gap: 2px; align-items: flex-end; background: var(--ink); }
+.shoptabs button { height: 13px; padding: 0 7px 1px; display: flex; align-items: center; background: #35465a; }
+.shoptabs button[aria-selected='true'] { background: #c9b98f; }
+.shoptabs .exit { margin-left: auto; background: none; padding: 0 3px; }
+.shoptabs button:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }
+.shopbody { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; animation: settle var(--settle); }
+
+.packs { position: absolute; inset: 4px; display: flex; gap: 5px; }
+.packrow { width: 102px; flex: none; display: flex; align-items: center; gap: 6px; padding: 3px; }
+.packrow .packpick:first-child { margin-left: auto; } .packrow .packpick:last-child { margin-right: auto; }
+.packpick { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 5px; transition: transform var(--snap); }
+.packpick .packart { filter: brightness(.72) saturate(.75); } .packpick.on .packart { filter: none; }
+.packpick.on { transform: translateY(-4px); }
+.packpick:focus-visible .packart { outline: 1px solid var(--gold); outline-offset: 1px; }
+.packart { position: relative; display: block; width: 44px; height: 72px; box-shadow: 0 0 0 1px var(--ink), 2px 3px 0 1px rgb(27 36 48 / .35); background: linear-gradient(135deg, var(--c) 0 50%, var(--d) 50%); }
+.packart i, .packart b { position: absolute; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #f4e3b0 0 1px, #b9a878 1px 2px); }
+.packart i { top: 0; box-shadow: 0 1px 0 var(--ink); } .packart b { bottom: 0; box-shadow: 0 -1px 0 var(--ink); }
+.packart em { position: absolute; left: 14px; top: 11px; width: 16px; height: 16px; border: 2px solid var(--gold); background: var(--paper); box-shadow: 0 0 0 1px var(--ink), inset 0 0 0 3px var(--paper), inset 0 0 0 6px var(--d); }
+.packart > span { position: absolute; left: 3px; right: 3px; top: 36px; min-height: 19px; padding: 2px 1px; display: grid; place-items: center; background: var(--paper); box-shadow: 0 0 0 1px var(--ink); }
+.packinfo { flex: 1; min-width: 0; padding: 5px 6px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); box-shadow: 0 0 0 1px var(--ink); }
+.odds { display: flex; flex-direction: column; gap: 2px; }
+.oddbar { flex: 1; height: 4px; background: #d8caa3; } .oddbar i { display: block; height: 100%; min-width: 1px; transition: width 220ms cubic-bezier(.2, .8, .3, 1); }
+.pity { display: flex; flex-direction: column; gap: 3px; padding: 2px; margin: 0 -2px; } .pity.due { background: #8b2036; }
+.pitybar { display: flex; gap: 1px; } .pitybar i { flex: 1; height: 5px; background: #d8caa3; } .pitybar .full { background: #c8860c; } .pitybar .goal { box-shadow: inset 0 0 0 1px #c8860c; }
+
+.singles { position: absolute; inset: 3px 4px; display: flex; flex-direction: column; justify-content: space-between; }
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.single { height: 39px; padding: 3px; display: flex; gap: 3px; align-items: center; text-align: left; background: #fbf5e3; box-shadow: inset 0 0 0 1px var(--ink); transition: transform var(--snap); }
+.single.sold { background: #d9cda8; } .single:active { transform: translateY(1px); }
+.shopline:focus-visible { outline: 1px solid var(--kiln); outline-offset: -1px; }
+.single:focus-visible, .wanted button:focus-visible { outline: 1px solid var(--kiln); outline-offset: 0; }
+/* Gold corner: the shop's specialty types. */
+.single.special { position: relative; } .single.special::after { content: ''; position: absolute; right: 1px; top: 1px; width: 6px; height: 6px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.bundles { display: flex; gap: 3px; }
+
+.ledger { position: absolute; inset: 0; }
+.wanted { position: absolute; left: 4px; top: 2px; right: 4px; height: 12px; display: flex; align-items: center; gap: 4px; }
+.wanted button { height: 11px; padding: 0 3px; display: flex; align-items: center; gap: 2px; background: #ddd0a6; box-shadow: inset 0 0 0 1px #8d8260; }
+.wanted button.has { background: #f3d56f; box-shadow: inset 0 0 0 1px var(--ink); }
+.lines { position: absolute; left: 4px; top: 16px; width: 152px; height: 88px; background: #fbf5e3; box-shadow: 0 0 0 1px var(--ink); }
+.shopline { width: 100%; height: 11px; padding: 0 3px; display: flex; align-items: center; gap: 3px; border-bottom: 1px solid #e4d9b6; }
+.shopline.hot { background: #f9e7a5; } .shopline.on { background: #e9c65a; } .shopline .dot { margin: 1px; }
+.pricecol { width: 23px; display: flex; justify-content: flex-start; }
+.side-panel { position: absolute; left: 160px; right: 4px; top: 16px; height: 88px; padding: 4px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); box-shadow: 0 0 0 1px var(--ink); }
+.pending { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 3px; }
+.quote { height: 56px; margin: 5px 0; padding: 3px 4px; display: flex; flex-direction: column; gap: 3px; background: #fbf5e3; box-shadow: inset 0 0 0 1px var(--shade); } .quote .row { flex: none; } .quote .hot { background: #f9e7a5; box-shadow: 0 0 0 1px #f9e7a5; }
+/* Mixed-case text carries its descender, so nudge it to sit level beside glyphs. */
+.shopline > .text, .shoptabs [role='tab'] .text { top: 1px; }
+
+/* The header is dark and talks, so messages sit at the bottom here. */
+.view:has(.shop) ~ .toasts { top: auto; bottom: 5px; } .view:has(.shop) ~ .toasts .toast { box-shadow: 0 0 0 1px var(--gold); }
+
+/* Collection */
+.album { position: absolute; left: 4px; right: 4px; top: 31px; bottom: 16px; background: #fbf5e3; box-shadow: 0 0 0 1px var(--ink); padding: 4px 5px; }
+.album h3 { margin: 0; display: flex; justify-content: space-between; align-items: center; padding: 2px 0 4px; }
+.album .grid { display: grid; grid-template-columns: repeat(10, 18px); justify-content: space-between; gap: 4px 0; padding-bottom: 7px; }
+.slotcard { display: flex; flex-direction: column; align-items: center; gap: 2px; } .slotcard:focus-visible > :first-child { outline: 1px solid var(--kiln); outline-offset: 1px; }
+.slotcard .none { filter: grayscale(1) brightness(1.12) contrast(.6); }
+.meter { height: 3px; background: #d8caa3; } .meter i { display: block; height: 100%; background: var(--gold); }

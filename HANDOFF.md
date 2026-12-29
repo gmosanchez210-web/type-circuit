@@ -1,6 +1,6 @@
 # HANDOFF
 
-`schemaVersion`: **1** for content and replays (`SCHEMA_VERSION` in `src/content/schema.ts`). Save data is separate, currently **3** (`src/ui/save.ts`).
+`schemaVersion`: **1** for content and replays (`SCHEMA_VERSION` in `src/content/schema.ts`). Save data is separate, currently **4** (`src/ui/save.ts`).
 
 ## Milestones
 | | Status |
@@ -13,6 +13,7 @@
 | M5 Screens | Done |
 | M6 Verification and docs | Done |
 | M7 Content pass: 160 cards in 4 sets, 8 types plus a wildcard, 25 ops, 20 keywords, 8 gyms, 24 leader decks, rival arc, seed import audit | Done |
+| M8 Economy: coins, packs with pity, 8 shops, orders, several decks, collection, 10 modern ops, 12 cards, 10 challenge decks | Done |
 
 ## Repo map
 | Path | What is there |
@@ -21,6 +22,7 @@
 | `content/schema/` | JSON Schemas generated from `src/content/schema.ts` (zod). Never edit by hand |
 | `src/engine/` | Pure rules engine. `game.ts` actions and legality, `steps.ts` turn flow, `queries.ts` stats and damage, `review.ts` blocks unknown cards, `ai.ts`, `replay.ts` |
 | `src/engine/effects/` | One file and one test per op, registered in `index.ts` |
+| `src/economy/` | Pure money, pack, shop and order rules. `economy.ts` functions, `state.ts` the save fields they own |
 | `src/art/` | Art key resolver and the placeholder generator |
 | `src/ui/` | React screens. `kit.tsx` has the card frame and shared parts, `font.ts` the two bitmap fonts |
 | `scripts/` | Importer, content check, replay tools, generators |
@@ -37,27 +39,27 @@ Ratios: card 63:88 (full card; the frame draws on top, so keep the top and botto
 The manifest is bundled at build time, so nothing is fetched at runtime. Dev hot-reloads it; a deployed site needs a rebuild.
 `artUrl` on imported cards only records the source. The game never loads it.
 
-### Placeholder slots still to fill (169)
-Leaders: `art:leader:1` to `art:leader:8`. Rival: `art:leader:9`
+### Placeholder slots still to fill (189)
+Leaders: `art:leader:1` to `art:leader:8`. Rival: `art:leader:9`. Shopkeepers: `art:leader:10` to `art:leader:17`
 
-Cards: one `art:card:<id>` for each of the 160 ids in `content/cards.json`. List them with `node -p "require('./content/cards.json').map(c=>c.artKey).join('\n')"`.
+Cards: one `art:card:<id>` for each of the 172 ids in `content/cards.json`. List them with `node -p "require('./content/cards.json').map(c=>c.artKey).join('\n')"`.
 
-Already mapped to generated SVG: `art:splash:title` and `art:tile:1` to `art:tile:36`.
+Already mapped to generated SVG: `art:splash:title` and `art:tile:1` to `art:tile:37`.
 
 ## Ops: implemented vs manual
 "Importer" says whether `import-tcg.mjs` can produce the op from card text.
 
 | Op | Keyword | Engine | Seed cards | Importer |
 |---|---|---|---|---|
-| `attachFromDiscard` | Salvage | Implemented | 7 | onto the creature itself. Not from a trainer |
+| `attachFromDiscard` | Salvage | Implemented | 8 | onto the creature itself. Not from a trainer |
 | `benchSnipe` | Skip Shot | Implemented | 9 | yes |
 | `coinFlip` | Gamble | Implemented | 19 | one flip, or N coins for damage. Not N coins for other effects |
 | `cureStatuses` | Mend | Implemented | 2 | yes |
 | `damage` |  | Implemented | 15 | "N more damage" on a flip, recoil. Not direct damage from abilities |
 | `damagePerCounter` | Grudge | Implemented | 9 | yes |
 | `damagePerEnergy` | Stoke | Implemented | 4 | yes |
-| `discardEnergy` | Vent | Implemented | 10 | yes |
-| `draw` | Scout | Implemented | 17 | yes |
+| `discardEnergy` | Vent | Implemented | 11 | yes |
+| `draw` | Scout | Implemented | 19 | yes |
 | `failAttack` | Whiff | Implemented | 5 | yes |
 | `flipUntilTails` | Gamble | Implemented | 3 | yes |
 | `gust` | Summons | Implemented | 9 | yes |
@@ -72,13 +74,23 @@ Already mapped to generated SVG: `art:splash:title` and `art:tile:1` to `art:til
 | `shield` | Brace | Implemented | 10 | attacks. Not trainers |
 | `stadium` | Grounds | Implemented | 7 | **no** |
 | `switchSelf` | Sidestep | Implemented | 8 | yes |
-| `tool` | Kit | Implemented | 4 | extra HP, extra attack damage. Not retreat or damage reduction |
+| `tool` | Kit | Implemented | 5 | extra HP, extra attack damage. Not retreat or damage reduction |
 | `triggeredAbility` | Reflex | Implemented | 6 | **no** |
+| `ace_spec` | Solo | Implemented | 2 | yes, from the "more than 1 ... in your deck" rule |
+| `coin_multi` | Gamble | Implemented | 1 | maps to `flipUntilTails`, same effect |
+| `damage_per_bench` | Crowd | Implemented | 2 | yes, for one side. Not "both" |
+| `hand_reset` | Rally | Implemented | 1 | plain form yes. The comeback condition is manual |
+| `mega_end_turn` | Unbound | Implemented | 1 | **no** |
+| `prize_take_extra` | Bounty | Implemented | 1 | **no** |
+| `recycle_item` | Recycle | Implemented | 1 | **no** |
+| `stadium_damage_mod` | Grounds | Implemented | 1 | **no** |
+| `tera_bench_immune` | Glazed | Implemented | 2 | yes |
+| `tool_damage_bonus` | Kit | Implemented | 1 | maps to `tool` without a condition. "Worth 2 or more" is manual |
 | `manual` | | **Blocks play** | 0 | Anything not recognised |
 
 A card with `manual`, an unknown op, bad params, or text without effect data cannot be played. The attempt shows a "needs review" toast and adds a log line saying why. `damage` has no keyword because it is plain damage.
 
-Measured with `npm run audit:seed`, which prints every seed card in the importer's input format, imports it and compares the effects. Results are in `seed-import-report.md`: 146 of 175 texts map, 29 fall to manual, none map wrongly. Fully manual keywords: Grounds, Reflex, Bounty.
+Measured with `npm run audit:seed`, which prints every seed card in the importer's input format, imports it and compares the effects. Results are in `seed-import-report.md`: 152 of 189 texts map, 37 fall to manual, none map wrongly. Fully manual keywords: Grounds, Reflex, Bounty, Unbound, Rally, Recycle.
 
 ## Importing cards
 ```
@@ -100,8 +112,57 @@ npm run import -- cards.json --types types-map.json
 - `kind: "pokemon"` is kept because the brief specifies it. It is a format literal in card JSON, spelled once in code. To rename it, change `CREATURE_KIND`, the importer and the card data.
 - Whoever goes first may attack on turn 1, since the brief lists no ban. Set `rules.firstTurnAttack` to `false` in `content/game.json` to change it.
 - Halls open in order, 1 to 8. Edit `requires` in `content/gyms.json`.
+- `mega_end_turn`: attacks already end the turn in this game, so the flag has a `when: "evolve"` mode that also ends the turn on evolving. The seed card uses it.
+- One-per-deck cards share one limit: a deck may hold 1 in total, not 1 of each.
+- Challenge decks (one per modern op, `challenges` in `gyms.json`) open with the hall's seal and are not part of the 1 to 3 ladder.
 - Each leader's deck 1 gives the seal. Deck 2 needs deck 1 beaten, deck 3 needs deck 2. AI difficulty belongs to the deck (`leaderDecks.json`).
 - If both sides win at once, the side meeting more win conditions wins; otherwise it is a draw and counts as neither a win nor a loss.
+
+## Economy
+Everything below lives in `content/economy.json`. No price, odd or payout is in code. `validate:content` rejects odds that do not add up to 1, packs that sell back for more than they cost, singles that can be flipped for profit, and rarities without a value.
+
+| Rule | Now | Field |
+|---|---|---|
+| Card value | common 10, uncommon 25, rare 60, holo 120, ultra 300, secret 600 | `rarityValue`, single cards in `cardValue` |
+| Shop pays | 40% of value, 70% if the shop wants it | `sell` |
+| Shop charges | value x markup (1.1 to 1.25) | `shops[].markup` |
+| Order desk | value x 1.5, paid up front, arrives after 1 more win | `shops[].orderMarkup`, `orderDelay` |
+| Energy | 10 for 30, always in stock for a shop's two types | `energyBundle` |
+| Pack | 100 coins: 3 commons, 1 uncommon, 1 hit | `packs[].price`, `slots` |
+| Hit odds | rare 60%, holo 27%, ultra 10%, secret 3% | `packs[].hitOdds` |
+| Pity | the 10th pack without an ultra or better is guaranteed one. Counted per pack type | `packs[].pityEvery` |
+| Shelf | 8 singles: 5 from the shop's types, 3 of anything. New after every win | `stock` |
+| Wanted cards | 3 per shop, 6x likelier if you own two or more | `stock.wantOwned`. The first shipment uses `shops[].wants` |
+
+| Payout | Coins |
+|---|---|
+| First win against any deck | 250 |
+| Rematch easy / normal / hard | 60 / 100 / 150 |
+| From win 3 in a row | +25% |
+| Starting money | 150 |
+
+- **Deck reserve:** selling never goes below the most copies any saved deck uses (4 at most, 1 for one-per-deck cards). Basic energy cannot be sold. "Sell all dupes" also keeps 2 of each (`keepCopies`).
+- **Orders** only list cards you have seen: owned, on a shelf you visited, or played against you.
+- **Pull log:** the save keeps the last 100 packs as `{ packId, rng, pity, cards }`. `verifyPull` re-opens one and compares. The Collection screen can download it.
+- **Leader difficulty** rises with seals held: `bossScaling` in `content/game.json` sets a minimum and never lowers a deck's own level.
+
+### Retune a pack
+One edit in `content/economy.json`. To make ultras twice as common, change that pack's odds and keep the total at 1:
+```json
+"hitOdds": { "rare": 0.5, "holo": 0.27, "ultra": 0.2, "secret": 0.03 }
+```
+Run `npm run check`. The shop screen shows the new odds by itself.
+
+### First hour: a 20-minute checklist
+1. New game. Walk to the striped window beside hall 1 and visit the shop. You have 150 coins.
+2. **Sell a dupe at a wanted shop:** on the Sell tab, the starter collection has 3 spare copies of this shop's first wanted card. Sell one at 70%.
+3. **Pack 1:** open one pack. Watch the hit slot and the pity bar.
+4. **Duel 1, beat gym 1:** beat the leader's first deck. You get the seal, 250 coins and a new shipment.
+5. **Pack 2:** use "Open a pack" on the result screen. Sell a dupe from the reveal.
+6. **Buy a single:** pick one from the new shelf that fits your deck, then add it in the deck editor.
+7. **Order a card:** on the Orders tab, order something the leader played against you.
+8. **Duel 2:** a rematch, or the leader's second deck. Your order arrives if you win.
+9. **Pack 3, then duel 3:** a third win in a row pays the streak bonus.
 
 ## Content rules
 - Card text is written from the effects by `scripts/card-text.ts`, and `validate:content` fails if a seed card's text and effects disagree. After changing effects, copy the expected text from the error message.
@@ -124,8 +185,8 @@ Win rate of a normal-level AI playing the unmodified starter deck, 40 duels each
 | 8 | 38% | 25% | 18% |
 
 ## Next steps
-1. TODO(M8): Card art for 160 slots, 8 leader portraits and the rival, added through the manifest. Generated portraits do not match the map sprites (tiles 14, 15, 24 to 30).
-2. TODO(M8): Teach the importer the manual phrases above, starting with stadiums and "when you play this to evolve" triggers. The second needs an optional ("you may") prompt in the engine first.
-3. TODO(M8): Faster collection growth. A win gives 3 cards, which is slow for tuning a deck against third decks.
-4. TODO(M9): Duels against the rival. She has a story but no deck.
-5. TODO(M9): More than one saved deck, a card shop, and sound.
+1. TODO(M9): Art for 172 cards, 8 leaders, the rival and 8 shopkeepers, added through the manifest. Generated portraits do not match the map sprites.
+2. TODO(M9): Teach the importer the manual phrases, starting with stadiums and "when you play this to evolve" triggers. The second needs an optional ("you may") prompt in the engine first.
+3. TODO(M9): Duels against the rival. She has a story but no deck.
+4. TODO(M9): Sound, starting with the pack tear, the hit reveal and coins.
+5. TODO(M9): Rename and copy saved decks.

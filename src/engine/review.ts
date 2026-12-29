@@ -25,6 +25,7 @@ export function reviewCard(card: Card): string[] {
   if (card.kind === 'trainer') {
     const where = card.trainerType === 'stadium' || card.trainerType === 'tool' ? card.trainerType : 'trainer';
     check(card.name, '', card.effects, where, true);
+    if (card.effects.length && card.effects.every((e) => e.op === 'ace_spec')) out.push(`${card.name}: text has no effect data`);
     if (!card.trainerType) out.push(`${card.name}: trainer type missing`);
   } else {
     check(card.name, '', card.effects, 'card');

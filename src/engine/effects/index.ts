@@ -25,10 +25,22 @@ import stadium from './stadium.ts';
 import switchSelf from './switchSelf.ts';
 import tool from './tool.ts';
 import triggeredAbility from './triggeredAbility.ts';
+import aceSpec from './ace_spec.ts';
+import coinMulti from './coin_multi.ts';
+import damagePerBench from './damage_per_bench.ts';
+import handReset from './hand_reset.ts';
+import megaEndTurn from './mega_end_turn.ts';
+import prizeTakeExtra from './prize_take_extra.ts';
+import recycleItem from './recycle_item.ts';
+import stadiumDamageMod from './stadium_damage_mod.ts';
+import teraBenchImmune from './tera_bench_immune.ts';
+import toolDamageBonus from './tool_damage_bonus.ts';
 
 export const registry: Record<string, EffectDef> = Object.fromEntries([
   attachFromDiscard, benchSnipe, coinFlip, cureStatuses, damage, damagePerEnergy, discardEnergy, draw,
   flipUntilTails, heal, inflictStatus, noWeakness, oncePerTurnAbility, passiveAbility, prizeValue,
   retreatLock, searchDeck, stadium, tool, triggeredAbility,
   damagePerCounter, failAttack, gust, shield, switchSelf,
+  aceSpec, coinMulti, damagePerBench, handReset, megaEndTurn,
+  prizeTakeExtra, recycleItem, stadiumDamageMod, teraBenchImmune, toolDamageBonus,
 ].map((d) => [d.name, d as EffectDef]));

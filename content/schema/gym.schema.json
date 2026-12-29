@@ -74,6 +74,13 @@
         "pattern": "^[a-z0-9][a-z0-9_.-]*$"
       }
     },
+    "challenges": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
     "dialogue": {
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_.-]*$"
@@ -170,6 +177,7 @@
     "badge",
     "requires",
     "decks",
+    "challenges",
     "dialogue",
     "setId",
     "interior"

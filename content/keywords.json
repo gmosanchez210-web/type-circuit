@@ -12,10 +12,16 @@
     "ops": ["damagePerCounter"]
   },
   {
+    "id": "crowd",
+    "name": "Crowd",
+    "text": "Hits harder for each Benched creature.",
+    "ops": ["damage_per_bench"]
+  },
+  {
     "id": "gamble",
     "name": "Gamble",
     "text": "The result depends on coin flips.",
-    "ops": ["coinFlip", "flipUntilTails"]
+    "ops": ["coinFlip", "flipUntilTails", "coin_multi"]
   },
   {
     "id": "whiff",
@@ -69,7 +75,7 @@
     "id": "bounty",
     "name": "Bounty",
     "text": "Changes how many Prize cards a Knock Out is worth.",
-    "ops": ["prizeValue"]
+    "ops": ["prizeValue", "prize_take_extra"]
   },
   {
     "id": "brace",
@@ -111,12 +117,42 @@
     "id": "grounds",
     "name": "Grounds",
     "text": "A stadium. Changes the rules for both sides.",
-    "ops": ["stadium"]
+    "ops": ["stadium", "stadium_damage_mod"]
   },
   {
     "id": "kit",
     "name": "Kit",
     "text": "A tool. Stays on the creature holding it.",
-    "ops": ["tool"]
+    "ops": ["tool", "tool_damage_bonus"]
+  },
+  {
+    "id": "solo",
+    "name": "Solo",
+    "text": "Only one Solo card fits in a deck.",
+    "ops": ["ace_spec"]
+  },
+  {
+    "id": "glazed",
+    "name": "Glazed",
+    "text": "Safe from attacks while on the Bench.",
+    "ops": ["tera_bench_immune"]
+  },
+  {
+    "id": "unbound",
+    "name": "Unbound",
+    "text": "Huge, but evolving into it ends your turn.",
+    "ops": ["mega_end_turn"]
+  },
+  {
+    "id": "rally",
+    "name": "Rally",
+    "text": "A comeback card for when the opponent is about to win.",
+    "ops": ["hand_reset"]
+  },
+  {
+    "id": "recycle",
+    "name": "Recycle",
+    "text": "Puts a used item back in the deck.",
+    "ops": ["recycle_item"]
   }
 ]

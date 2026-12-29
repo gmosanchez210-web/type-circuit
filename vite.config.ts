@@ -27,8 +27,8 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'scripts/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      include: ['src/engine/**/*.ts'],
-      exclude: ['src/engine/**/*.test.ts', 'src/engine/testkit.ts', 'src/engine/types.ts'],
+      include: ['src/engine/**/*.ts', 'src/economy/**/*.ts'],
+      exclude: ['src/engine/**/*.test.ts', 'src/economy/**/*.test.ts', 'src/economy/index.ts', 'src/engine/testkit.ts', 'src/engine/types.ts'],
       reporter: ['text-summary'],
       thresholds: { lines: 100, functions: 100, statements: 98, branches: 85 },
     },

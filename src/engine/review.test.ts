@@ -48,10 +48,13 @@ it('finds problems anywhere in a card', () => {
 it('every registered op has its own test file', () => {
   const files = readdirSync(new URL('./effects', import.meta.url));
   for (const op of Object.keys(registry)) expect(files).toContain(`${op}.test.ts`);
-  expect(Object.keys(registry)).toHaveLength(25);
+  expect(Object.keys(registry)).toHaveLength(35);
 });
 it('the queue refuses to skip an op that dodged review', () => {
   const s = board(ctx);
   s.queue = [{ t: 'fx', effect: { op: 'summonMoon' }, src: { player: 0, uid: null, card: 'dummy', kind: 'trainer' } }];
   expect(() => applyAction(ctx, s, { type: 'endTurn' })).toThrow('Unreviewed op');
+});
+it('flag ops change nothing when resolved: their effect lives in grants, deck checks or turn flow', () => {
+  for (const op of ['ace_spec', 'mega_end_turn', 'tera_bench_immune']) expect(registry[op].apply({} as never, {})).toBeUndefined();
 });

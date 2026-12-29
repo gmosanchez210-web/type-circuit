@@ -1,6 +1,6 @@
 /** What effects are allowed to do. Wraps the draft state so ops stay short and uniform. */
 import type { Card, Effect } from '../content/schema.ts';
-import { cardOf, find, inPlay, isWild, other, playable } from './queries.ts';
+import { benchImmune, cardOf, find, inPlay, isWild, other, playable } from './queries.ts';
 import { flip, shuffle } from './rng.ts';
 import type {
   CardInst, Creature, Ctx, Frame, GameState, LogEntry, Modifier, PlayerId, PlayerState, PromptKind, Src, Status,
@@ -75,6 +75,7 @@ export class Fx {
   /** Direct damage: no weakness, resistance or modifiers. */
   place(c: Creature | null, amount: number) {
     if (!c) return this.log('There is no target.');
+    if (this.src.kind === 'attack' && benchImmune(this.ctx, this.s, c, find(this.s, c.uid)!.p)) return this.log(`${this.name(c)} takes no damage on the bench.`);
     c.damage += amount;
     say(this.s, this.src.player, `${this.name(c)} takes ${amount}.`, 'hit');
   }

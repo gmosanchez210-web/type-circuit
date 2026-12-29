@@ -3,13 +3,14 @@ import { useApp, type Screen } from './app-context.tsx';
 import { game, gyms } from './content.ts';
 import { Menu, Panel, Text } from './kit.tsx';
 import { loadSave, SAVE_KEY } from './save.ts';
+import { Money } from './shop/parts.tsx';
 
 export function SaveScreen({ next }: { next: Screen }) {
   const { save, update, go, toast, resume } = useApp();
   const [stored, setStored] = useState(loadSave);
   const [erase, setErase] = useState(false);
-  const total = Object.values(save.collection).reduce((a, b) => a + b, 0);
-  const sum = (s: typeof save) => `${s.badges.length} of ${gyms.length} seals, ${s.record.wins} won, ${s.record.losses} lost`;
+  const total = Object.values(save.collection).reduce((n, c) => n + c.count, 0);
+  const sum = (s: typeof save) => `${s.badges.length} of ${gyms.length} seals, ${s.wins} won, ${s.losses} lost`;
 
   return (
     <div className="desk">
@@ -18,7 +19,7 @@ export function SaveScreen({ next }: { next: Screen }) {
         <div className="col" style={{ gap: 4, marginTop: 7 }}>
           <Text>{`Now: ${sum(save)}`}</Text>
           <Text color="#5b6b62">{stored.kind === 'ok' ? `Stored: ${sum(stored.save)}` : stored.kind === 'broken' ? 'Stored: unreadable save' : 'Stored: nothing yet'}</Text>
-          <div className="row gap">{gyms.map((g) => <i key={g.id} className="seal" style={{ background: save.badges.includes(g.id) ? g.badge.color : 'transparent' }} title={g.badge.name} />)}<Text font="tiny" color="#5b6b62">{`${total} cards owned`}</Text></div>
+          <div className="row gap">{gyms.map((g) => <i key={g.id} className="seal" style={{ background: save.badges.includes(g.id) ? g.badge.color : 'transparent' }} title={g.badge.name} />)}<Text font="tiny" color="#5b6b62">{`${total} cards owned`}</Text><span style={{ marginLeft: 'auto' }}><Money amount={save.money} /></span></div>
         </div>
       </Panel>
       <Panel style={{ position: 'absolute', left: 8, top: 84, width: 224, height: 68 }}>

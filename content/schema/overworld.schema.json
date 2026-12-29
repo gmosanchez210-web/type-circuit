@@ -138,6 +138,34 @@
       "type": "string",
       "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
     },
+    "shops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shop": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+          },
+          "x": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "y": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "shop",
+          "x",
+          "y"
+        ],
+        "additionalProperties": false
+      }
+    },
     "signs": {
       "type": "array",
       "items": {
@@ -174,6 +202,7 @@
     "player",
     "doors",
     "shutDoor",
+    "shops",
     "signs"
   ],
   "additionalProperties": false

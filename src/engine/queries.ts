@@ -18,6 +18,8 @@ export const find = (s: GameState, uid: number): { c: Creature; p: PlayerId } | 
 };
 
 export const isBasic = (card: Card) => card.kind === CREATURE_KIND && card.stage === 'basic';
+/** At most one of these fits in a deck. */
+export const isAce = (card: Card) => card.effects.some((e) => e.op === 'ace_spec');
 export const playable = (ctx: Ctx, cardId: string) => ctx.review[cardId].length === 0;
 export const isWild = (ctx: Ctx, type: string) => ctx.types.types.some((t) => t.id === type && t.wildcard);
 
@@ -63,6 +65,9 @@ export const maxHp = (ctx: Ctx, s: GameState, c: Creature, p: PlayerId) =>
 export const retreatCost = (ctx: Ctx, s: GameState, c: Creature, p: PlayerId) =>
   Math.max(0, cardOf(ctx, c).retreat + sum(modifiersFor(ctx, s, c, p), 'retreatCost'));
 
+export const benchImmune = (ctx: Ctx, s: GameState, c: Creature, p: PlayerId) =>
+  s.players[p].active !== c && has(modifiersFor(ctx, s, c, p), 'benchImmune');
+
 export const retreatLocked = (ctx: Ctx, s: GameState, c: Creature, p: PlayerId) =>
   has(modifiersFor(ctx, s, c, p), 'retreatLock');
 
@@ -92,7 +97,9 @@ export function attackDamage(
   const types = cardOf(ctx, atk.c).types;
   const target = cardOf(ctx, def.c);
   const defMods = modifiersFor(ctx, s, def.c, def.p);
-  let damage = base + sum(modifiersFor(ctx, s, atk.c, atk.p), 'damageDealt');
+  const grand = target.prizeValue > 1;
+  const atkMods = modifiersFor(ctx, s, atk.c, atk.p).filter((m) => m.stat !== 'damageDealt' || !m.vs || grand);
+  let damage = Math.max(0, base + sum(atkMods, 'damageDealt'));
   const w = weaknessOf(ctx, target);
   const r = resistanceOf(ctx, target);
   const weak = !!w && types.includes(w.type) && !has(defMods, 'noWeakness');

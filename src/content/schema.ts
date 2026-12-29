@@ -79,8 +79,6 @@ export const CardSchema = z.strictObject({
 export const SetSchema = z.strictObject({
   id: slug,
   name: z.string().min(1),
-  /** Booster recipe: one card per slot, rarity drawn by weight. */
-  booster: z.array(z.record(z.string(), z.number().positive())).min(1),
 });
 
 export const TypeChartSchema = z.strictObject({
@@ -103,7 +101,8 @@ export const KeywordSchema = z.strictObject({
 export const DeckEntrySchema = z.strictObject({ card: slug, count: z.number().int().positive() });
 
 export const LeaderDeckSchema = z.strictObject({
-  id: slug, name: z.string(), tier: z.number().int().min(1).max(3), difficulty: z.enum(['easy', 'normal', 'hard']), cards: z.array(DeckEntrySchema).min(1),
+  id: slug, name: z.string(), /** 1 to 3 on the hall's ladder. 0 = challenge deck. */
+  tier: z.number().int().min(0).max(3), difficulty: z.enum(['easy', 'normal', 'hard']), cards: z.array(DeckEntrySchema).min(1),
 });
 
 const TileSchema = z.strictObject({ art: artKey, solid: z.boolean() });
@@ -118,6 +117,8 @@ export const GymSchema = z.strictObject({
   requires: z.array(slug),
   /** Leader deck ids, weakest first. Beating one unlocks the next. */
   decks: z.array(slug).length(3),
+  /** Extra decks, open once the hall's seal is held. */
+  challenges: z.array(slug),
   dialogue: slug,
   setId: slug,
   interior: z.strictObject({ rows: z.array(z.string()).min(1), spawn: Point, leader: Point, exit: Point }),
@@ -148,6 +149,8 @@ export const GameSchema = z.strictObject({
   title: z.string(), tagline: z.string(), playerName: z.string(),
   rival: z.strictObject({ name: z.string(), art: artKey, sprite: artKey }),
   rules: RulesSchema,
+  /** Leaders play at least this well once you hold this many seals. Ascending. */
+  bossScaling: z.array(z.strictObject({ seals: z.number().int().min(0), min: z.enum(['easy', 'normal', 'hard']) })).min(1),
   starter: z.strictObject({ name: z.string(), deck: z.array(DeckEntrySchema), extras: z.array(DeckEntrySchema) }),
   text: z.strictObject({ sealed: z.string(), locked: z.string(), save: z.string(), welcome: Lines }),
 });
@@ -161,7 +164,58 @@ export const OverworldSchema = z.strictObject({
   doors: z.array(z.strictObject({ slot: z.number().int().min(1).max(8), x: z.number().int(), y: z.number().int() })).length(8),
   /** Drawn over a gym door that is still locked. */
   shutDoor: artKey,
+  /** Shop windows, used from the tile in front. */
+  shops: z.array(z.strictObject({ shop: slug, x: z.number().int(), y: z.number().int() })),
   signs: z.array(z.strictObject({ x: z.number().int(), y: z.number().int(), text: z.string() })),
+});
+
+const Odds = z.strictObject({ rare: z.number().min(0), holo: z.number().min(0), ultra: z.number().min(0), secret: z.number().min(0) })
+  .refine((o) => Math.abs(o.rare + o.holo + o.ultra + o.secret - 1) < 1e-9, 'hit odds must add up to 1')
+  .refine((o) => o.ultra + o.secret > 0, 'pity needs a chance of ultra or secret');
+const Coins = z.number().int().min(0);
+export const EconomySchema = z.strictObject({
+  startMoney: Coins,
+  /** Every price in the game comes from these. `cardValue` overrides single cards. */
+  rarityValue: z.record(z.string(), z.number().int().positive()),
+  cardValue: z.record(slug, z.number().int().positive()),
+  /** Share of a card's value a shop pays. */
+  sell: z.strictObject({ normal: z.number().min(0).max(1), wanted: z.number().min(0).max(1) }),
+  /** "Sell all dupes" keeps at least this many of each card. */
+  keepCopies: z.number().int().min(0),
+  energyBundle: z.strictObject({ count: z.number().int().positive(), price: Coins }),
+  /** Shipments until an order arrives. One shipment lands per duel won. */
+  orderDelay: z.number().int().positive(),
+  packs: z.array(z.strictObject({
+    id: slug, name: z.string(), sets: z.array(slug).min(1), price: Coins,
+    slots: z.array(z.strictObject({ n: z.number().int().positive(), pool: z.enum(['common', 'uncommon', 'hit']) })).min(1),
+    hitOdds: Odds,
+    /** This many packs in a row without an ultra or better cannot happen. */
+    pityEvery: z.number().int().positive(),
+    color, dark: color,
+  })).min(1),
+  stock: z.strictObject({
+    /** How many of a shop's cards match its specialty types. */
+    specialty: z.number().int().min(0),
+    /** How often each rarity shows up as a single. */
+    weights: z.record(z.string(), z.number().min(0)),
+    /** How much likelier a shop is to want a card you own two or more of. */
+    wantOwned: z.number().positive(),
+  }),
+  shops: z.array(z.strictObject({
+    id: slug, gym: slug, name: z.string(),
+    keeper: z.strictObject({ name: z.string(), art: artKey }),
+    specialtyTypes: z.array(slug).length(2),
+    /** Used for the first shipment. Later ones are picked from what you own. */
+    wants: z.array(slug).length(3),
+    stockSize: z.number().int().positive(),
+    markup: z.number().min(1), orderMarkup: z.number().min(1),
+    packs: z.array(slug).min(1),
+    barks: z.array(z.string().min(1).max(110)).length(6),
+  })).min(1),
+  payouts: z.strictObject({
+    firstClear: Coins, rematch: z.strictObject({ easy: Coins, normal: Coins, hard: Coins }),
+    streakAt: z.number().int().positive(), streakBonus: z.number().min(0),
+  }),
 });
 
 export const ArtManifestSchema = z.record(artKey, z.string());
@@ -170,7 +224,7 @@ export const ArtManifestSchema = z.record(artKey, z.string());
 export const SCHEMAS = {
   card: CardSchema, set: SetSchema, typeChart: TypeChartSchema, keyword: KeywordSchema,
   gym: GymSchema, leaderDeck: LeaderDeckSchema, dialogue: DialogueSchema,
-  game: GameSchema, overworld: OverworldSchema,
+  economy: EconomySchema, game: GameSchema, overworld: OverworldSchema,
 } as const;
 
 export type Effect = z.infer<typeof EffectSchema>;
@@ -184,6 +238,7 @@ export type DeckEntry = z.infer<typeof DeckEntrySchema>;
 export type LeaderDeck = z.infer<typeof LeaderDeckSchema>;
 export type Gym = z.infer<typeof GymSchema>;
 export type Dialogue = z.infer<typeof DialogueSchema>;
+export type EconomyData = z.infer<typeof EconomySchema>;
 export type Rules = z.infer<typeof RulesSchema>;
 export type Game = z.infer<typeof GameSchema>;
 export type Overworld = z.infer<typeof OverworldSchema>;

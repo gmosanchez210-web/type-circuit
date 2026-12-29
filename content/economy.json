@@ -1,0 +1,265 @@
+{
+  "startMoney": 150,
+  "rarityValue": {
+    "common": 10,
+    "uncommon": 25,
+    "rare": 60,
+    "holo": 120,
+    "ultra": 300,
+    "secret": 600
+  },
+  "cardValue": {
+    "quartermaster-odile": 20,
+    "seek-whistle": 15,
+    "courier-tam": 35,
+    "crook-and-line": 40,
+    "auctioneer-lorne": 80,
+    "gearling": 45
+  },
+  "sell": { "normal": 0.4, "wanted": 0.7 },
+  "keepCopies": 2,
+  "energyBundle": { "count": 10, "price": 30 },
+  "orderDelay": 1,
+  "packs": [
+    {
+      "id": "first-firing",
+      "name": "First Firing",
+      "sets": ["first-firing"],
+      "price": 100,
+      "slots": [
+        { "n": 3, "pool": "common" },
+        { "n": 1, "pool": "uncommon" },
+        { "n": 1, "pool": "hit" }
+      ],
+      "hitOdds": { "rare": 0.6, "holo": 0.27, "ultra": 0.1, "secret": 0.03 },
+      "pityEvery": 10,
+      "color": "#d8562f",
+      "dark": "#2e8c8f"
+    },
+    {
+      "id": "root-and-rubble",
+      "name": "Root and Rubble",
+      "sets": ["root-and-rubble"],
+      "price": 100,
+      "slots": [
+        { "n": 3, "pool": "common" },
+        { "n": 1, "pool": "uncommon" },
+        { "n": 1, "pool": "hit" }
+      ],
+      "hitOdds": { "rare": 0.6, "holo": 0.27, "ultra": 0.1, "secret": 0.03 },
+      "pityEvery": 10,
+      "color": "#7fa63d",
+      "dark": "#75869a"
+    },
+    {
+      "id": "live-wire",
+      "name": "Live Wire",
+      "sets": ["live-wire"],
+      "price": 100,
+      "slots": [
+        { "n": 3, "pool": "common" },
+        { "n": 1, "pool": "uncommon" },
+        { "n": 1, "pool": "hit" }
+      ],
+      "hitOdds": { "rare": 0.6, "holo": 0.27, "ultra": 0.1, "secret": 0.03 },
+      "pityEvery": 10,
+      "color": "#e6b422",
+      "dark": "#9a68c4"
+    },
+    {
+      "id": "last-bell",
+      "name": "Last Bell",
+      "sets": ["last-bell"],
+      "price": 100,
+      "slots": [
+        { "n": 3, "pool": "common" },
+        { "n": 1, "pool": "uncommon" },
+        { "n": 1, "pool": "hit" }
+      ],
+      "hitOdds": { "rare": 0.6, "holo": 0.27, "ultra": 0.1, "secret": 0.03 },
+      "pityEvery": 10,
+      "color": "#d07a92",
+      "dark": "#5a66b8"
+    }
+  ],
+  "stock": {
+    "specialty": 5,
+    "weights": {
+      "common": 4,
+      "uncommon": 5,
+      "rare": 3,
+      "holo": 1.5,
+      "ultra": 0.5,
+      "secret": 0.1
+    },
+    "wantOwned": 6
+  },
+  "shops": [
+    {
+      "id": "ember-counter",
+      "gym": "firing-floor",
+      "name": "Ember Counter",
+      "keeper": { "name": "Tess", "art": "art:leader:10" },
+      "specialtyTypes": ["kiln", "tarn"],
+      "wants": ["crocklet", "glazehog", "loose-change"],
+      "stockSize": 8,
+      "markup": 1.2,
+      "orderMarkup": 1.5,
+      "packs": ["first-firing"],
+      "barks": [
+        "Hands off the glass, it is still cooling.",
+        "Duplicates? Wonderful. Somebody always needs a third one.",
+        "Marl buys nothing. He says the fire provides.",
+        "Packs are on the left. Regret is on the right.",
+        "I priced that by weight. The weight of my feelings.",
+        "Win three in a row and tell them Tess sent you."
+      ]
+    },
+    {
+      "id": "lockside",
+      "gym": "sluice-hall",
+      "name": "Lockside",
+      "keeper": { "name": "Old Fen", "art": "art:leader:11" },
+      "specialtyTypes": ["tarn", "orchard"],
+      "wants": ["dewbit", "heronet", "bitter-tonic"],
+      "stockSize": 8,
+      "markup": 1.2,
+      "orderMarkup": 1.5,
+      "packs": ["first-firing", "root-and-rubble"],
+      "barks": [
+        "Mind the puddle. That one is load-bearing.",
+        "You are early. Or late. The water does not say.",
+        "I will have what you order on the next boat.",
+        "Sell me something damp.",
+        "Isolde counts her change twice. I respect that.",
+        "No refunds. The river took the last one."
+      ]
+    },
+    {
+      "id": "root-cellar",
+      "gym": "the-old-rows",
+      "name": "Root Cellar",
+      "keeper": { "name": "Bramwell", "art": "art:leader:12" },
+      "specialtyTypes": ["orchard", "quarry"],
+      "wants": ["pipkin", "nettlekit", "wickerbee"],
+      "stockSize": 8,
+      "markup": 1.15,
+      "orderMarkup": 1.5,
+      "packs": ["root-and-rubble"],
+      "barks": [
+        "Cool, dark and dry. Best way to keep a card.",
+        "Everything here was grown, dug up or traded for jam.",
+        "That one has a good root on it.",
+        "Hettie gets the first pick. You get the second.",
+        "Two of the same? Plant one with me.",
+        "Take your time. The turnips are not going anywhere."
+      ]
+    },
+    {
+      "id": "the-weighbridge",
+      "gym": "the-cut",
+      "name": "The Weighbridge",
+      "keeper": { "name": "Ottoline", "art": "art:leader:13" },
+      "specialtyTypes": ["quarry", "kiln"],
+      "wants": ["pebblet", "gritgrub", "brickmole"],
+      "stockSize": 8,
+      "markup": 1.15,
+      "orderMarkup": 1.5,
+      "packs": ["root-and-rubble", "first-firing"],
+      "barks": [
+        "Put it on the scale. No, the card.",
+        "Fair price, flat rate, firm handshake.",
+        "Dov came in once. We both stood there. Good day.",
+        "Heavy cards cost more. That is just science.",
+        "I do not haggle. I weigh.",
+        "Dust on the sleeve is free."
+      ]
+    },
+    {
+      "id": "fuse-box",
+      "gym": "the-powerhouse",
+      "name": "Fuse Box",
+      "keeper": { "name": "Zell", "art": "art:leader:14" },
+      "specialtyTypes": ["dynamo", "loom"],
+      "wants": ["fuselet", "staticub", "wattle"],
+      "stockSize": 8,
+      "markup": 1.25,
+      "orderMarkup": 1.5,
+      "packs": ["live-wire"],
+      "barks": [
+        "If the lights flicker, you are getting a deal.",
+        "Ten packs? TEN? Say it louder for the back row!",
+        "Every pack is a coin flip with better wrapping.",
+        "Do not lean on that. Or that. Lean on nothing.",
+        "I sorted these by voltage.",
+        "Pell owes me eleven fuses and a sandwich."
+      ]
+    },
+    {
+      "id": "the-remnant-table",
+      "gym": "warp-and-weft",
+      "name": "The Remnant Table",
+      "keeper": { "name": "Ines", "art": "art:leader:15" },
+      "specialtyTypes": ["loom", "belfry"],
+      "wants": ["bobbinch", "tuftlet", "pinpup"],
+      "stockSize": 8,
+      "markup": 1.2,
+      "orderMarkup": 1.5,
+      "packs": ["live-wire", "last-bell"],
+      "barks": [
+        "Ends and offcuts, dear. That is where the good bits are.",
+        "A deck is only scraps that learned to hold hands.",
+        "I can order anything you can describe.",
+        "Turn it over. See? Still lovely.",
+        "Noor taught me to price things kindly.",
+        "Bring me doubles and I will mend your purse."
+      ]
+    },
+    {
+      "id": "bell-rope",
+      "gym": "the-ninth-bell",
+      "name": "Bell Rope",
+      "keeper": { "name": "Hobb", "art": "art:leader:16" },
+      "specialtyTypes": ["belfry", "hollow"],
+      "wants": ["pealkin", "lambell", "dongoose"],
+      "stockSize": 8,
+      "markup": 1.2,
+      "orderMarkup": 1.5,
+      "packs": ["last-bell"],
+      "barks": [
+        "WHAT? Oh. Sorry. The bells.",
+        "New stock on the hour. Every hour that you win.",
+        "Speak up! Did you say sell?",
+        "That card is very quiet. I like it.",
+        "Cornelius naps on the good stock. Check for creases.",
+        "Ring twice if you are buying."
+      ]
+    },
+    {
+      "id": "lamp-and-ledger",
+      "gym": "the-unlit-hall",
+      "name": "Lamp and Ledger",
+      "keeper": { "name": "Mirelle", "art": "art:leader:17" },
+      "specialtyTypes": ["hollow", "dynamo"],
+      "wants": ["gloamkit", "burrowisp", "cobwick"],
+      "stockSize": 8,
+      "markup": 1.1,
+      "orderMarkup": 1.5,
+      "packs": ["last-bell", "live-wire"],
+      "barks": [
+        "Prices are written down. You will have to trust me.",
+        "Low light, low markup.",
+        "Ansa sends people here to calm down. Are you calm?",
+        "The rare ones prefer the dark.",
+        "I remember every card I ever sold. I miss three.",
+        "Nearly at the end, are you? Spend something."
+      ]
+    }
+  ],
+  "payouts": {
+    "firstClear": 250,
+    "rematch": { "easy": 60, "normal": 100, "hard": 150 },
+    "streakAt": 3,
+    "streakBonus": 0.25
+  }
+}

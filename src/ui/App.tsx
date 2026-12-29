@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { AppContext, type AppApi, type Screen } from './app-context.tsx';
-import { game, overworld } from './content.ts';
+import { CollectionScreen } from './CollectionScreen.tsx';
+import { eco, game, gyms, overworld, shops } from './content.ts';
 import { DeckEditor } from './DeckEditor.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
 import { held, installKeyboard, press, type Key } from './input.ts';
 import { Text } from './kit.tsx';
 import { PackScreen } from './PackScreen.tsx';
+import { ShopScreen } from './shop/ShopScreen.tsx';
 import { SaveScreen } from './SaveScreen.tsx';
 import { loadSave, SAVE_VERSION, writeSave, type Save } from './save.ts';
 import { GymScreen } from './world/GymScreen.tsx';
@@ -18,9 +20,15 @@ function freshSave(): Save {
   const collection = { ...deck };
   for (const e of game.starter.extras) collection[e.card] = (collection[e.card] ?? 0) + e.count;
   return {
-    version: SAVE_VERSION, deck, collection, badges: [], tiers: {}, pos: { ...overworld.spawn, facing: 'down' },
-    seed: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1, record: { wins: 0, losses: 0 },
+    ...eco.start(collection, { name: game.starter.name, cards: deck }, crypto.getRandomValues(new Uint32Array(1))[0] >>> 1),
+    version: SAVE_VERSION, badges: [], tiers: {}, pos: { ...overworld.spawn, facing: 'down' },
   };
+}
+/** Saves from before the shops opened get starting money, stocked shelves and credit for decks already beaten. */
+function openShops(s: Save): Save {
+  if (shops.every((x) => s.market[x.id])) return s;
+  const cleared = gyms.flatMap((g) => g.decks.slice(0, s.tiers[g.id] ?? 0));
+  return { ...s, ...eco.restockAll(s), money: s.money + (Object.keys(s.market).length ? 0 : eco.data.startMoney), cleared: [...new Set([...s.cleared, ...cleared])] };
 }
 
 /** Largest scale that keeps every logical pixel a whole number of device pixels. Touch screens fill the width instead. */
@@ -79,7 +87,7 @@ export function App() {
       resume() {
         const r = loadSave();
         if (r.kind !== 'ok') return false;
-        put(r.save);
+        put(openShops(r.save));
         setScreen({ name: 'overworld' });
         return true;
       },
@@ -92,8 +100,10 @@ export function App() {
       case 'overworld': return <Overworld />;
       case 'gym': return <GymScreen key={screen.gymId} gymId={screen.gymId} result={screen.result} />;
       case 'preduel': return <PreDuel gymId={screen.gymId} />;
-      case 'duel': return <DuelScreen key={screen.seed} gymId={screen.gymId} tier={screen.tier} seed={screen.seed} />;
-      case 'pack': return <PackScreen cards={screen.cards} next={screen.next} />;
+      case 'duel': return <DuelScreen key={screen.seed} gymId={screen.gymId} deckId={screen.deckId} seed={screen.seed} />;
+      case 'pack': return <PackScreen packs={screen.packs} shopId={screen.shopId} next={screen.next} />;
+      case 'shop': return <ShopScreen shopId={screen.shopId} tab={screen.tab} focus={screen.focus} next={screen.next} />;
+      case 'collection': return <CollectionScreen next={screen.next} />;
       case 'deck': return <DeckEditor next={screen.next} />;
       case 'save': return <SaveScreen next={screen.next} />;
     }

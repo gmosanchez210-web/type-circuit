@@ -1,5 +1,5 @@
 /**
- * Writes the shipped pixel art: 36 map tiles, the title splash, and the manifest that points at them.
+ * Writes the shipped pixel art: 37 map tiles, the title splash, and the manifest that points at them.
  * Everything is drawn here from scratch. Cards and leader portraits are left unmapped on purpose, so
  * they use generated placeholders until the art pass.
  *
@@ -483,12 +483,26 @@ const lamp = [
   '    kkkkkkkk    ',
 ];
 
+/** Shop window in the same wall: awning, lit counter, three cards on show. */
+function shopfront(): Canvas {
+  const c = wall().rect(0, 1, 16, 14, 'k').rect(1, 6, 14, 6, 'O').rect(1, 10, 14, 2, 'n');
+  for (let x = 0; x < 16; x++) {
+    const stripe = (x >> 1) % 2 ? 'w' : 'y';
+    c.rect(x, 1, 1, 4, stripe).px(x, 4, (x >> 1) % 2 ? 'W' : 'Y');
+    if ((x >> 1) % 2 === 0) c.px(x, 5, 'Y');
+  }
+  c.rect(0, 0, 16, 1, 'k');
+  for (const [x, a] of [[3, 'o'], [7, 't'], [11, 'v']] as [number, string][]) c.rect(x - 1, 7, 4, 5, 'k').rect(x, 8, 2, 3, 'w').rect(x, 9, 2, 1, a);
+  return c.rect(0, 12, 16, 1, 'F').rect(0, 13, 16, 1, 'b').rect(0, 14, 16, 2, 'g');
+}
+
 const tiles: Canvas[] = [
   ground(), path(), ground().stamp(tree), water(), wall(), roof(), door(), sealed(), ground().stamp(sign, 0, 1),
   ground().stamp(terminal, 0, 1), flowers(), floor(), inner(), tile().stamp(leaderOne), tile().stamp(leaderTwo),
   gate(), brazier(), carpet(), mat(), tile().stamp(down), tile().stamp(up), tile().stamp(left), tile().stamp(mirror(left)),
   ...[grower, mason, wirer, weaver, ringer, hooded, rival].map((rows) => tile().stamp(rows)),
   ...[sapling, block, coil, frame, bell, lamp].map((rows) => floor().stamp(rows)),
+  shopfront(),
 ];
 
 /** Title scene: a kiln mouth on the left, still water on the right, one ring joining them. */

@@ -12,6 +12,7 @@
     "badge": { "name": "Ember Seal", "color": "#d8562f" },
     "requires": [],
     "decks": ["marl-1", "marl-2", "marl-3"],
+    "challenges": ["marl-c1", "marl-c2"],
     "dialogue": "marl",
     "setId": "first-firing",
     "interior": {
@@ -45,6 +46,7 @@
     "badge": { "name": "Sluice Seal", "color": "#2e8c8f" },
     "requires": ["firing-floor"],
     "decks": ["isolde-1", "isolde-2", "isolde-3"],
+    "challenges": ["isolde-c1"],
     "dialogue": "isolde",
     "setId": "first-firing",
     "interior": {
@@ -78,6 +80,7 @@
     "badge": { "name": "Graft Seal", "color": "#7fa63d" },
     "requires": ["sluice-hall"],
     "decks": ["hettie-1", "hettie-2", "hettie-3"],
+    "challenges": ["hettie-c1"],
     "dialogue": "hettie",
     "setId": "root-and-rubble",
     "interior": {
@@ -111,6 +114,7 @@
     "badge": { "name": "Plumb Seal", "color": "#75869a" },
     "requires": ["the-old-rows"],
     "decks": ["dov-1", "dov-2", "dov-3"],
+    "challenges": ["dov-c1", "dov-c2"],
     "dialogue": "dov",
     "setId": "root-and-rubble",
     "interior": {
@@ -144,6 +148,7 @@
     "badge": { "name": "Live Seal", "color": "#e6b422" },
     "requires": ["the-cut"],
     "decks": ["pell-1", "pell-2", "pell-3"],
+    "challenges": ["pell-c1"],
     "dialogue": "pell",
     "setId": "live-wire",
     "interior": {
@@ -177,6 +182,7 @@
     "badge": { "name": "Woven Seal", "color": "#9a68c4" },
     "requires": ["the-powerhouse"],
     "decks": ["noor-1", "noor-2", "noor-3"],
+    "challenges": ["noor-c1"],
     "dialogue": "noor",
     "setId": "live-wire",
     "interior": {
@@ -210,6 +216,7 @@
     "badge": { "name": "Struck Seal", "color": "#d07a92" },
     "requires": ["warp-and-weft"],
     "decks": ["cornelius-1", "cornelius-2", "cornelius-3"],
+    "challenges": ["cornelius-c1"],
     "dialogue": "cornelius",
     "setId": "last-bell",
     "interior": {
@@ -243,6 +250,7 @@
     "badge": { "name": "Unlit Seal", "color": "#5a66b8" },
     "requires": ["the-ninth-bell"],
     "decks": ["ansa-1", "ansa-2", "ansa-3"],
+    "challenges": ["ansa-c1"],
     "dialogue": "ansa",
     "setId": "last-bell",
     "interior": {

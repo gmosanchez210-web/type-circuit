@@ -8,14 +8,21 @@
  */
 import { writeFileSync } from 'node:fs';
 import { CREATURE_KIND, type Card, type Effect, type Keyword } from '../src/content/schema.ts';
-import { registry } from '../src/engine/index.ts';
+import { isAce, registry } from '../src/engine/index.ts';
+import { ONE_PER_DECK } from './card-text.ts';
 // @ts-expect-error plain JavaScript module
 import { importCards } from './import-tcg.mjs';
 import { loadContent, readJson } from './load-content.ts';
 
 const SOURCE = 'Pokémon';
-const toSource = (s: string) => s.replace(/\bcreatures?\b/g, SOURCE);
+const LABEL = 'ACE SPEC';
+const toSource = (s: string) => s.replace(/\bcreatures?\b/g, SOURCE).replace(`1 ${ONE_PER_DECK} card`, `1 ${LABEL} card`);
+/** Same rule under two names, so either counts as a match. */
+const sameAs = (e: Effect): Effect => (e.op === 'coin_multi' ? { op: 'flipUntilTails', perHeads: [{ op: 'damage', amount: e.amount ?? 30 }] } : e);
 const title = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+/** The one-per-deck rule is printed as its own rule line on source cards. */
+const splitRules = (c: Card) => c.rules.flatMap((r) => { const m = r.match(new RegExp(`^(You can't have more than 1 ${ONE_PER_DECK} card in your deck\\.) (.+)$`)); return m ? [m[1], m[2]] : [r]; });
 
 /** Seed card -> the shape the importer reads. */
 export function toApi(c: Card, typeName: (id: string) => string) {
@@ -23,19 +30,20 @@ export function toApi(c: Card, typeName: (id: string) => string) {
   return {
     id: c.id, name: c.name,
     supertype: c.kind === CREATURE_KIND ? SOURCE : title(c.kind),
-    subtypes: c.kind === CREATURE_KIND ? [stage[c.stage!], ...(c.prizeValue > 1 ? ['Grand'] : [])] : c.kind === 'energy' ? ['Basic'] : [title(c.trainerType!)],
+    subtypes: c.kind === CREATURE_KIND ? [stage[c.stage!], ...(c.prizeValue > 1 ? ['Grand'] : [])] : c.kind === 'energy' ? ['Basic'] : [title(c.trainerType!), ...(isAce(c) ? [LABEL] : [])],
     ...(c.hp ? { hp: String(c.hp) } : {}), ...(c.kind === CREATURE_KIND ? { types: c.types.map(typeName) } : {}),
     ...(c.evolvesFrom ? { evolvesFrom: c.evolvesFrom } : {}),
     attacks: c.attacks.map((a) => ({ name: a.name, cost: a.cost.map(typeName), convertedEnergyCost: a.cost.length, damage: (a.damageText ?? (a.damage ? String(a.damage) : '')).replace('x', '×'), text: toSource(a.text) })),
     abilities: c.abilities.map((a) => ({ name: a.name, text: toSource(a.text), type: 'Ability' })),
-    retreatCost: Array<string>(c.retreat).fill('Any'), rules: c.rules.map(toSource),
+    retreatCost: Array<string>(c.retreat).fill('Any'), rules: c.kind === 'trainer' && c.trainerType ? splitRules(c).map(toSource) : c.rules.map(toSource),
     rarity: c.rarity ?? undefined, number: c.number, set: { id: c.setId }, images: {},
   };
 }
 
 /** Effects with defaults filled in, so only real differences count. */
 function settle(effects: Effect[]): string {
-  const one = ({ op, ...params }: Effect): unknown => {
+  const one = (raw: Effect): unknown => {
+    const { op, ...params } = sameAs(raw);
     const def = registry[op];
     const p = def ? def.params.parse(params) as Record<string, unknown> : params;
     return { op, ...Object.fromEntries(Object.entries(p).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, Array.isArray(v) && v[0]?.op ? v.map(one) : v])) };

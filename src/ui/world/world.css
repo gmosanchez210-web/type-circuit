@@ -28,3 +28,4 @@
 .versus .face > div { width: 48px; height: 48px; background: #6f9150; }
 .versus .vs { position: absolute; left: 107px; top: 32px; width: 26px; height: 17px; display: grid; place-items: center; background: var(--gold); box-shadow: 0 0 0 1px var(--ink); }
 .versus .foot { position: absolute; left: 0; right: 0; top: 100px; bottom: 0; padding: 6px; border-top: 1px solid var(--ink); }
+.versus .stakes { position: absolute; left: 86px; top: 53px; width: 68px; display: flex; flex-direction: column; align-items: center; gap: 4px; }

@@ -1,12 +1,17 @@
 /** Public entry points: start a duel, apply an action, list legal actions. */
 import { SCHEMA_VERSION, CREATURE_KIND, type DeckEntry } from '../content/schema.ts';
+import { registry } from './effects/index.ts';
 import { newCreature, say, who } from './fx.ts';
-import { canPay, cardOf, find, inPlay, isBasic, other, playable, retreatCost, retreatLocked } from './queries.ts';
+import { canPay, cardOf, find, inPlay, isAce, isBasic, other, playable, retreatCost, retreatLocked } from './queries.ts';
 import { flip, shuffle } from './rng.ts';
 import { finish, run, settle, step, trigger } from './steps.ts';
 import type { Action, CardInst, Creature, Ctx, Frame, GameState, PlayerId, PlayerState, Result } from './types.ts';
 
 export const expandDeck = (cards: DeckEntry[]): string[] => cards.flatMap((e) => Array<string>(e.count).fill(e.card));
+
+/** Names of the one-per-deck cards in a list, repeats included. */
+const acesIn = (ctx: Ctx, deck: string[]) => deck.filter((id) => ctx.cards[id] && isAce(ctx.cards[id])).map((id) => ctx.cards[id].name);
+const tooManyAces = (names: string[]) => `Only 1 one-per-deck card is allowed. This deck has ${names.length}: ${[...new Set(names)].join(', ')}.`;
 
 /** Problems that make a deck unusable. Empty array = legal. */
 export function deckProblems(ctx: Ctx, deck: string[]): string[] {
@@ -20,6 +25,8 @@ export function deckProblems(ctx: Ctx, deck: string[]): string[] {
     if (!card.basicEnergy) names.set(card.name, (names.get(card.name) ?? 0) + 1);
   }
   for (const [name, n] of names) if (n > copies) out.push(`${n} copies of ${name}, limit is ${copies}.`);
+  const aces = acesIn(ctx, deck);
+  if (aces.length > 1) out.push(tooManyAces(aces));
   for (const id of new Set(deck)) if (ctx.cards[id] && !playable(ctx, id)) out.push(`${ctx.cards[id].name} needs review.`);
   if (!deck.some((id) => ctx.cards[id] && isBasic(ctx.cards[id]) && playable(ctx, id))) out.push('Deck has no playable basic creature.');
   return out;
@@ -42,6 +49,8 @@ export function createGame(ctx: Ctx, seed: number, deckA: string[], deckB: strin
     if (deck.length !== ctx.rules.deckSize) throw new Error(`Deck ${p} has ${deck.length} cards, needs ${ctx.rules.deckSize}`);
     const unknown = deck.find((id) => !ctx.cards[id]);
     if (unknown) throw new Error(`Deck ${p} has unknown card ${unknown}`);
+    const aces = acesIn(ctx, deck);
+    if (aces.length > 1) throw new Error(`Deck ${p}: ${tooManyAces(aces)}`);
     const opener = (i: CardInst) => isBasic(ctx.cards[i.card]) && playable(ctx, i.card);
     const me = s.players[p];
     me.deck = deck.map((card) => ({ uid: uid++, card }));
@@ -146,6 +155,11 @@ export function whyNot(ctx: Ctx, s: GameState, a: Action): string | null {
         if (!target) return 'Choose a creature to hold it.';
         if (target.tool) return 'It already holds a tool.';
       }
+      for (const { op, ...params } of card.effects) {
+        const def = registry[op];
+        const why = def.canPlay?.(s, p, def.params.parse(params));
+        if (why) return why;
+      }
       return null;
     }
     case 'useAbility': {
@@ -207,6 +221,10 @@ function commit(ctx: Ctx, s: GameState, a: Action) {
       settle(c);
       say(s, p, `${from} evolved into ${cardOf(ctx, c).name}.`);
       s.queue.push(step('checkKO', p));
+      if (cardOf(ctx, c).effects.some((e) => e.op === 'mega_end_turn' && e.when === 'evolve')) {
+        say(s, p, `${cardOf(ctx, c).name} ends the turn as it evolves.`);
+        s.queue.push(step('endTurn', p));
+      }
       return trigger(ctx, s, c, p, 'evolve');
     }
     case 'attachEnergy': {

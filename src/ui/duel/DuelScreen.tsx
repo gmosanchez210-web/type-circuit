@@ -1,21 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CREATURE_KIND, type Card } from '../../content/schema.ts';
 import {
-  actor, applyAction, cardOf, createGame, decide, expandDeck, fork, hashState, inPlay, int, legalActions, newReplay, retreatCost,
+  actor, applyAction, cardOf, createGame, decide, expandDeck, fork, hashState, inPlay, int, legalActions, newReplay, retreatCost, scaledDifficulty,
   type Action, type Creature, type Difficulty, type GameState, type Replay,
 } from '../../engine/index.ts';
 import { useApp, type Screen } from '../app-context.tsx';
-import { rollBooster } from '../booster.ts';
-import { art, cards, ctx, gyms, leaderDecks, sets } from '../content.ts';
+import { Coins, useCountUp } from '../Coins.tsx';
+import { art, ctx, eco, game, gyms, leaderDecks, shops } from '../content.ts';
+import { duelProblems } from '../deck-list.ts';
 import { useKeys } from '../input.ts';
 import { Button, CardDetail, Cost, INK, Menu, MiniCard, Panel, PAPER, Text } from '../kit.tsx';
-import { expand } from '../save.ts';
+import type { Reward } from '../../economy/index.ts';
+import { activeDeck, expand } from '../save.ts';
 import './duel.css';
 import { momentOf, slotOf, type Moment } from './layout.ts';
 import { focusFirst, moveFocus } from './nav.ts';
 import { ActiveInfo, BoardCard, Counts, Log, Picker, Pile } from './parts.tsx';
 
 type Overlay = { kind: 'menu' } | { kind: 'concede' } | { kind: 'pile'; p: 0 | 1 } | null;
+interface Outcome { reward: Reward; delivered: string[] }
 const REASON: Record<string, [string, string]> = {
   prizes: ['You took your last prize.', 'The rival took their last prize.'],
   'no-creatures': ['The rival has no creatures left.', 'You have no creatures left.'],
@@ -23,32 +26,34 @@ const REASON: Record<string, [string, string]> = {
   concede: ['The rival conceded.', 'You conceded.'],
 };
 
-export function DuelScreen(props: { gymId: string; tier: number; seed: number }) {
+export function DuelScreen(props: { gymId: string; deckId: string; seed: number }) {
   const app = useApp();
   const [start] = useState(() => {
-    const gym = gyms.find((g) => g.id === props.gymId)!;
-    const deckA = expand(app.save.deck);
-    const deckB = expandDeck(leaderDecks.find((d) => d.id === gym.decks[props.tier - 1])!.cards);
+    const mine = activeDeck(app.save).cards;
+    const [problem] = duelProblems(ctx, eco, app.save, mine);
+    if (problem) return { error: problem };
+    const deckA = expand(mine);
+    const deckB = expandDeck(leaderDecks.find((d) => d.id === props.deckId)!.cards);
     try { return { state: createGame(ctx, props.seed, deckA, deckB), replay: newReplay(props.seed, deckA, deckB) }; } catch (e) { return { error: (e as Error).message }; }
   });
-  if ('error' in start) {
-    return (
-      <div className="duel"><Panel style={{ position: 'absolute', left: 30, top: 40, width: 180 }}>
-        <Text width={164}>{`This deck can't start a duel. ${start.error}.`}</Text>
-        <Menu style={{ marginTop: 8 }} items={[
-          { label: 'Edit deck', run: () => app.go({ name: 'deck', next: { name: 'gym', gymId: props.gymId } }) },
-          { label: 'Leave', run: () => app.go({ name: 'gym', gymId: props.gymId }) },
-        ]} />
-      </Panel></div>
-    );
-  }
+  // A deck that breaks the rules never reaches the table.
+  useEffect(() => {
+    if (!('error' in start)) return;
+    app.toast(`Your deck can't duel. ${start.error}`, 'review');
+    app.go({ name: 'preduel', gymId: props.gymId });
+  }, []);
+  if ('error' in start) return <div className="duel" />;
   return <Duel {...props} initial={start.state!} replay={start.replay!} />;
 }
 
-function Duel({ gymId, tier, initial, replay }: { gymId: string; tier: number; initial: GameState; replay: Replay }) {
+function Duel({ gymId, deckId, initial, replay }: { gymId: string; deckId: string; initial: GameState; replay: Replay }) {
   const app = useApp();
   const gym = gyms.find((g) => g.id === gymId)!;
-  const difficulty: Difficulty = leaderDecks.find((d) => d.id === gym.decks[tier - 1])!.difficulty;
+  const leader = leaderDecks.find((d) => d.id === deckId)!;
+  /** Place on the hall's ladder. Challenge decks are not on it. */
+  const tier = gym.decks.indexOf(deckId) + 1;
+  const [difficulty] = useState<Difficulty>(() => scaledDifficulty(leader.difficulty, app.save.badges.length, game.bossScaling));
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [s, setS] = useState(initial);
   const now = useRef(s);
   const [sel, setSel] = useState<number | null>(null);
@@ -110,20 +115,18 @@ function Duel({ gymId, tier, initial, replay }: { gymId: string; tier: number; i
   useEffect(() => {
     if (!over || next.current) return;
     replay.hash = hashState(s);
-    const seed = app.save.seed;
-    const after = int(fork(seed, 1), 0x7fffffff);
-    if (s.winner === 0) {
-      const pack = rollBooster(sets.find((x) => x.id === gym.setId)!, cards, seed);
-      next.current = { name: 'pack', cards: pack, next: { name: 'gym', gymId, result: app.save.badges.includes(gymId) ? 'win' : 'first-win' } };
-      app.update((v) => {
-        const collection = { ...v.collection };
-        for (const id of pack) collection[id] = (collection[id] ?? 0) + 1;
-        return { ...v, collection, seed: after, badges: v.badges.includes(gymId) ? v.badges : [...v.badges, gymId], tiers: { ...v.tiers, [gymId]: Math.max(v.tiers[gymId] ?? 0, tier) }, record: { ...v.record, wins: v.record.wins + 1 } };
-      }, true);
-    } else {
-      next.current = { name: 'gym', gymId, result: 'lose' };
-      app.update((v) => ({ ...v, seed: after, record: { ...v.record, losses: v.record.losses + (s.winner === 1 ? 1 : 0) } }), true);
-    }
+    const won = s.winner === 0;
+    const before = app.save;
+    // Whatever the rival put on the table can now be ordered.
+    const shown = [...foe.discard, ...inPlay(s, 1).flatMap((c) => [...c.stack, ...c.energy, ...(c.tool ? [c.tool] : [])]), ...(s.stadium?.owner === 1 ? [s.stadium.inst] : [])];
+    const booked = eco.finishDuel(before, { won, draw: s.winner === 'draw', deckId, difficulty, seen: shown.map((i) => i.card) });
+    setOutcome({ reward: booked.reward, delivered: booked.delivered });
+    next.current = { name: 'gym', gymId, result: !won ? 'lose' : before.badges.includes(gymId) ? 'win' : 'first-win' };
+    app.update((v) => ({
+      ...v, ...booked.state, seed: int(fork(v.seed, 1), 0x7fffffff),
+      ...(won ? { badges: v.badges.includes(gymId) ? v.badges : [...v.badges, gymId], tiers: { ...v.tiers, [gymId]: Math.max(v.tiers[gymId] ?? 0, tier) } } : {}),
+    }), true);
+    if (won) app.toast(`You earned ${booked.reward.total} coins.`);
     setOverlay(null);
     const t = setTimeout(() => setShowResult(true), 1300);
     return () => clearTimeout(t);
@@ -144,6 +147,16 @@ function Duel({ gymId, tier, initial, replay }: { gymId: string; tier: number; i
     }
     lastSel.current = sel;
   }, [sel, retreating]);
+
+  const packShop = shops.find((x) => x.gym === gymId);
+  const pack = eco.data.packs.find((p) => p.id === packShop?.packs[0]);
+  const broke = pack ? pack.price - app.save.money : 0;
+  const openPack = () => {
+    const r = eco.buyPacks(app.save, pack!.id);
+    if (!r.ok) return app.toast(r.reason);
+    app.update((v) => ({ ...v, ...r.state }), true);
+    app.go({ name: 'pack', shopId: packShop!.id, next: next.current!, packs: r.packs.map((p) => ({ ...p, packId: pack!.id })) });
+  };
 
   const view = (card: Card) => {
     returnFocus.current = document.activeElement as HTMLElement;
@@ -254,10 +267,17 @@ function Duel({ gymId, tier, initial, replay }: { gymId: string; tier: number; i
       )}
       {overlay?.kind === 'pile' && <Pile title={overlay.p === 0 ? 'Your discard pile' : 'Rival discard pile'} cards={discardOf(overlay.p)} onView={view} onClose={() => setOverlay(null)} />}
       {showResult && (
-        <Sheet title={s.winner === 0 ? 'You won' : s.winner === 1 ? 'You lost' : "It's a draw"}>
-          <Text width={130}>{`${s.winner === 'draw' ? 'Both sides fell at once.' : REASON[s.winReason!][s.winner!]} ${s.turn} ${s.turn === 1 ? 'turn' : 'turns'}.`}</Text>
-          <div style={{ height: 6 }} />
-          <Menu items={[{ label: s.winner === 0 ? 'Open your booster' : 'Continue', run: () => app.go(next.current!) }, { label: 'Save replay', run: () => download(replay, gymId) }]} />
+        <Sheet wide title={s.winner === 0 ? 'You won' : s.winner === 1 ? 'You lost' : "It's a draw"}>
+          <Text width={164}>{`${s.winner === 'draw' ? 'Both sides fell at once.' : REASON[s.winReason!][s.winner!]} ${s.turn} ${s.turn === 1 ? 'turn' : 'turns'}.`}</Text>
+          {s.winner === 0 && outcome && <Winnings {...outcome} />}
+          <div style={{ height: 5 }} />
+          <Menu items={[
+            ...(s.winner === 0 && packShop ? [
+              { label: broke > 0 ? `Open a pack (${pack!.price}). Need ${broke} more` : `Open a pack (${pack!.price})`, run: openPack, disabled: broke > 0 },
+              { label: 'Go to shop', run: () => app.go({ name: 'shop', shopId: packShop.id, next: next.current! }) },
+            ] : []),
+            { label: 'Continue', run: () => app.go(next.current!) }, { label: 'Save replay', run: () => download(replay, gymId) },
+          ]} />
         </Sheet>
       )}
       {detail && <CardDetail card={detail} onClose={closeDetail} />}
@@ -331,9 +351,23 @@ function Slots() {
   return <>{([0, 1] as const).flatMap((p) => Array.from({ length: ctx.rules.bench }, (_, i) => <i key={`${p}${i}`} className="slot" style={p === 1 ? { left: 3 + i * 18, top: 2 } : { left: 77 + i * 18, top: 106 }} />))}</>;
 }
 
-const Sheet = ({ title, children }: { title: string; children: React.ReactNode }) => (
+/** What a win paid, counted out, and any orders that came in with it. */
+function Winnings({ reward, delivered }: Outcome) {
+  const total = useCountUp(reward.total);
+  const names = delivered.map((id) => ctx.cards[id].name);
+  return (
+    <div className="winnings">
+      <div className="row" style={{ justifyContent: 'space-between' }}><Text>Winnings</Text><Coins n={total} font="body" plus /></div>
+      <Text font="tiny" color="#5b6b62">{reward.bonus ? `Win ${reward.base}, streak bonus ${reward.bonus}` : reward.streak < eco.data.payouts.streakAt ? `Streak ${reward.streak}. Bonus from ${eco.data.payouts.streakAt} in a row` : `Streak ${reward.streak}`}</Text>
+      {reward.bonus > 0 && <Text font="tiny" color="#a8691b">{`${reward.streak} wins in a row`}</Text>}
+      {names.length > 0 && <Text font="tiny" color="#2f6d5f" width={154}>{`Order in: ${names.slice(0, 2).join(', ')}${names.length > 2 ? ` and ${names.length - 2} more` : ''}`}</Text>}
+    </div>
+  );
+}
+
+const Sheet = ({ title, children, wide }: { title: string; children: React.ReactNode; wide?: boolean }) => (
   <div className="overlay" role="dialog" aria-label={title}>
-    <Panel style={{ position: 'absolute', left: 45, top: 34, width: 150 }}><Text width={134}>{title}</Text><div style={{ height: 6 }} />{children}</Panel>
+    <Panel style={wide ? { position: 'absolute', left: 30, top: 6, width: 180 } : { position: 'absolute', left: 45, top: 34, width: 150 }}><Text width={wide ? 164 : 134}>{title}</Text><div style={{ height: 6 }} />{children}</Panel>
   </div>
 );
 

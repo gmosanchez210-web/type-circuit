@@ -7,8 +7,10 @@ export type Status = 'asleep' | 'paralyzed' | 'poisoned' | 'burned' | 'confused'
 export interface CardInst { readonly uid: number; readonly card: string }
 
 export type Modifier =
-  | { stat: 'damageDealt' | 'damageTaken' | 'maxHp' | 'retreatCost'; amount: number }
-  | { stat: 'noWeakness' | 'retreatLock' }
+  /** `vs: 'grand'` counts only against creatures worth two or more prizes. */
+  | { stat: 'damageDealt'; amount: number; vs?: 'grand' }
+  | { stat: 'damageTaken' | 'maxHp' | 'retreatCost'; amount: number }
+  | { stat: 'noWeakness' | 'retreatLock' | 'benchImmune' }
   | { stat: 'prizeValue'; value?: number; delta?: number };
 
 /** Continuous effect and who it applies to, relative to the card that grants it. */

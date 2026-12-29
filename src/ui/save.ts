@@ -1,21 +1,17 @@
 /** Versioned save data. Add a migration whenever the shape changes; never edit an old one. */
 import { z } from 'zod';
+import { EconStateSchema } from '../economy/state.ts';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 export const SAVE_KEY = 'type-circuit.save';
 
-const Counts = z.record(z.string(), z.number().int().min(0));
-export const SaveSchema = z.object({
+/** The economy's fields plus progress and position. */
+export const SaveSchema = EconStateSchema.extend({
   version: z.literal(SAVE_VERSION),
-  deck: Counts,
-  collection: Counts,
   badges: z.array(z.string()),
   /** Gym id -> strongest leader deck beaten, 1 to 3. */
   tiers: z.record(z.string(), z.number().int().min(0).max(3)),
   pos: z.object({ x: z.number().int(), y: z.number().int(), facing: z.enum(['up', 'down', 'left', 'right']) }),
-  /** Seed for the next duel or booster. Advances after each. */
-  seed: z.number().int().min(0),
-  record: z.object({ wins: z.number().int(), losses: z.number().int() }),
 });
 export type Save = z.infer<typeof SaveSchema>;
 
@@ -24,6 +20,8 @@ export const tally = (ids: string[]): Record<string, number> => {
   for (const id of ids) out[id] = (out[id] ?? 0) + 1;
   return out;
 };
+/** The deck you take into duels. */
+export const activeDeck = (s: Pick<Save, 'decks' | 'activeDeck'>) => s.decks[s.activeDeck] ?? s.decks[0];
 export const expand = (counts: Record<string, number>): string[] => Object.entries(counts).flatMap(([id, n]) => Array<string>(n).fill(id));
 
 type Loose = Record<string, any>;
@@ -35,6 +33,15 @@ const MIGRATIONS: Record<number, (old: Loose) => Loose> = {
   }),
   // v2 had one deck per leader, so a badge meant that deck was beaten.
   2: (o) => ({ ...o, version: 3, tiers: Object.fromEntries(((o.badges ?? []) as string[]).map((id) => [id, 1])) }),
+  // v3 had one deck, plain card counts and no money. Shops fill in on load (see App.tsx).
+  3: ({ deck, record, tiers, ...o }) => {
+    const collection = o.collection as Record<string, number>;
+    return {
+      ...o, version: 4, tiers: tiers ?? {}, money: 0, collection: Object.fromEntries(Object.entries(collection).map(([id, count]) => [id, { count, seen: true }])),
+      packsOpened: 0, pity: {}, wins: record?.wins ?? 0, losses: record?.losses ?? 0, streak: 0, shipmentIndex: 0, orders: [],
+      discovered: Object.keys(collection), decks: [{ name: 'Deck 1', cards: deck }], activeDeck: 0, cleared: [], market: {}, worldSeed: o.seed, pulls: [],
+    };
+  },
 };
 
 export function parseSave(text: string): Save {

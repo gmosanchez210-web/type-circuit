@@ -6,11 +6,13 @@ import type { Card, Effect, TypeChart } from '../src/content/schema.ts';
 import type { Modifier, Status } from '../src/engine/index.ts';
 
 type E = Effect & Record<string, any>;
-export type Where = 'attack' | 'ability' | 'trainer' | 'stadium' | 'tool';
+export type Where = 'attack' | 'ability' | 'trainer' | 'stadium' | 'tool' | 'card';
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const low = (s: string) => (/^(This|Your|During|Switch|Draw|Heal|Attach|Search|Discard|Flip) /.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
 const status = (s: Status) => cap(s);
 const some = (n: number, one: string, many: string) => (n === 1 ? one : `${n} ${many}`);
+/** House name for the one-copy-per-deck rule. */
+export const ONE_PER_DECK = 'Solo';
 const FOE = "your opponent's Active creature";
 
 export function cardText(chart: TypeChart) {
@@ -20,10 +22,11 @@ export function cardText(chart: TypeChart) {
   const modifiers = (list: Modifier[], who: string, plural: boolean): string => list.map((m) => {
     const is = plural ? '' : 's';
     switch (m.stat) {
-      case 'damageDealt': return `The attacks of ${who} do ${m.amount} more damage to ${FOE} (before applying Weakness and Resistance).`;
+      case 'damageDealt': return `The attacks of ${who} do ${Math.abs(m.amount)} ${m.amount < 0 ? 'less' : 'more'} damage to ${FOE}${m.vs ? ' if it is worth 2 or more Prize cards' : ''} (before applying Weakness and Resistance).`;
       case 'damageTaken': return `${cap(who)} take${is} ${Math.abs(m.amount)} ${m.amount < 0 ? 'less' : 'more'} damage from attacks (after applying Weakness and Resistance).`;
       case 'maxHp': return `${cap(who)} get${is} +${m.amount} HP.`;
       case 'retreatCost': return `${cap(who)} pay${is} ${Math.abs(m.amount)} ${m.amount < 0 ? 'less' : 'more'} Energy to retreat.`;
+      case 'benchImmune': return `${cap(who)} take${is} no damage from attacks on the Bench.`;
       case 'noWeakness': return `${cap(who)} ha${plural ? 've' : 's'} no Weakness.`;
       case 'retreatLock': return `${cap(who)} can't retreat.`;
       case 'prizeValue': return `${cap(who)} ${plural ? 'are' : 'is'} worth ${m.value ?? `${m.delta} more`} Prize cards.`;
@@ -38,6 +41,16 @@ export function cardText(chart: TypeChart) {
         : where === 'attack' ? `This attack does ${e.amount} more damage.` : `Do ${e.amount} damage to ${FOE}.`;
       case 'damagePerEnergy': return `This attack does ${e.amount} ${more}damage for each ${name(e.type)}Energy attached to ${e.of === 'both' ? 'both Active creatures' : e.of === 'defender' ? FOE : 'this creature'}.`;
       case 'damagePerCounter': return `This attack does ${e.amount} ${more}damage for each damage counter on ${e.of === 'defender' ? FOE : 'this creature'}.`;
+      case 'tera_bench_immune': return "As long as this creature is on your Bench, prevent all damage done to this creature by attacks (both yours and your opponent's).";
+      case 'mega_end_turn': return e.when === 'evolve' ? 'When this creature evolves, your turn ends.' : 'Your turn ends after this creature attacks.';
+      case 'ace_spec': return `You can't have more than 1 ${ONE_PER_DECK} card in your deck.`;
+      case 'prize_take_extra': return `If ${FOE} is an Evolution creature and is Knocked Out this turn, take ${e.count ?? 1} more Prize card${(e.count ?? 1) === 1 ? '' : 's'}.`;
+      case 'hand_reset': return `${e.comebackPrizes ? `You can play this card only if your opponent has ${e.comebackPrizes} Prize card${e.comebackPrizes === 1 ? '' : 's'} remaining. ` : ''}Shuffle your hand into your deck. Then, draw ${some(e.draw ?? 4, 'a card', 'cards')}.`;
+      case 'damage_per_bench': return `This attack does ${e.amount} ${more}damage for each ${e.of === 'opponent' ? "of your opponent's Benched creatures" : e.of === 'both' ? "Benched creature (both yours and your opponent's)" : 'of your Benched creatures'}.`;
+      case 'coin_multi': return `Flip a coin until you get tails. This attack does ${e.amount ?? 30} ${more}damage for each heads.`;
+      case 'tool_damage_bonus': return modifiers([{ stat: 'damageDealt', amount: e.amount, vs: e.vs }], 'the creature this card is attached to', false);
+      case 'stadium_damage_mod': return modifiers([{ stat: 'damageDealt', amount: e.amount }], `all ${name(e.type)}creatures`, true).replace(` to ${FOE}`, '');
+      case 'recycle_item': return `Put the top ${some(e.count ?? 1, 'Item card', 'Item cards')} of your discard pile on the bottom of your deck.`;
       case 'flipUntilTails': return `Flip a coin until you get tails. ${e.perHeads.map((x: E) => (x.op === 'damage' ? `This attack does ${x.amount} ${more}damage for each heads.` : `For each heads, ${low(one(x, where, base))}`)).join(' ')}`;
       case 'coinFlip': {
         const heads: E[] = e.heads ?? [], tails: E[] = e.tails ?? [];
@@ -97,7 +110,10 @@ export function textDrift(card: Card, write: ReturnType<typeof cardText>): strin
   const check = (label: string, printed: string, wanted: string) => { if (printed !== wanted) out.push(`${label} prints "${printed}" but its effects say "${wanted}"`); };
   for (const a of card.attacks) check(a.name, a.text, write(a.effects, 'attack', a.damage));
   for (const a of card.abilities) check(a.name, a.text, write(a.effects, 'ability'));
-  if (card.kind === 'trainer') {
+  if (card.kind !== 'trainer') {
+    const flags = card.effects.map((e) => write([e], 'card'));
+    if (!flags.every((t) => card.rules.includes(t))) out.push(`${card.name} rules should include: "${flags.join(' ')}"`);
+  } else {
     const where = card.trainerType === 'stadium' || card.trainerType === 'tool' ? card.trainerType : 'trainer';
     check(card.name, card.rules.join(' '), write(card.effects, where));
   }

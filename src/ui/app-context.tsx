@@ -1,5 +1,9 @@
 import { createContext, useContext } from 'react';
+import type { HitRarity } from '../economy/index.ts';
 import type { Save } from './save.ts';
+
+export type ShopTab = 'packs' | 'singles' | 'sell' | 'order';
+export interface OpenedPack { packId: string; hit: HitRarity; forced: boolean; cards: { id: string; isNew: boolean }[] }
 
 export type Screen =
   | { name: 'title' }
@@ -7,8 +11,12 @@ export type Screen =
   /** `result` is set when returning from a duel, so the leader can react. */
   | { name: 'gym'; gymId: string; result?: 'first-win' | 'win' | 'lose' }
   | { name: 'preduel'; gymId: string }
-  | { name: 'duel'; gymId: string; tier: number; seed: number }
-  | { name: 'pack'; cards: string[]; next: Screen }
+  | { name: 'duel'; gymId: string; deckId: string; seed: number }
+  /** Packs already paid for and added to the collection. */
+  | { name: 'pack'; packs: OpenedPack[]; shopId: string; next: Screen }
+  /** `focus` is a card to jump to, for example from the deck editor's Buy button. */
+  | { name: 'shop'; shopId: string; tab?: ShopTab; focus?: string; next: Screen }
+  | { name: 'collection'; next: Screen }
   | { name: 'deck'; next: Screen }
   | { name: 'save'; next: Screen };
 

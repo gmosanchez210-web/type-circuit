@@ -35,6 +35,9 @@ Read this first. These rules outlive any conversation or context compaction.
 - Seed card text is generated from effects (`scripts/card-text.ts`). Never write one without the other.
 - `npm run audit:seed` must report zero wrong mappings.
 
+- `src/economy` follows the engine's rules: pure, seeded, no DOM. Every price, odd and payout comes from
+  `content/economy.json`.
+
 ## 4. Process
 - Work milestone by milestone. One git commit per milestone. **Update HANDOFF.md every milestone.**
 - Done means `npm run check` passes (tsc + vitest + validate:content + build).
