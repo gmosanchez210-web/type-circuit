@@ -1,0 +1,1336 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "crocklet",
+    "name": "Crocklet",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Warm Spill",
+        "cost": ["kiln"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Lid Clatter",
+        "cost": ["kiln", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "001",
+    "artKey": "art:card:crocklet"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "glazehog",
+    "name": "Glazehog",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Crocklet",
+    "hp": 90,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Crackle Coat",
+        "cost": ["kiln", "plain"],
+        "damage": 30,
+        "text": "The opposing active creature is now Burned.",
+        "effects": [
+          { "op": "inflictStatus", "status": "burned" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "002",
+    "artKey": "art:card:glazehog"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "kilnarch",
+    "name": "Kilnarch",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Glazehog",
+    "hp": 150,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Slow Bake",
+        "cost": ["kiln", "plain"],
+        "damage": 40,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Full Draught",
+        "cost": ["kiln", "kiln", "plain"],
+        "damage": 40,
+        "damageText": "40+",
+        "text": "Does 20 more damage for each Kiln Energy attached to this creature.",
+        "effects": [
+          { "op": "damagePerEnergy", "amount": 20, "type": "kiln" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Banked Coals",
+        "text": "Once per turn, you may attach a Kiln Energy from your discard pile to this creature.",
+        "effects": [
+          {
+            "op": "oncePerTurnAbility",
+            "effects": [
+              {
+                "op": "attachFromDiscard",
+                "count": 1,
+                "type": "kiln",
+                "target": "self"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "first-firing",
+    "number": "003",
+    "artKey": "art:card:kilnarch"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "wickit",
+    "name": "Wickit",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Sputter",
+        "cost": ["kiln"],
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, does 20 more damage.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "damage", "amount": 20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "004",
+    "artKey": "art:card:wickit"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "taperwolf",
+    "name": "Taperwolf",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Wickit",
+    "hp": 100,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Quick Singe",
+        "cost": ["kiln"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Burn Both Ends",
+        "cost": ["kiln", "kiln"],
+        "damage": 80,
+        "text": "Discard an Energy from this creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 1 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "005",
+    "artKey": "art:card:taperwolf"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "brickmole",
+    "name": "Brickmole",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Shoulder In",
+        "cost": ["plain", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "006",
+    "artKey": "art:card:brickmole",
+    "resistance": { "type": "plain", "amount": 30 }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "masonback",
+    "name": "Masonback",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Brickmole",
+    "hp": 120,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Wall Drop",
+        "cost": ["kiln", "plain", "plain"],
+        "damage": 60,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mortar Hide",
+        "text": "This creature takes 10 less damage from attacks.",
+        "effects": [
+          {
+            "op": "passiveAbility",
+            "scope": "self",
+            "modifiers": [
+              { "stat": "damageTaken", "amount": -10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "007",
+    "artKey": "art:card:masonback",
+    "resistance": { "type": "plain", "amount": 30 }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "flintern",
+    "name": "Flintern",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Spark Pass",
+        "cost": ["kiln"],
+        "damage": 0,
+        "text": "Does 20 damage to one opposing benched creature.",
+        "effects": [
+          { "op": "benchSnipe", "amount": 20, "count": 1 }
+        ]
+      },
+      {
+        "name": "Strike Edge",
+        "cost": ["kiln", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "008",
+    "artKey": "art:card:flintern"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "smeltoad",
+    "name": "Smeltoad",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Slag Spit",
+        "cost": ["kiln", "plain"],
+        "damage": 0,
+        "damageText": "30x",
+        "text": "Flip a coin until you get tails. Does 30 damage for each heads.",
+        "effects": [
+          {
+            "op": "flipUntilTails",
+            "perHeads": [
+              { "op": "damage", "amount": 30 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "009",
+    "artKey": "art:card:smeltoad"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bellowyrm",
+    "name": "Bellowyrm",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 130,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Pump",
+        "cost": ["kiln"],
+        "damage": 0,
+        "text": "Attach up to 2 Energy from your discard pile to this creature.",
+        "effects": [
+          { "op": "attachFromDiscard", "count": 2, "target": "self" }
+        ]
+      },
+      {
+        "name": "Open Damper",
+        "cost": ["kiln", "kiln", "plain", "plain"],
+        "damage": 120,
+        "text": "Discard 2 Energy from this creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 2 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 2,
+    "rules": [
+      "Grand creature: when this is knocked out, the opponent takes 2 prizes."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "first-firing",
+    "number": "010",
+    "artKey": "art:card:bellowyrm"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "puddlink",
+    "name": "Puddlink",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Splash Tag",
+        "cost": ["tarn"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Ripple",
+        "cost": ["tarn", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "011",
+    "artKey": "art:card:puddlink"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "reedlynx",
+    "name": "Reedlynx",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Puddlink",
+    "hp": 90,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Low Stalk",
+        "cost": ["tarn", "plain"],
+        "damage": 30,
+        "text": "The opposing active creature is now Poisoned.",
+        "effects": [
+          { "op": "inflictStatus", "status": "poisoned" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "012",
+    "artKey": "art:card:reedlynx"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "marshmonarch",
+    "name": "Marshmonarch",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Reedlynx",
+    "hp": 150,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Lily Court",
+        "cost": ["tarn", "plain"],
+        "damage": 40,
+        "text": "Heal 20 damage from this creature.",
+        "effects": [
+          { "op": "heal", "amount": 20, "target": "self" }
+        ]
+      },
+      {
+        "name": "Undertow",
+        "cost": ["tarn", "tarn", "plain"],
+        "damage": 90,
+        "text": "The opposing active creature can't retreat during its next turn.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Royal Calm",
+        "text": "This creature has no weakness.",
+        "effects": [
+          { "op": "noWeakness" }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "first-firing",
+    "number": "013",
+    "artKey": "art:card:marshmonarch"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dewbit",
+    "name": "Dewbit",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Mist Nap",
+        "cost": ["tarn"],
+        "damage": 0,
+        "text": "The opposing active creature is now Asleep.",
+        "effects": [
+          { "op": "inflictStatus", "status": "asleep" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "014",
+    "artKey": "art:card:dewbit"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fogstag",
+    "name": "Fogstag",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Dewbit",
+    "hp": 100,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Lost Trail",
+        "cost": ["tarn", "plain"],
+        "damage": 40,
+        "text": "Flip a coin. If heads, the opposing active creature is now Confused.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "inflictStatus", "status": "confused" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Clearing",
+        "text": "When you evolve into this creature, draw 2 cards.",
+        "effects": [
+          {
+            "op": "triggeredAbility",
+            "on": "evolve",
+            "effects": [
+              { "op": "draw", "count": 2 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "015",
+    "artKey": "art:card:fogstag"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "siltcrab",
+    "name": "Siltcrab",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Pinch",
+        "cost": ["tarn", "plain"],
+        "damage": 20,
+        "text": "Flip a coin. If heads, the opposing active creature is now Paralyzed.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "inflictStatus", "status": "paralyzed" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "016",
+    "artKey": "art:card:siltcrab",
+    "resistance": { "type": "plain", "amount": 30 }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bogbastion",
+    "name": "Bogbastion",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Siltcrab",
+    "hp": 130,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Peat Press",
+        "cost": ["tarn", "plain", "plain"],
+        "damage": 60,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sucking Mud",
+        "text": "The opposing active creature's retreat costs 1 more.",
+        "effects": [
+          {
+            "op": "passiveAbility",
+            "scope": "foeActive",
+            "modifiers": [
+              { "stat": "retreatCost", "amount": 1 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "017",
+    "artKey": "art:card:bogbastion",
+    "resistance": { "type": "plain", "amount": 30 }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "heronet",
+    "name": "Heronet",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Spearfish",
+        "cost": ["tarn"],
+        "damage": 0,
+        "text": "Does 20 damage to one opposing benched creature.",
+        "effects": [
+          { "op": "benchSnipe", "amount": 20, "count": 1 }
+        ]
+      },
+      {
+        "name": "Wade In",
+        "cost": ["tarn", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "018",
+    "artKey": "art:card:heronet"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "newtide",
+    "name": "Newtide",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Pull Loose",
+        "cost": ["tarn", "plain"],
+        "damage": 20,
+        "text": "Discard an Energy from the opposing active creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 1, "target": "defender" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "019",
+    "artKey": "art:card:newtide"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "loch-baron",
+    "name": "Loch Baron",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 140,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Toll",
+        "cost": ["tarn", "plain"],
+        "damage": 30,
+        "text": "Draw a card.",
+        "effects": [
+          { "op": "draw", "count": 1 }
+        ]
+      },
+      {
+        "name": "Deep Claim",
+        "cost": ["tarn", "tarn", "plain", "plain"],
+        "damage": 110,
+        "text": "This creature has no weakness during the opponent's next turn.",
+        "effects": [
+          { "op": "noWeakness" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 2,
+    "rules": [
+      "Grand creature: when this is knocked out, the opponent takes 2 prizes."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "first-firing",
+    "number": "020",
+    "artKey": "art:card:loch-baron"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "packmoth",
+    "name": "Packmoth",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Dust Off",
+        "cost": ["plain"],
+        "damage": 10,
+        "text": "Draw a card.",
+        "effects": [
+          { "op": "draw", "count": 1 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "021",
+    "artKey": "art:card:packmoth"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "satchelope",
+    "name": "Satchelope",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Buckle Bash",
+        "cost": ["plain", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "022",
+    "artKey": "art:card:satchelope"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "caravantler",
+    "name": "Caravantler",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Satchelope",
+    "hp": 110,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Long Haul",
+        "cost": ["plain", "plain", "plain"],
+        "damage": 70,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Side Pocket",
+        "text": "Once per turn, you may draw a card.",
+        "effects": [
+          {
+            "op": "oncePerTurnAbility",
+            "effects": [
+              { "op": "draw", "count": 1 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "023",
+    "artKey": "art:card:caravantler"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gearling",
+    "name": "Gearling",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Claim Check",
+        "cost": ["plain", "plain"],
+        "damage": 20,
+        "text": "If the opposing active creature is knocked out this turn, take 1 extra prize.",
+        "effects": [
+          { "op": "prizeValue", "delta": 1 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "first-firing",
+    "number": "024",
+    "artKey": "art:card:gearling"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "field-poultice",
+    "name": "Field Poultice",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Heal 30 damage from one of your creatures."],
+    "trainerType": "item",
+    "effects": [
+      { "op": "heal", "amount": 30, "target": "choose" }
+    ],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "025",
+    "artKey": "art:card:field-poultice"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bitter-tonic",
+    "name": "Bitter Tonic",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Your active creature recovers from all status conditions."],
+    "trainerType": "item",
+    "effects": [
+      { "op": "cureStatuses", "target": "active" }
+    ],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "026",
+    "artKey": "art:card:bitter-tonic"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "seek-whistle",
+    "name": "Seek Whistle",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Search your deck for a basic creature and put it on your bench. Shuffle your deck."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "searchDeck",
+        "count": 1,
+        "filter": { "kind": "pokemon", "stage": "basic" },
+        "to": "bench"
+      }
+    ],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "027",
+    "artKey": "art:card:seek-whistle"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "route-map",
+    "name": "Route Map",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Search your deck for up to 2 Energy and put them in your hand. Shuffle your deck."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "searchDeck",
+        "count": 2,
+        "filter": { "kind": "energy" },
+        "to": "hand"
+      }
+    ],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "028",
+    "artKey": "art:card:route-map"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ash-scoop",
+    "name": "Ash Scoop",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Attach an Energy from your discard pile to your active creature."],
+    "trainerType": "item",
+    "effects": [
+      { "op": "attachFromDiscard", "count": 1, "target": "active" }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "029",
+    "artKey": "art:card:ash-scoop"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "loose-change",
+    "name": "Loose Change",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Flip 2 coins. For each heads, draw a card."],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "coinFlip",
+        "count": 2,
+        "heads": [
+          { "op": "draw", "count": 1 }
+        ]
+      }
+    ],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "030",
+    "artKey": "art:card:loose-change"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "quartermaster-odile",
+    "name": "Quartermaster Odile",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Draw 3 cards."],
+    "trainerType": "supporter",
+    "effects": [
+      { "op": "draw", "count": 3 }
+    ],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "031",
+    "artKey": "art:card:quartermaster-odile"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "courier-tam",
+    "name": "Courier Tam",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Search your deck for up to 2 creatures and put them in your hand. Shuffle your deck."
+    ],
+    "trainerType": "supporter",
+    "effects": [
+      {
+        "op": "searchDeck",
+        "count": 2,
+        "filter": { "kind": "pokemon" },
+        "to": "hand"
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "032",
+    "artKey": "art:card:courier-tam"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "medic-bram",
+    "name": "Medic Bram",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Heal 60 damage from your active creature. It recovers from all status conditions."
+    ],
+    "trainerType": "supporter",
+    "effects": [
+      { "op": "heal", "amount": 60, "target": "active" },
+      { "op": "cureStatuses", "target": "active" }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "033",
+    "artKey": "art:card:medic-bram"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bookkeeper-vance",
+    "name": "Bookkeeper Vance",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Draw 2 cards. Flip a coin. If heads, draw 1 more."],
+    "trainerType": "supporter",
+    "effects": [
+      { "op": "draw", "count": 2 },
+      {
+        "op": "coinFlip",
+        "heads": [
+          { "op": "draw", "count": 1 }
+        ]
+      }
+    ],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "034",
+    "artKey": "art:card:bookkeeper-vance"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "slag-yard",
+    "name": "Slag Yard",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Attacks by Kiln creatures do 10 more damage."],
+    "trainerType": "stadium",
+    "effects": [
+      {
+        "op": "stadium",
+        "type": "kiln",
+        "modifiers": [
+          { "stat": "damageDealt", "amount": 10 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "035",
+    "artKey": "art:card:slag-yard"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "still-basin",
+    "name": "Still Basin",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Every creature's retreat costs 1 less."],
+    "trainerType": "stadium",
+    "effects": [
+      {
+        "op": "stadium",
+        "modifiers": [
+          { "stat": "retreatCost", "amount": -1 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "036",
+    "artKey": "art:card:still-basin"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ballast-vest",
+    "name": "Ballast Vest",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["The creature this is attached to has 20 more HP."],
+    "trainerType": "tool",
+    "effects": [
+      {
+        "op": "tool",
+        "modifiers": [
+          { "stat": "maxHp", "amount": 20 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "037",
+    "artKey": "art:card:ballast-vest"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "whetted-clasp",
+    "name": "Whetted Clasp",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Attacks by the creature this is attached to do 10 more damage."],
+    "trainerType": "tool",
+    "effects": [
+      {
+        "op": "tool",
+        "modifiers": [
+          { "stat": "damageDealt", "amount": 10 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "038",
+    "artKey": "art:card:whetted-clasp"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "kiln-energy",
+    "name": "Kiln Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["kiln"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "first-firing",
+    "number": "039",
+    "artKey": "art:card:kiln-energy",
+    "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tarn-energy",
+    "name": "Tarn Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["tarn"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "first-firing",
+    "number": "040",
+    "artKey": "art:card:tarn-energy",
+    "basicEnergy": true
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "title": "Type Circuit",
+  "tagline": "Eight halls. Sixty cards.",
+  "playerName": "You",
+  "rules": {
+    "deckSize": 60,
+    "prizes": 6,
+    "bench": 5,
+    "hand": 7,
+    "copies": 4,
+    "firstTurnAttack": true,
+    "confusionDamage": 30,
+    "poisonDamage": 10,
+    "burnDamage": 20
+  },
+  "starter": {
+    "name": "Traveler",
+    "deck": [
+      { "card": "puddlink", "count": 4 },
+      { "card": "reedlynx", "count": 3 },
+      { "card": "marshmonarch", "count": 1 },
+      { "card": "siltcrab", "count": 3 },
+      { "card": "bogbastion", "count": 2 },
+      { "card": "newtide", "count": 2 },
+      { "card": "packmoth", "count": 4 },
+      { "card": "satchelope", "count": 3 },
+      { "card": "caravantler", "count": 2 },
+      { "card": "gearling", "count": 2 },
+      { "card": "quartermaster-odile", "count": 3 },
+      { "card": "courier-tam", "count": 2 },
+      { "card": "medic-bram", "count": 2 },
+      { "card": "field-poultice", "count": 3 },
+      { "card": "seek-whistle", "count": 3 },
+      { "card": "route-map", "count": 2 },
+      { "card": "tarn-energy", "count": 19 }
+    ],
+    "extras": [
+      { "card": "crocklet", "count": 3 },
+      { "card": "glazehog", "count": 2 },
+      { "card": "wickit", "count": 2 },
+      { "card": "taperwolf", "count": 1 },
+      { "card": "brickmole", "count": 2 },
+      { "card": "bitter-tonic", "count": 2 },
+      { "card": "loose-change", "count": 2 },
+      { "card": "bookkeeper-vance", "count": 2 },
+      { "card": "ballast-vest", "count": 1 },
+      { "card": "kiln-energy", "count": 20 },
+      { "card": "tarn-energy", "count": 5 }
+    ]
+  },
+  "text": {
+    "sealed": "The door is bricked up. A card reads: under construction.",
+    "locked": "The latch will not move. It wants a seal you do not have.",
+    "save": "The terminal hums. Save your progress?",
+    "welcome": [
+      "Welcome to the Circuit.",
+      "Two halls are open. Win a duel at each to earn its seal.",
+      "The terminal by the crossroads saves your game. Press B or Esc for the menu."
+    ]
+  }
+}

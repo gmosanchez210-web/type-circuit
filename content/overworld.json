@@ -1,0 +1,80 @@
+{
+  "legend": {
+    ".": { "art": "art:tile:1", "solid": false },
+    "p": { "art": "art:tile:2", "solid": false },
+    "T": { "art": "art:tile:3", "solid": true },
+    "~": { "art": "art:tile:4", "solid": true },
+    "H": { "art": "art:tile:5", "solid": true },
+    "R": { "art": "art:tile:6", "solid": true },
+    "D": { "art": "art:tile:7", "solid": false },
+    "L": { "art": "art:tile:8", "solid": true },
+    "?": { "art": "art:tile:9", "solid": true },
+    "S": { "art": "art:tile:10", "solid": true },
+    "f": { "art": "art:tile:11", "solid": false },
+    "F": { "art": "art:tile:12", "solid": false },
+    "W": { "art": "art:tile:13", "solid": true },
+    "A": { "art": "art:tile:16", "solid": true },
+    "B": { "art": "art:tile:17", "solid": true },
+    "C": { "art": "art:tile:18", "solid": false },
+    "X": { "art": "art:tile:19", "solid": false }
+  },
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T............................T",
+    "T..RRRR..RRRR....RRRR..RRRR..T",
+    "T..HDHH..HDHH....HLHH..HLHH..T",
+    "T...p?....p?......p.....p....T",
+    "T.pppppppppppppppppppppppppp.T",
+    "T.p...........pp...........p.T",
+    "T.p..TT.f..T..pp..~~~~~~~..p.T",
+    "T.p..T.ff.....pp..~~~~~~~..p.T",
+    "T.p......TT.f.pp..~~~~~~~.fp.T",
+    "T.p...........pp...........p.T",
+    "T.pppppppppppppppppppppppppp.T",
+    "T.p.T.......S.pp?f...TT.f..p.T",
+    "T.p....T......pp..f......T.p.T",
+    "T.pRRRR..RRRR.pp.RRRR..RRRRp.T",
+    "T.pHLHH..HLHH.pp.HLHH..HLHHp.T",
+    "T.p.p.....p...pp..p.....p..p.T",
+    "T.pppppppppppppppppppppppppp.T",
+    "T....f.......................T",
+    "T.....f.TT..f....f..TT...T...T",
+    "T....T.......................T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawn": { "x": 14, "y": 12 },
+  "save": { "x": 12, "y": 12 },
+  "player": {
+    "down": "art:tile:20",
+    "up": "art:tile:21",
+    "left": "art:tile:22",
+    "right": "art:tile:23"
+  },
+  "doors": [
+    { "slot": 1, "x": 4, "y": 3 },
+    { "slot": 2, "x": 10, "y": 3 },
+    { "slot": 3, "x": 18, "y": 3 },
+    { "slot": 4, "x": 24, "y": 3 },
+    { "slot": 5, "x": 4, "y": 15 },
+    { "slot": 6, "x": 10, "y": 15 },
+    { "slot": 7, "x": 18, "y": 15 },
+    { "slot": 8, "x": 24, "y": 15 }
+  ],
+  "signs": [
+    {
+      "x": 5,
+      "y": 4,
+      "text": "THE FIRING FLOOR. Leader: Marl. Closed-toe shoes only."
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "text": "SLUICE HALL. Leader: Isolde. Opens after the Ember Seal."
+    },
+    {
+      "x": 16,
+      "y": 12,
+      "text": "THE CIRCUIT. Eight halls, eight seals. Gyms 1 and 2 are north."
+    }
+  ]
+}

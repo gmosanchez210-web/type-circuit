@@ -1,0 +1,68 @@
+[
+  {
+    "id": "firing-floor",
+    "slot": 1,
+    "name": "The Firing Floor",
+    "leader": {
+      "name": "Marl Ostrander",
+      "title": "Keeper of the First Fire",
+      "art": "art:leader:1",
+      "sprite": "art:tile:14"
+    },
+    "badge": { "name": "Ember Seal", "color": "#d8562f" },
+    "requires": [],
+    "deck": "marl-deck",
+    "dialogue": "marl",
+    "setId": "first-firing",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WFFFFFFFFFFFFFW",
+        "WFBFFFFFFFFFBFW",
+        "WFFFFFFFFFFFFFW",
+        "WFBFFFCCCFFFBFW",
+        "WFFFFFCCCFFFFFW",
+        "WFBFFFCCCFFFBFW",
+        "WFFFFFCCCFFFFFW",
+        "WFFFFFCCCFFFFFW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  },
+  {
+    "id": "sluice-hall",
+    "slot": 2,
+    "name": "Sluice Hall",
+    "leader": {
+      "name": "Isolde Wray",
+      "title": "Warden of the Gates",
+      "art": "art:leader:2",
+      "sprite": "art:tile:15"
+    },
+    "badge": { "name": "Sluice Seal", "color": "#2e8c8f" },
+    "requires": ["firing-floor"],
+    "deck": "isolde-deck",
+    "dialogue": "isolde",
+    "setId": "first-firing",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WFFFFFFFFFFFFFW",
+        "WFAFFFFFFFFFAFW",
+        "WFFFFFFFFFFFFFW",
+        "WFAFFFCCCFFFAFW",
+        "WFFFFFCCCFFFFFW",
+        "WFAFFFCCCFFFAFW",
+        "WFFFFFCCCFFFFFW",
+        "WFFFFFCCCFFFFFW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  }
+]

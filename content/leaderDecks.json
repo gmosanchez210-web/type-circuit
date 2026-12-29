@@ -1,0 +1,50 @@
+[
+  {
+    "id": "marl-deck",
+    "name": "Open Flame",
+    "difficulty": "normal",
+    "cards": [
+      { "card": "crocklet", "count": 4 },
+      { "card": "glazehog", "count": 3 },
+      { "card": "kilnarch", "count": 2 },
+      { "card": "wickit", "count": 4 },
+      { "card": "taperwolf", "count": 3 },
+      { "card": "brickmole", "count": 3 },
+      { "card": "masonback", "count": 2 },
+      { "card": "flintern", "count": 3 },
+      { "card": "bellowyrm", "count": 1 },
+      { "card": "quartermaster-odile", "count": 4 },
+      { "card": "courier-tam", "count": 2 },
+      { "card": "field-poultice", "count": 3 },
+      { "card": "seek-whistle", "count": 3 },
+      { "card": "ash-scoop", "count": 2 },
+      { "card": "slag-yard", "count": 2 },
+      { "card": "whetted-clasp", "count": 2 },
+      { "card": "kiln-energy", "count": 17 }
+    ]
+  },
+  {
+    "id": "isolde-deck",
+    "name": "Long Water",
+    "difficulty": "hard",
+    "cards": [
+      { "card": "puddlink", "count": 4 },
+      { "card": "reedlynx", "count": 3 },
+      { "card": "marshmonarch", "count": 2 },
+      { "card": "dewbit", "count": 4 },
+      { "card": "fogstag", "count": 3 },
+      { "card": "siltcrab", "count": 3 },
+      { "card": "bogbastion", "count": 2 },
+      { "card": "heronet", "count": 3 },
+      { "card": "loch-baron", "count": 1 },
+      { "card": "quartermaster-odile", "count": 4 },
+      { "card": "courier-tam", "count": 2 },
+      { "card": "medic-bram", "count": 2 },
+      { "card": "seek-whistle", "count": 3 },
+      { "card": "route-map", "count": 2 },
+      { "card": "still-basin", "count": 2 },
+      { "card": "ballast-vest", "count": 3 },
+      { "card": "tarn-energy", "count": 17 }
+    ]
+  }
+]

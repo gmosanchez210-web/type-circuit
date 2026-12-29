@@ -1,0 +1,42 @@
+[
+  {
+    "id": "marl",
+    "speaker": "Marl",
+    "intro": [
+      "Mind the floor. It is hotter than it looks.",
+      "People bring me decks the way they bring me clay. Lumpy. Full of air.",
+      "I put them in the fire and we both find out what they are."
+    ],
+    "challenge": ["So. Shall we see if yours holds?"],
+    "win": [
+      "Huh. Not a single crack.",
+      "Take the Ember Seal. You earned it the slow way, which is the only way.",
+      "Isolde keeps the hall by the water. She will not be as warm about it."
+    ],
+    "lose": [
+      "There it goes. Hear that? That was air in the clay.",
+      "Sweep up, rebuild, come back. The fire is always on."
+    ],
+    "rematch": ["Back again? Good. A second firing is where the color comes out."]
+  },
+  {
+    "id": "isolde",
+    "speaker": "Isolde",
+    "intro": [
+      "You smell like smoke. Marl let you through, then.",
+      "I open one gate at a time. Everyone wants all of them at once.",
+      "Patience is not waiting. It is choosing when."
+    ],
+    "challenge": ["Set your cards down. Let us see what you rush."],
+    "win": [
+      "You waited for it. I saw you wait for it.",
+      "The Sluice Seal is yours. The other six doors are still being built.",
+      "Come back when the circuit is longer."
+    ],
+    "lose": [
+      "You spent everything on the first wave.",
+      "The water will still be here tomorrow. So will I."
+    ],
+    "rematch": ["Again? Then pick your moment better this time."]
+  }
+]

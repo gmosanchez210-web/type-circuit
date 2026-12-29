@@ -1,0 +1,38 @@
+{
+  "types": [
+    {
+      "id": "kiln",
+      "name": "Kiln",
+      "color": "#d8562f",
+      "dark": "#7a2419",
+      "glyph": ["..#..", ".##..", ".###.", "#####", ".###."]
+    },
+    {
+      "id": "tarn",
+      "name": "Tarn",
+      "color": "#2e8c8f",
+      "dark": "#144a57",
+      "glyph": ["..#..", ".###.", "#####", "#####", ".###."]
+    },
+    {
+      "id": "plain",
+      "name": "Plain",
+      "color": "#b7a27a",
+      "dark": "#5e4f3a",
+      "glyph": [".###.", "#...#", "#.#.#", "#...#", ".###."],
+      "wildcard": true
+    }
+  ],
+  "chart": [
+    {
+      "type": "kiln",
+      "weakness": { "type": "tarn", "multiplier": 2 },
+      "resistance": null
+    },
+    {
+      "type": "tarn",
+      "weakness": { "type": "kiln", "multiplier": 2 },
+      "resistance": null
+    }
+  ]
+}

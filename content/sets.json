@@ -1,0 +1,11 @@
+[
+  {
+    "id": "first-firing",
+    "name": "First Firing",
+    "booster": [
+      { "common": 1 },
+      { "common": 3, "uncommon": 2 },
+      { "uncommon": 3, "rare": 1 }
+    ]
+  }
+]

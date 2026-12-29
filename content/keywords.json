@@ -1,0 +1,73 @@
+[
+  {
+    "id": "stoke",
+    "name": "Stoke",
+    "text": "Hits harder for each Energy attached.",
+    "ops": ["damagePerEnergy"]
+  },
+  {
+    "id": "gamble",
+    "name": "Gamble",
+    "text": "The result depends on coin flips.",
+    "ops": ["coinFlip", "flipUntilTails"]
+  },
+  {
+    "id": "vent",
+    "name": "Vent",
+    "text": "Discards attached Energy.",
+    "ops": ["discardEnergy"]
+  },
+  {
+    "id": "mend",
+    "name": "Mend",
+    "text": "Removes damage or status conditions.",
+    "ops": ["heal", "cureStatuses"]
+  },
+  {
+    "id": "scout",
+    "name": "Scout",
+    "text": "Draws cards or searches the deck.",
+    "ops": ["draw", "searchDeck"]
+  },
+  {
+    "id": "salvage",
+    "name": "Salvage",
+    "text": "Attaches Energy from the discard pile.",
+    "ops": ["attachFromDiscard"]
+  },
+  {
+    "id": "skip-shot",
+    "name": "Skip Shot",
+    "text": "Damages the bench. Ignores weakness and resistance.",
+    "ops": ["benchSnipe"]
+  },
+  {
+    "id": "afflict",
+    "name": "Afflict",
+    "text": "Causes a status condition.",
+    "ops": ["inflictStatus"]
+  },
+  {
+    "id": "anchor",
+    "name": "Anchor",
+    "text": "Stops the other side from retreating.",
+    "ops": ["retreatLock"]
+  },
+  {
+    "id": "bounty",
+    "name": "Bounty",
+    "text": "Changes how many prizes a knock out is worth.",
+    "ops": ["prizeValue"]
+  },
+  {
+    "id": "instinct",
+    "name": "Instinct",
+    "text": "An ability that works outside of attacks.",
+    "ops": [
+      "passiveAbility",
+      "triggeredAbility",
+      "oncePerTurnAbility",
+      "noWeakness"
+    ]
+  }
+]
