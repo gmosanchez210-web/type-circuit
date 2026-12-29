@@ -1,0 +1,302 @@
+{
+  "title": "card",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "pokemon",
+        "trainer",
+        "energy"
+      ]
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "basic",
+            "stage1",
+            "stage2"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evolvesFrom": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hp": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "attacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cost": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+            }
+          },
+          "damage": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "damageText": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "name",
+          "cost",
+          "damage",
+          "text",
+          "effects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "abilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "additionalProperties": {}
+            }
+          }
+        },
+        "required": [
+          "name",
+          "text",
+          "effects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "weakness": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+            },
+            "multiplier": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "type",
+            "multiplier"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "resistance": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+            },
+            "amount": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "type",
+            "amount"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retreat": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "prizeValue": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trainerType": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "item",
+            "supporter",
+            "stadium",
+            "tool"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "basicEnergy": {
+      "type": "boolean"
+    },
+    "rarity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "setId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "number": {
+      "type": "string"
+    },
+    "artKey": {
+      "type": "string",
+      "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+    },
+    "artUrl": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "kind",
+    "stage",
+    "evolvesFrom",
+    "hp",
+    "types",
+    "attacks",
+    "abilities",
+    "retreat",
+    "prizeValue",
+    "rules",
+    "trainerType",
+    "effects",
+    "rarity",
+    "setId",
+    "number",
+    "artKey"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,173 @@
+{
+  "title": "game",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "playerName": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "deckSize": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prizes": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "bench": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "hand": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "copies": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "firstTurnAttack": {
+          "type": "boolean"
+        },
+        "confusionDamage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "poisonDamage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "burnDamage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "deckSize",
+        "prizes",
+        "bench",
+        "hand",
+        "copies",
+        "firstTurnAttack",
+        "confusionDamage",
+        "poisonDamage",
+        "burnDamage"
+      ],
+      "additionalProperties": false
+    },
+    "starter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "deck": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "card": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+              },
+              "count": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "card",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "extras": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "card": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+              },
+              "count": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "card",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "name",
+        "deck",
+        "extras"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "object",
+      "properties": {
+        "sealed": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "string"
+        },
+        "save": {
+          "type": "string"
+        },
+        "welcome": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110
+          }
+        }
+      },
+      "required": [
+        "sealed",
+        "locked",
+        "save",
+        "welcome"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "title",
+    "tagline",
+    "playerName",
+    "rules",
+    "starter",
+    "text"
+  ],
+  "additionalProperties": false
+}

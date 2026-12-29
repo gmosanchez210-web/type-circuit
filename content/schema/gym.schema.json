@@ -1,0 +1,173 @@
+{
+  "title": "gym",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "name": {
+      "type": "string"
+    },
+    "leader": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "art": {
+          "type": "string",
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+        },
+        "sprite": {
+          "type": "string",
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "art",
+        "sprite"
+      ],
+      "additionalProperties": false
+    },
+    "badge": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        }
+      },
+      "required": [
+        "name",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
+    },
+    "deck": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "dialogue": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "setId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    },
+    "interior": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "spawn": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "leader": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "exit": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "rows",
+        "spawn",
+        "leader",
+        "exit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "slot",
+    "name",
+    "leader",
+    "badge",
+    "requires",
+    "deck",
+    "dialogue",
+    "setId",
+    "interior"
+  ],
+  "additionalProperties": false
+}
