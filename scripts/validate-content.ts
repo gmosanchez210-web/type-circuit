@@ -7,7 +7,6 @@ import { join, relative } from 'node:path';
 import { z } from 'zod';
 import * as S from '../src/content/schema.ts';
 import { isLocalArtPath } from '../src/art/resolve.ts';
-import { createEconomy } from '../src/economy/index.ts';
 import { createCtx, deckProblems, expandDeck, registry } from '../src/engine/index.ts';
 import { cardText, textDrift } from './card-text.ts';
 import { render } from './gen-schema.ts';
@@ -110,7 +109,6 @@ export function validate(root = '.') {
   Object.keys(economy.cardValue).forEach((id) => { if (!have(id)) err(`economy cardValue: unknown card "${id}"`); });
   unique('packs', economy.packs.map((p) => p.id));
   unique('shops', economy.shops.map((s) => s.id));
-  const eco = createEconomy(economy, cards, game.rules, ctx.review);
   for (const p of economy.packs) {
     const at = `pack ${p.id}`;
     p.sets.forEach((id) => { if (!sets.some((s) => s.id === id)) err(`${at}: unknown set "${id}"`); });
@@ -120,7 +118,7 @@ export function validate(root = '.') {
       for (const [r, odds] of slot.pool === 'hit' ? Object.entries(p.hitOdds) : [[slot.pool, 1] as const]) {
         const list = pool(r);
         if (odds > 0 && list.length < (slot.pool === 'hit' ? 1 : slot.n)) err(`${at}: not enough ${r} cards for its slots`);
-        if (list.length) resale += slot.n * odds * economy.sell.normal * list.reduce((n, c) => n + eco.value(c.id), 0) / list.length;
+        if (list.length) resale += slot.n * odds * economy.sell.normal * list.reduce((n, c) => n + (economy.cardValue[c.id] ?? economy.rarityValue[r] ?? 0), 0) / list.length;
       }
     }
     if (resale >= p.price) err(`${at}: sells back for ${Math.round(resale)} on average, more than its price of ${p.price}`);

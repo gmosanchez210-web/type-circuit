@@ -351,7 +351,7 @@ function Orders({ save, shopId, focus, onView, onOrder }: { save: Save; shopId: 
   const [text, setText] = useState('');
   const all = useMemo(() => eco.orderable(save).sort(bySet), [save.discovered]);
   const list = useMemo(() => { const w = text.toLowerCase().split(/\s+/).filter(Boolean); return all.filter((c) => w.every((x) => `${c.name} ${c.rarity}`.toLowerCase().includes(x))); }, [all, text]);
-  const [at, onPick] = usePick(focus ?? list[0]?.id, onOrder);
+  const [at, onPick] = usePick(focus ?? list[0]?.id, onView);
   const card = list.find((c) => c.id === at) ?? list[0];
   const price = card ? eco.orderPrice(card.id, shopId) : 0;
   return (
