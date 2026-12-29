@@ -68,10 +68,10 @@ export function DeckEditor({ next }: { next: Screen }) {
           <Button key={t.id} font="tiny" selected={q.type === t.id} onClick={() => patch({ type: q.type === t.id ? null : t.id })} label={`Only ${t.name}`}><TypeGlyph type={t.id} /></Button>
         ))}
         <Button font="tiny" onClick={() => patch({ sort: SORTS[(SORTS.indexOf(q.sort) + 1) % SORTS.length] })} label={`Sort by ${q.sort}`}>{`Sort ${q.sort === 'number' ? 'no.' : q.sort}`}</Button>
+        <Button font="tiny" selected={q.inDeck} onClick={() => patch({ inDeck: !q.inDeck })}>In deck</Button>
       </div>
       <div className="row" style={{ position: 'absolute', left: 4, top: 20, gap: 1 }}>
         {KINDS.map((k) => <Button key={k.label} font="tiny" selected={q.kind === k.id} onClick={() => patch({ kind: k.id })}>{k.label}</Button>)}
-        <Button font="tiny" selected={q.inDeck} onClick={() => patch({ inDeck: !q.inDeck })}>In deck</Button>
       </div>
       <div ref={rows} className="rows scroll">
         {list.map((c) => {

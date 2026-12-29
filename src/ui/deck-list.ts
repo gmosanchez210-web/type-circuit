@@ -19,5 +19,5 @@ export function listCards(cards: Card[], q: Query, owned: Record<string, number>
     .sort((a, b) => by[q.sort](a, b) || by.number(a, b));
 }
 export const KINDS: { id: Card['kind'] | null; label: string }[] = [
-  { id: null, label: 'All' }, { id: CREATURE_KIND, label: 'Crea' }, { id: 'trainer', label: 'Trnr' }, { id: 'energy', label: 'Enrg' },
+  { id: null, label: 'All' }, { id: CREATURE_KIND, label: 'Creature' }, { id: 'trainer', label: 'Trainer' }, { id: 'energy', label: 'Energy' },
 ];

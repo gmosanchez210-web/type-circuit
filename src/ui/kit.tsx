@@ -117,9 +117,9 @@ export function CardBack({ w, h }: { w: number; h: number }) {
   return (
     <svg className="frame" width={w} height={h} viewBox={`0 0 ${w} ${h}`} shapeRendering="crispEdges" aria-hidden>
       <path fill={INK} d={`M0 0h${w}v${h}h-${w}z`} /><path fill="#31506b" d={`M1 1h${w - 2}v${h - 2}h-${w - 2}z`} />
-      <path fill="#e3b23c" fillRule="evenodd" d={`M${cx - r} ${cy - r}h${2 * r}v${2 * r}h-${2 * r}zM${cx - r + 1} ${cy - r + 1}v${2 * r - 2}h${2 * r - 2}v-${2 * r - 2}z`} />
-      <path fill="#e3b23c" d={`M${cx} 2h1v${cy - r - 2}h-1zM${cx - 1} ${cy + r}h1v${h - cy - r - 2}h-1z`} />
-      <path fill={PAPER} d={`M${cx - 1} ${cy - 1}h2v2h-2z`} />
+      <path fill="#e3b23c" fillRule="evenodd" d={`M${cx - r} ${cy - r}h${2 * r + 1}v${2 * r}h-${2 * r + 1}zM${cx - r + 1} ${cy - r + 1}v${2 * r - 2}h${2 * r - 1}v-${2 * r - 2}z`} />
+      <path fill="#e3b23c" d={`M${cx} 2h1v${cy - r - 2}h-1zM${cx} ${cy + r}h1v${h - cy - r - 2}h-1z`} />
+      <path fill={PAPER} d={`M${cx - 1} ${cy - 1}h3v2h-3z`} />
     </svg>
   );
 }

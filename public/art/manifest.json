@@ -1,1 +1,26 @@
-{}
+{
+  "art:tile:1": "art/tiles/1.svg",
+  "art:tile:2": "art/tiles/2.svg",
+  "art:tile:3": "art/tiles/3.svg",
+  "art:tile:4": "art/tiles/4.svg",
+  "art:tile:5": "art/tiles/5.svg",
+  "art:tile:6": "art/tiles/6.svg",
+  "art:tile:7": "art/tiles/7.svg",
+  "art:tile:8": "art/tiles/8.svg",
+  "art:tile:9": "art/tiles/9.svg",
+  "art:tile:10": "art/tiles/10.svg",
+  "art:tile:11": "art/tiles/11.svg",
+  "art:tile:12": "art/tiles/12.svg",
+  "art:tile:13": "art/tiles/13.svg",
+  "art:tile:14": "art/tiles/14.svg",
+  "art:tile:15": "art/tiles/15.svg",
+  "art:tile:16": "art/tiles/16.svg",
+  "art:tile:17": "art/tiles/17.svg",
+  "art:tile:18": "art/tiles/18.svg",
+  "art:tile:19": "art/tiles/19.svg",
+  "art:tile:20": "art/tiles/20.svg",
+  "art:tile:21": "art/tiles/21.svg",
+  "art:tile:22": "art/tiles/22.svg",
+  "art:tile:23": "art/tiles/23.svg",
+  "art:splash:title": "art/splash.svg"
+}

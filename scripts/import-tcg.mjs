@@ -7,7 +7,7 @@
  *
  * It never guesses. A text maps only if every word of it is recognised by the rules below; otherwise
  * the whole text becomes one { op: "manual", text, source } effect. The engine blocks such cards and
- * the report lists them. `--types` renames source types, e.g. { "Colorless": "plain" }.
+ * the report lists them. `--types` renames source types, e.g. { "Colorless": "my-type" }.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
