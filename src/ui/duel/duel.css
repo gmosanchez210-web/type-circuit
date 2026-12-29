@@ -1,0 +1,50 @@
+.duel { position: absolute; inset: 0; background: var(--ink); }
+.duel .between { justify-content: space-between; }
+.duel .field { position: absolute; left: 0; top: 0; width: 168px; height: 160px; overflow: hidden; background: #a9b894; }
+.duel .half { position: absolute; left: 0; right: 0; } .duel .far { top: 0; height: 65px; background: #93a886; } .duel .near { top: 65px; height: 64px; background: #a9b894; }
+.duel .field::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: 64px; height: 1px; background: #5d7568; }
+.duel .slot { position: absolute; width: 16px; height: 22px; box-shadow: inset 0 0 0 1px rgb(63 95 58 / .35); }
+.duel .spot { position: absolute; z-index: 2; }
+.duel .spot .mini.selected { transform: none; }
+.duel .pips { position: absolute; left: 2px; top: 2px; display: flex; flex-direction: column; gap: 0; background: var(--ink); }
+.duel .pips i { width: 3px; height: 3px; box-shadow: inset 0 0 0 .5px var(--ink); }
+.duel .benchhp { position: absolute; left: 2px; bottom: 2px; }
+.duel .hp { background: var(--ink); padding: 1px; flex: none; } .duel .hp i { display: block; height: 100%; transition: width 320ms cubic-bezier(.2, .8, .3, 1); }
+.duel .info { position: absolute; width: 90px; height: 38px; padding: 2px 3px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); display: flex; flex-direction: column; gap: 1px; }
+.duel .badge { padding: 1px 2px; height: 7px; }
+.duel .counts { position: absolute; width: 37px; height: 38px; display: flex; flex-direction: column; gap: 3px; padding-top: 1px; }
+.duel .prizes { display: flex; justify-content: space-between; } .duel .prizes i { width: 5px; height: 7px; background: #31506b; box-shadow: inset 0 0 0 1px var(--ink); } .duel .prizes i.gone { background: transparent; box-shadow: inset 0 0 0 1px rgb(27 36 48 / .3); }
+.duel .discard { display: block; width: 37px; padding-bottom: 1px; border-bottom: 1px solid rgb(27 36 48 / .45); } .duel .discard:focus-visible { outline: 1px solid var(--kiln); outline-offset: 1px; }
+.duel .rival { position: absolute; right: 3px; top: 3px; display: flex; gap: 3px; } .duel .rival img { box-shadow: 0 0 0 1px var(--ink); }
+.duel .whose { background: #5b6b62; padding: 2px; } .duel .whose.mine { background: var(--gold); }
+.duel .stadium { position: absolute; left: 3px; top: 106px; width: 70px; height: 22px; display: flex; align-items: center; gap: 3px; }
+.duel .hand { position: absolute; left: 0; top: 130px; width: 168px; height: 30px; background: #31443f; }
+.duel .held { position: absolute; top: 4px; } .duel .held:hover, .duel .held:focus-within { z-index: 31 !important; }
+.duel .held .mini:focus-visible { transform: translateY(-2px); }
+.duel .flag { position: absolute; right: 0; top: 0; background: var(--red); padding: 1px 2px; }
+
+.duel .side { position: absolute; left: 168px; top: 0; width: 72px; height: 160px; background: var(--ink); display: flex; flex-direction: column; }
+.duel .head { display: flex; justify-content: space-between; align-items: center; height: 11px; padding: 0 0 0 4px; background: #2b3846; flex: none; }
+.duel .menubtn { padding: 3px 4px; } .duel .menubtn:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }
+.duel .log { flex: 1; min-height: 0; padding: 3px 4px; display: flex; flex-direction: column; gap: 3px; } .duel .log .line.turn { padding-top: 3px; border-top: 1px solid #2b3846; } .duel .log .line.review { background: #5c1a12; margin: 0 -2px; padding: 2px; }
+.duel .actions { flex: none; padding: 3px; background: #2b3846; display: flex; flex-direction: column; gap: 2px; }
+.duel .actions .btn { min-height: 11px; padding: 2px 3px; } .duel .moves { display: flex; flex-direction: column; gap: 2px; max-height: 60px; }
+.duel .attack { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 1px; padding: 2px 3px 3px !important; } .duel .attack.cannot { background: #8f8a78; box-shadow: inset 0 0 0 1px var(--ink); }
+.duel .ability { background: #f6e3b0; }
+.duel .split { display: flex; gap: 2px; } .duel .split .btn { flex: 1 1 auto; }
+
+.duel .overlay { z-index: 35; } .duel .picker .panel { padding: 7px; display: flex; flex-direction: column; gap: 5px; }
+.duel .grid { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; padding: 5px 1px 2px; }
+.duel .cell { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 27px; }
+.duel .foot { display: flex; align-items: center; gap: 3px; flex: none; }
+
+/* Hits land at once and hold; the board barely moves. */
+.duel .shake { animation: shake 240ms steps(1) 120ms; } @keyframes shake { 0%, 50% { transform: translateX(-2px); } 25%, 75% { transform: translateX(2px); } 100% { transform: none; } }
+.duel .lunge-up { animation: up 260ms steps(3); z-index: 3; } @keyframes up { 40% { transform: translate(5px, -7px); } }
+.duel .lunge-down { animation: down 260ms steps(3); z-index: 3; } @keyframes down { 40% { transform: translate(-5px, 7px); } }
+.duel .pop { position: absolute; z-index: 32; padding: 3px 4px 1px; transform: translate(-50%, -50%); background: var(--red); box-shadow: 0 0 0 1px var(--ink); pointer-events: none; animation: pop 1100ms both 120ms; }
+.duel .pop .text { white-space: nowrap; } .duel .pop.heal { background: #3f5f3a; } .duel .pop.ko { background: var(--ink); box-shadow: 0 0 0 1px var(--gold); }
+@keyframes pop { 0% { opacity: 0; transform: translate(-50%, 0); } 9% { opacity: 1; transform: translate(-50%, -50%); } 88% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(-50%, -50%); } }
+.duel .coins { position: absolute; z-index: 33; left: 0; right: 0; top: 56px; height: 18px; display: flex; justify-content: center; align-items: center; gap: 3px; background: rgb(27 36 48 / .8); pointer-events: none; }
+.duel .coin { width: 12px; height: 12px; border-radius: 50%; display: grid; place-items: center; background: #6c7a86; box-shadow: inset 0 0 0 1px var(--ink); animation: coin 420ms steps(6) both; } .duel .coin.heads { background: var(--gold); }
+@keyframes coin { 0% { transform: translateY(-14px) scaleX(1); } 30% { transform: translateY(-18px) scaleX(.1); } 55% { transform: translateY(-10px) scaleX(1); } 75% { transform: translateY(-4px) scaleX(.1); } 100% { transform: none; } }

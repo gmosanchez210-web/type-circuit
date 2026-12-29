@@ -1,0 +1,30 @@
+.wmap { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+.wmap .land { position: absolute; left: 0; top: 0; will-change: transform; }
+.wmap .land > img, .wmap .land > .at { position: absolute; }
+.wmap .walker { position: absolute; left: 0; top: 0; }
+.doorplate { display: flex; align-items: center; justify-content: center; width: 9px; height: 9px; background: var(--paper); box-shadow: 0 0 0 1px var(--ink); }
+
+.wtalk { position: absolute; inset: 0; z-index: 15; cursor: pointer; }
+.wtalk .box { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 44px; padding: 9px 9px 0; animation: settle var(--settle); }
+.wtalk .face { position: absolute; left: 4px; bottom: 50px; width: 52px; height: 52px; padding: 2px; background: var(--ink); animation: settle var(--settle); }
+.wtalk .who { position: absolute; left: 58px; bottom: 50px; padding: 3px 5px 2px; background: var(--ink); color: var(--paper); }
+.wtalk .who.solo { left: 4px; }
+.wtalk .more { position: absolute; right: 7px; bottom: 6px; width: 5px; height: 3px; background: var(--kiln); clip-path: polygon(0 0, 100% 0, 50% 100%); animation: more 640ms steps(2, jump-none) infinite; }
+@keyframes more { to { transform: translateY(1px); opacity: .25; } }
+
+.gymseal { flex: none; display: block; }
+.wtitle { position: absolute; inset: 0; background: var(--ink); overflow: hidden; }
+.wtitle > img { position: absolute; left: -22px; top: 0; width: 284px; height: 160px; }
+.wtitle .name { position: absolute; left: 0; right: 0; top: 5px; display: grid; justify-items: center; }
+.wtitle .tag { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; display: grid; place-items: center; background: var(--ink); }
+.wtitle .panel { animation: settle var(--settle); }
+
+.versus { position: absolute; inset: 0; background: var(--paper); }
+.versus .head { position: absolute; inset: 0 0 auto; height: 14px; padding: 0 6px; display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: var(--paper); }
+.versus .corner { position: absolute; top: 14px; width: 120px; height: 86px; padding: 4px 7px; display: flex; flex-direction: column; gap: 3px; }
+.versus .corner.you { left: 0; background: #cfd9c4; }
+.versus .corner.foe { right: 0; background: #e6c9a8; align-items: flex-end; }
+.versus .face { width: 52px; height: 52px; padding: 2px; background: var(--ink); overflow: hidden; flex: none; }
+.versus .face > div { width: 48px; height: 48px; background: #6f9150; }
+.versus .vs { position: absolute; left: 107px; top: 32px; width: 26px; height: 17px; display: grid; place-items: center; background: var(--gold); box-shadow: 0 0 0 1px var(--ink); }
+.versus .foot { position: absolute; left: 0; right: 0; top: 100px; bottom: 0; padding: 6px; border-top: 1px solid var(--ink); }
