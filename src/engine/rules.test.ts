@@ -245,3 +245,8 @@ it('state is immutable: a frozen state can be played from', () => {
   expect(act(ctx, s, end).turn).toBe(7);
 });
 it('energy fixtures provide their type', () => expect(energy('x', 'blue').types).toEqual(['blue']));
+it('an effect whose creature has left play finds no source and says so', () => {
+  const s = board(ctx, {}, {});
+  s.queue = [{ t: 'fx', effect: { op: 'heal', amount: 10 }, src: { player: 0, uid: 424242, card: 'dummy', kind: 'ability' } }];
+  expect(texts(act(ctx, s, { type: 'endTurn' }))).toContain('no damage to heal');
+});

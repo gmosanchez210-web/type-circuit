@@ -1,0 +1,377 @@
+{
+  "data": [
+    {
+      "id": "sample-1",
+      "name": "Potterling",
+      "supertype": "Pokémon",
+      "subtypes": [
+        "Basic"
+      ],
+      "hp": "70",
+      "types": [
+        "Kiln"
+      ],
+      "attacks": [
+        {
+          "name": "Tap",
+          "cost": [
+            "Kiln"
+          ],
+          "convertedEnergyCost": 1,
+          "damage": "10",
+          "text": ""
+        },
+        {
+          "name": "Kiln Count",
+          "cost": [
+            "Kiln",
+            "Plain"
+          ],
+          "convertedEnergyCost": 2,
+          "damage": "20×",
+          "text": "This attack does 20 damage for each Kiln Energy attached to this Pokémon."
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Tarn",
+          "value": "×2"
+        }
+      ],
+      "retreatCost": [
+        "Plain"
+      ],
+      "rarity": "Common",
+      "number": "1",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/1.png",
+        "large": "https://example.invalid/1_large.png"
+      }
+    },
+    {
+      "id": "sample-2",
+      "name": "Potterhulk",
+      "supertype": "Pokémon",
+      "subtypes": [
+        "Stage 1"
+      ],
+      "hp": "70",
+      "types": [
+        "Kiln"
+      ],
+      "attacks": [
+        {
+          "name": "Hot Hands",
+          "cost": [
+            "Kiln",
+            "Plain"
+          ],
+          "convertedEnergyCost": 2,
+          "damage": "30+",
+          "text": "Flip a coin. If heads, this attack does 30 more damage."
+        },
+        {
+          "name": "Full Burn",
+          "cost": [
+            "Kiln",
+            "Kiln"
+          ],
+          "convertedEnergyCost": 2,
+          "damage": "90",
+          "text": "Discard 2 Energy from this Pokémon."
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Tarn",
+          "value": "×2"
+        }
+      ],
+      "retreatCost": [
+        "Plain"
+      ],
+      "rarity": "Common",
+      "evolvesFrom": "Potterling",
+      "resistances": [
+        {
+          "type": "Plain",
+          "value": "-30"
+        }
+      ],
+      "number": "2",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/2.png",
+        "large": "https://example.invalid/2_large.png"
+      }
+    },
+    {
+      "id": "sample-3",
+      "name": "Grand Potterhulk",
+      "supertype": "Pokémon",
+      "subtypes": [
+        "Basic",
+        "grand"
+      ],
+      "hp": "70",
+      "types": [
+        "Kiln"
+      ],
+      "attacks": [
+        {
+          "name": "Far Toss",
+          "cost": [
+            "Kiln"
+          ],
+          "convertedEnergyCost": 1,
+          "damage": "",
+          "text": "This attack does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Tarn",
+          "value": "×2"
+        }
+      ],
+      "retreatCost": [
+        "Plain"
+      ],
+      "rarity": "Common",
+      "rules": [
+        "Grand rule: When your Grand creature is Knocked Out, your opponent takes 2 Prize cards."
+      ],
+      "abilities": [
+        {
+          "name": "Old Pocket",
+          "text": "Once during your turn, you may draw a card.",
+          "type": "Ability"
+        }
+      ],
+      "number": "3",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/3.png",
+        "large": "https://example.invalid/3_large.png"
+      }
+    },
+    {
+      "id": "sample-4",
+      "name": "Echo Newt",
+      "supertype": "Pokémon",
+      "subtypes": [
+        "Basic"
+      ],
+      "hp": "70",
+      "types": [
+        "Kiln"
+      ],
+      "attacks": [
+        {
+          "name": "Copycat",
+          "cost": [
+            "Plain"
+          ],
+          "convertedEnergyCost": 1,
+          "damage": "",
+          "text": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Tarn",
+          "value": "×2"
+        }
+      ],
+      "retreatCost": [
+        "Plain"
+      ],
+      "rarity": "Common",
+      "number": "4",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/4.png",
+        "large": "https://example.invalid/4_large.png"
+      }
+    },
+    {
+      "id": "sample-5",
+      "name": "Odd Lantern",
+      "supertype": "Pokémon",
+      "subtypes": [
+        "Basic",
+        "Relic"
+      ],
+      "hp": "70",
+      "types": [
+        "Kiln"
+      ],
+      "attacks": [
+        {
+          "name": "Flicker",
+          "cost": [
+            "Kiln"
+          ],
+          "convertedEnergyCost": 1,
+          "damage": "20+",
+          "text": "Flip a coin. If heads, this attack does 20 more damage. If tails, this attack does nothing."
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Tarn",
+          "value": "+20"
+        }
+      ],
+      "retreatCost": [
+        "Plain"
+      ],
+      "rarity": "Common",
+      "number": "5",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/5.png",
+        "large": "https://example.invalid/5_large.png"
+      }
+    },
+    {
+      "id": "sample-6",
+      "name": "Plain Broth",
+      "supertype": "Trainer",
+      "subtypes": [
+        "Item"
+      ],
+      "rules": [
+        "Heal 30 damage from 1 of your Pokémon.",
+        "You may play any number of Item cards during your turn."
+      ],
+      "rarity": "Common",
+      "number": "6",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/6.png",
+        "large": "https://example.invalid/6_large.png"
+      }
+    },
+    {
+      "id": "sample-7",
+      "name": "Warden Pell",
+      "supertype": "Trainer",
+      "subtypes": [
+        "Supporter"
+      ],
+      "rules": [
+        "Draw 2 cards. If you have no cards left in your deck, draw 3 more.",
+        "You may play only 1 Supporter card during your turn."
+      ],
+      "rarity": "Uncommon",
+      "number": "7",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/7.png",
+        "large": "https://example.invalid/7_large.png"
+      }
+    },
+    {
+      "id": "sample-8",
+      "name": "Kiln Energy",
+      "supertype": "Energy",
+      "subtypes": [
+        "Basic"
+      ],
+      "number": "8",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/8.png",
+        "large": "https://example.invalid/8_large.png"
+      }
+    },
+    {
+      "id": "sample-9",
+      "name": "Braided Energy",
+      "supertype": "Energy",
+      "subtypes": [
+        "Special"
+      ],
+      "rules": [
+        "This card provides every type of Energy but only 1 at a time."
+      ],
+      "number": "9",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/9.png",
+        "large": "https://example.invalid/9_large.png"
+      }
+    },
+    {
+      "id": "sample-10",
+      "name": "Gustling",
+      "supertype": "Pokémon",
+      "subtypes": [
+        "Basic"
+      ],
+      "hp": "70",
+      "types": [
+        "Gale"
+      ],
+      "attacks": [
+        {
+          "name": "Gust",
+          "cost": [
+            "Gale"
+          ],
+          "convertedEnergyCost": 1,
+          "damage": "20",
+          "text": ""
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Tarn",
+          "value": "×2"
+        }
+      ],
+      "retreatCost": [
+        "Plain"
+      ],
+      "rarity": "Common",
+      "number": "10",
+      "set": {
+        "id": "sample",
+        "name": "Sample Set"
+      },
+      "images": {
+        "small": "https://example.invalid/10.png",
+        "large": "https://example.invalid/10_large.png"
+      }
+    }
+  ]
+}
