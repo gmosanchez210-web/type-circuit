@@ -108,7 +108,7 @@
     "rematch": ["Again. Good. Stone does not mind being asked twice."],
     "rival": {
       "before": [
-        "Do not go in there. He just stands there. Nothing gets through.",
+        "Do not bother. He just stands there. Nothing gets through.",
         "I bought all the strongest cards I could find and they fell over like a bad wall."
       ],
       "after": [
@@ -124,7 +124,7 @@
     "intro": [
       "Hi! Hello! Do not touch the rail. Or that. Or, honestly, any of it.",
       "Half my cards are a coin flip. People call that luck. I call it a measured risk.",
-      "The kid outside keeps playing it safe and then snapping. Bad wiring."
+      "The kid in the corner keeps playing it safe and then snapping. Bad wiring."
     ],
     "challenge": ["Hands dry? Great. Throw the switch!"],
     "win": [

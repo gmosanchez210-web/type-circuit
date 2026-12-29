@@ -8,7 +8,7 @@ Read this first. These rules outlive any conversation or context compaction.
 - The only sanctioned exceptions are *format vocabulary*, not content:
   - the literal `kind: "pokemon"` required by the internal card format. It is spelled once in
     `src/content/schema.ts` (`CREATURE_KIND`), appears as data in card JSON, and in the importer;
-  - `scripts/import-tcg.mjs` and its test, which must recognise the words of the input format.
+  - `scripts/import-tcg*`, which must recognise the words of the input format.
   `npm run validate:content` fails if it appears anywhere else.
 - Every name, card text, gym, type and dialogue line lives only in `content/*.json`.
   Code never hardcodes a species, type or card name. Types come from `content/types.json`.
@@ -31,6 +31,9 @@ Read this first. These rules outlive any conversation or context compaction.
 ## 3. Importer
 - `scripts/import-tcg.mjs` never guesses. Unrecognised text becomes
   `{ op: "manual", text, source }` and is listed in the report.
+
+- Seed card text is generated from effects (`scripts/card-text.ts`). Never write one without the other.
+- `npm run audit:seed` must report zero wrong mappings.
 
 ## 4. Process
 - Work milestone by milestone. One git commit per milestone. **Update HANDOFF.md every milestone.**

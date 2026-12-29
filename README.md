@@ -15,6 +15,7 @@ Needs Node 22.18 or newer.
 |---|---|
 | `npm run check` | Types, tests with engine coverage, content check, build |
 | `npm run import -- cards.json` | Converts API-shaped card data and writes `import-report.md` |
+| `npm run audit:seed` | Runs the seed cards through the importer and writes `seed-import-report.md` |
 | `npm run replay examples/duel-gym1.json` | Replays a duel and checks its hash |
 | `npm run replay:record` | Records an AI duel |
 | `npm run validate:content` | Checks `content/`, art manifest and the IP firewall |

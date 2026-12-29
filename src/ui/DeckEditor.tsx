@@ -16,7 +16,7 @@ interface RowProps { card: Card; n: number; owned: number; on: boolean; onPick(i
 const Row = memo(function Row({ card: c, n, owned, on, onPick, onChange }: RowProps) {
   return (
     <div className={`cardrow ${on ? 'on' : ''}`}>
-      <button type="button" className="name" data-id={c.id} onClick={() => onPick(c.id, true)} onFocus={() => onPick(c.id, false)} aria-label={`${c.name}, ${n} in deck, ${owned} owned`}>
+      <button type="button" className="name" data-id={c.id} onClick={() => onPick(c.id, true)} onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) onPick(c.id, false); }} aria-label={`${c.name}, ${n} in deck, ${owned} owned`}>
         {c.types[0] ? <TypeGlyph type={c.types[0]} /> : <i className="dot" />}
         <Text clip={78} color={ctx.review[c.id].length ? '#a32b1c' : undefined}>{c.name}</Text>
       </button>
