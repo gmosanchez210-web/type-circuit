@@ -10,3 +10,13 @@ export function Seal({ color, size = 11 }: { color?: string; size?: number }) {
     </svg>
   );
 }
+
+/** How many of a leader's three decks you have beaten. */
+export function Tiers({ beaten, color = INK }: { beaten: number; color?: string }) {
+  return (
+    <svg width={17} height={5} viewBox="0 0 17 5" shapeRendering="crispEdges" role="img" aria-label={`${beaten} of 3 decks beaten`} style={{ flex: 'none' }}>
+      {[0, 1, 2].map((i) => <path key={i} fill={color} fillRule="evenodd" d={`M${i * 6} 0h5v5h-5z${i < beaten ? '' : `M${i * 6 + 1} 1v3h3v-3z`}`} />)}
+      {[0, 1, 2].slice(0, beaten).map((i) => <path key={i} fill="#e3b23c" d={`M${i * 6 + 1} 1h3v3h-3z`} />)}
+    </svg>
+  );
+}

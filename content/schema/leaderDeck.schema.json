@@ -10,6 +10,11 @@
     "name": {
       "type": "string"
     },
+    "tier": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
     "difficulty": {
       "type": "string",
       "enum": [
@@ -45,6 +50,7 @@
   "required": [
     "id",
     "name",
+    "tier",
     "difficulty",
     "cards"
   ],

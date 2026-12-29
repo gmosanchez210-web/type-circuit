@@ -48,7 +48,7 @@ it('finds problems anywhere in a card', () => {
 it('every registered op has its own test file', () => {
   const files = readdirSync(new URL('./effects', import.meta.url));
   for (const op of Object.keys(registry)) expect(files).toContain(`${op}.test.ts`);
-  expect(Object.keys(registry)).toHaveLength(20);
+  expect(Object.keys(registry)).toHaveLength(25);
 });
 it('the queue refuses to skip an op that dodged review', () => {
   const s = board(ctx);

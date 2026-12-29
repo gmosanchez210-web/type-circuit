@@ -18,7 +18,7 @@ function freshSave(): Save {
   const collection = { ...deck };
   for (const e of game.starter.extras) collection[e.card] = (collection[e.card] ?? 0) + e.count;
   return {
-    version: SAVE_VERSION, deck, collection, badges: [], pos: { ...overworld.spawn, facing: 'down' },
+    version: SAVE_VERSION, deck, collection, badges: [], tiers: {}, pos: { ...overworld.spawn, facing: 'down' },
     seed: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1, record: { wins: 0, losses: 0 },
   };
 }
@@ -92,7 +92,7 @@ export function App() {
       case 'overworld': return <Overworld />;
       case 'gym': return <GymScreen key={screen.gymId} gymId={screen.gymId} result={screen.result} />;
       case 'preduel': return <PreDuel gymId={screen.gymId} />;
-      case 'duel': return <DuelScreen key={screen.seed} gymId={screen.gymId} difficulty={screen.difficulty} seed={screen.seed} />;
+      case 'duel': return <DuelScreen key={screen.seed} gymId={screen.gymId} tier={screen.tier} seed={screen.seed} />;
       case 'pack': return <PackScreen cards={screen.cards} next={screen.next} />;
       case 'deck': return <DeckEditor next={screen.next} />;
       case 'save': return <SaveScreen next={screen.next} />;

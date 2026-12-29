@@ -4,11 +4,11 @@ import { count } from './shared.ts';
 
 export default defineEffect({
   name: 'attachFromDiscard',
-  params: z.strictObject({ count, type: z.string().optional(), target: z.enum(['self', 'active']).default('self') }),
+  params: z.strictObject({ count, type: z.string().optional(), basic: z.boolean().optional(), target: z.enum(['self', 'active']).default('self') }),
   where: RESOLVING,
   apply(fx, p) {
     const c = p.target === 'self' ? fx.self() : fx.me().active;
-    const options = fx.me().discard.filter((i) => fx.card(i).kind === 'energy' && fx.energyIs(i, p.type));
+    const options = fx.me().discard.filter((i) => fx.card(i).kind === 'energy' && fx.energyIs(i, p.type) && (!p.basic || !!fx.card(i).basicEnergy));
     const n = Math.min(p.count, options.length);
     if (!c || !n) return fx.log('No Energy to recover.');
     const same = new Set(options.map((i) => i.card)).size === 1;

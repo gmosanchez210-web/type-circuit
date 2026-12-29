@@ -64,6 +64,10 @@ const RULES = [
     const [heads, tails] = sides.map((s) => s.effects);
     return { effects: [{ op: 'coinFlip', heads, ...(tails.length ? { tails } : {}) }], mode: sides.some((s) => s.modes.length) ? 'plus' : undefined };
   }],
+  [['attack'], 'Flip a coin\\. If tails, this attack does nothing\\.', () => ({ effects: [{ op: 'coinFlip', tails: [{ op: 'failAttack' }] }] })],
+  [['attack'], `This attack does (\\d+) (more )?damage for each damage counter on (this ${P}|${FOE})\\.`, (m) => ({
+    effects: [{ op: 'damagePerCounter', amount: +m[1], of: m[3].startsWith('this') ? 'self' : 'defender' }], mode: m[2] ? 'plus' : 'times', amount: +m[1],
+  })],
   [['attack'], 'This attack does (\\d+) more damage\\.', (m) => ({ effects: [{ op: 'damage', amount: +m[1] }], mode: 'plus' })],
   [['attack'], `This ${P} also does (\\d+) damage to itself\\.`, (m) => ({ effects: [{ op: 'damage', amount: +m[1], target: 'self' }] })],
   [['attack'], `This attack (also )?does (\\d+) damage to (\\d) of your opponent's Benched ${P}\\.(?: \\(Don't apply Weakness and Resistance for Benched ${P}\\.\\))?`, (m) => ({
@@ -76,12 +80,16 @@ const RULES = [
     if ((m[2] && !t) || (where === 'trainer' && m[3].startsWith('this'))) return null;
     return { effects: [{ op: 'discardEnergy', count: m[1] === 'all' ? 'all' : num(m[1]), ...(t ? { type: t } : {}), target: m[3].startsWith('this') ? 'self' : 'defender' }] };
   }],
-  [CREATURE, `Attach (up to )?${N} ${TYPE}Energy cards? from your discard pile to this ${P}\\.`, (m, type) => {
-    // "Basic Energy" is stricter than the op can express, so it stays manual (type() rejects "Basic").
-    const t = m[3] && type(m[3]);
-    if (m[3] && !t) return null;
-    return { effects: [{ op: 'attachFromDiscard', count: num(m[2]), ...(t ? { type: t } : {}), target: 'self' }] };
+  [CREATURE, `Attach (up to )?${N} (Basic )?${TYPE}Energy cards? from your discard pile to this ${P}\\.`, (m, type) => {
+    const t = m[4] && type(m[4]);
+    if (m[4] && !t) return null;
+    return { effects: [{ op: 'attachFromDiscard', count: num(m[2]), ...(t ? { type: t } : {}), ...(m[3] ? { basic: true } : {}), target: 'self' }] };
   }],
+  [['attack'], `Switch this ${P} with (?:1|one) of your Benched ${P}\\.`, () => ({ effects: [{ op: 'switchSelf' }] })],
+  [['trainer'], `Switch your Active ${P} with (?:1|one) of your Benched ${P}\\.`, () => ({ effects: [{ op: 'switchSelf' }] })],
+  [ANY, `Switch out ${FOE} to the Bench\\. \\(Your opponent chooses the new Active ${P}\\.\\)`, () => ({ effects: [{ op: 'gust', chooser: 'opponent' }] })],
+  [ANY, `Switch in (?:1|one) of your opponent's Benched ${P} to the Active Spot\\.`, () => ({ effects: [{ op: 'gust', chooser: 'you' }] })],
+  [['attack'], `During your opponent's next turn, this ${P} takes (\\d+) less damage from attacks \\(after applying Weakness and Resistance\\)\\.`, (m) => ({ effects: [{ op: 'shield', amount: +m[1] }] })],
 
   [ANY, `Search your deck for (?:up to )?${N} Basic ${P} and put (?:it|them) onto your Bench\\.${SHUFFLE}`, (m) => ({
     effects: [{ op: 'searchDeck', count: num(m[1]), filter: { kind: 'pokemon', stage: 'basic' }, to: 'bench' }],

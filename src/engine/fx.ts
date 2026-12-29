@@ -48,8 +48,8 @@ export class Fx {
   }
   log(text: string) { say(this.s, this.src.player, text); }
 
-  ask(kind: PromptKind, message: string, options: number[], min: number, max: number) {
-    return ask(this.s, this.frame, this.src.player, kind, message, options, min, max);
+  ask(kind: PromptKind, message: string, options: number[], min: number, max: number, player = this.src.player) {
+    return ask(this.s, this.frame, player, kind, message, options, min, max);
   }
   /** Runs these next, before anything else that is waiting. */
   then(effects: Effect[]) {
@@ -59,6 +59,17 @@ export class Fx {
     const heads = flip(this.s);
     this.log(`Coin flip: ${heads ? 'heads' : 'tails'}.`);
     return heads;
+  }
+  /** Moves a benched creature up. During an attack this waits until the damage has landed. */
+  switchIn(player: PlayerId, uid: number) {
+    const frame: Frame = { t: 'step', name: 'switch', player, to: uid };
+    const deal = this.s.queue.findIndex((f) => f.t === 'step' && f.name === 'dealAttack');
+    this.s.queue.splice(this.src.kind === 'attack' ? deal + 1 : 0, 0, frame);
+  }
+  /** The attack does no damage and none of its remaining effects happen. */
+  failAttack() {
+    this.s.attack = null;
+    this.s.queue = this.s.queue.filter((f) => f.t !== 'fx' || f.src.kind !== 'attack');
   }
   addAttackDamage(n: number) { if (this.s.attack) this.s.attack.damage += n; }
   /** Direct damage: no weakness, resistance or modifiers. */

@@ -1,14 +1,13 @@
 import { createContext, useContext } from 'react';
-import type { Difficulty } from '../engine/index.ts';
 import type { Save } from './save.ts';
 
 export type Screen =
   | { name: 'title' }
   | { name: 'overworld' }
   /** `result` is set when returning from a duel, so the leader can react. */
-  | { name: 'gym'; gymId: string; result?: 'win' | 'lose' }
+  | { name: 'gym'; gymId: string; result?: 'first-win' | 'win' | 'lose' }
   | { name: 'preduel'; gymId: string }
-  | { name: 'duel'; gymId: string; difficulty: Difficulty; seed: number }
+  | { name: 'duel'; gymId: string; tier: number; seed: number }
   | { name: 'pack'; cards: string[]; next: Screen }
   | { name: 'deck'; next: Screen }
   | { name: 'save'; next: Screen };

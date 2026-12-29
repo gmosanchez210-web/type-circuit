@@ -7,5 +7,32 @@
       { "common": 3, "uncommon": 2 },
       { "uncommon": 3, "rare": 1 }
     ]
+  },
+  {
+    "id": "root-and-rubble",
+    "name": "Root and Rubble",
+    "booster": [
+      { "common": 1 },
+      { "common": 3, "uncommon": 2 },
+      { "uncommon": 3, "rare": 1 }
+    ]
+  },
+  {
+    "id": "live-wire",
+    "name": "Live Wire",
+    "booster": [
+      { "common": 1 },
+      { "common": 3, "uncommon": 2 },
+      { "uncommon": 3, "rare": 1 }
+    ]
+  },
+  {
+    "id": "last-bell",
+    "name": "Last Bell",
+    "booster": [
+      { "common": 1 },
+      { "common": 3, "uncommon": 2 },
+      { "uncommon": 3, "rare": 1 }
+    ]
   }
 ]

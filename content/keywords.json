@@ -6,10 +6,22 @@
     "ops": ["damagePerEnergy"]
   },
   {
+    "id": "grudge",
+    "name": "Grudge",
+    "text": "Hits harder for each damage counter in play on a creature.",
+    "ops": ["damagePerCounter"]
+  },
+  {
     "id": "gamble",
     "name": "Gamble",
     "text": "The result depends on coin flips.",
     "ops": ["coinFlip", "flipUntilTails"]
+  },
+  {
+    "id": "whiff",
+    "name": "Whiff",
+    "text": "The attack can fail completely.",
+    "ops": ["failAttack"]
   },
   {
     "id": "vent",
@@ -20,7 +32,7 @@
   {
     "id": "mend",
     "name": "Mend",
-    "text": "Removes damage or status conditions.",
+    "text": "Removes damage or Special Conditions.",
     "ops": ["heal", "cureStatuses"]
   },
   {
@@ -38,13 +50,13 @@
   {
     "id": "skip-shot",
     "name": "Skip Shot",
-    "text": "Damages the bench. Ignores weakness and resistance.",
+    "text": "Damages the Bench.",
     "ops": ["benchSnipe"]
   },
   {
     "id": "afflict",
     "name": "Afflict",
-    "text": "Causes a status condition.",
+    "text": "Causes a Special Condition.",
     "ops": ["inflictStatus"]
   },
   {
@@ -56,18 +68,55 @@
   {
     "id": "bounty",
     "name": "Bounty",
-    "text": "Changes how many prizes a knock out is worth.",
+    "text": "Changes how many Prize cards a Knock Out is worth.",
     "ops": ["prizeValue"]
   },
   {
-    "id": "instinct",
-    "name": "Instinct",
-    "text": "An ability that works outside of attacks.",
-    "ops": [
-      "passiveAbility",
-      "triggeredAbility",
-      "oncePerTurnAbility",
-      "noWeakness"
-    ]
+    "id": "brace",
+    "name": "Brace",
+    "text": "Takes less damage next turn.",
+    "ops": ["shield"]
+  },
+  {
+    "id": "sidestep",
+    "name": "Sidestep",
+    "text": "Switches with a Benched creature.",
+    "ops": ["switchSelf"]
+  },
+  {
+    "id": "summons",
+    "name": "Summons",
+    "text": "Forces a new opposing Active creature.",
+    "ops": ["gust"]
+  },
+  {
+    "id": "aura",
+    "name": "Aura",
+    "text": "Works the whole time it is in play.",
+    "ops": ["passiveAbility", "noWeakness"]
+  },
+  {
+    "id": "reflex",
+    "name": "Reflex",
+    "text": "Triggers by itself when something happens.",
+    "ops": ["triggeredAbility"]
+  },
+  {
+    "id": "routine",
+    "name": "Routine",
+    "text": "Can be used once each turn.",
+    "ops": ["oncePerTurnAbility"]
+  },
+  {
+    "id": "grounds",
+    "name": "Grounds",
+    "text": "A stadium. Changes the rules for both sides.",
+    "ops": ["stadium"]
+  },
+  {
+    "id": "kit",
+    "name": "Kit",
+    "text": "A tool. Stays on the creature holding it.",
+    "ops": ["tool"]
   }
 ]

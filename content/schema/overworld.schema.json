@@ -134,6 +134,10 @@
         "additionalProperties": false
       }
     },
+    "shutDoor": {
+      "type": "string",
+      "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+    },
     "signs": {
       "type": "array",
       "items": {
@@ -169,6 +173,7 @@
     "save",
     "player",
     "doors",
+    "shutDoor",
     "signs"
   ],
   "additionalProperties": false

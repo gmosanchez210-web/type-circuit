@@ -49,7 +49,7 @@
         "name": "Crackle Coat",
         "cost": ["kiln", "plain"],
         "damage": 30,
-        "text": "The opposing active creature is now Burned.",
+        "text": "Your opponent's Active creature is now Burned.",
         "effects": [
           { "op": "inflictStatus", "status": "burned" }
         ]
@@ -88,7 +88,7 @@
         "cost": ["kiln", "kiln", "plain"],
         "damage": 40,
         "damageText": "40+",
-        "text": "Does 20 more damage for each Kiln Energy attached to this creature.",
+        "text": "This attack does 20 more damage for each Kiln Energy attached to this creature.",
         "effects": [
           { "op": "damagePerEnergy", "amount": 20, "type": "kiln" }
         ]
@@ -97,7 +97,7 @@
     "abilities": [
       {
         "name": "Banked Coals",
-        "text": "Once per turn, you may attach a Kiln Energy from your discard pile to this creature.",
+        "text": "Once during your turn, you may attach a Kiln Energy card from your discard pile to this creature.",
         "effects": [
           {
             "op": "oncePerTurnAbility",
@@ -138,7 +138,7 @@
         "cost": ["kiln"],
         "damage": 10,
         "damageText": "10+",
-        "text": "Flip a coin. If heads, does 20 more damage.",
+        "text": "Flip a coin. If heads, this attack does 20 more damage.",
         "effects": [
           {
             "op": "coinFlip",
@@ -249,7 +249,7 @@
     "abilities": [
       {
         "name": "Mortar Hide",
-        "text": "This creature takes 10 less damage from attacks.",
+        "text": "This creature takes 10 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
           {
             "op": "passiveAbility",
@@ -286,7 +286,7 @@
         "name": "Spark Pass",
         "cost": ["kiln"],
         "damage": 0,
-        "text": "Does 20 damage to one opposing benched creature.",
+        "text": "This attack does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
           { "op": "benchSnipe", "amount": 20, "count": 1 }
         ]
@@ -325,7 +325,7 @@
         "cost": ["kiln", "plain"],
         "damage": 0,
         "damageText": "30x",
-        "text": "Flip a coin until you get tails. Does 30 damage for each heads.",
+        "text": "Flip a coin until you get tails. This attack does 30 damage for each heads.",
         "effects": [
           {
             "op": "flipUntilTails",
@@ -361,9 +361,9 @@
         "name": "Pump",
         "cost": ["kiln"],
         "damage": 0,
-        "text": "Attach up to 2 Energy from your discard pile to this creature.",
+        "text": "Attach up to 2 Energy cards from your discard pile to this creature.",
         "effects": [
-          { "op": "attachFromDiscard", "count": 2, "target": "self" }
+          { "op": "attachFromDiscard", "count": 2 }
         ]
       },
       {
@@ -380,7 +380,7 @@
     "retreat": 3,
     "prizeValue": 2,
     "rules": [
-      "Grand creature: when this is knocked out, the opponent takes 2 prizes."
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
     ],
     "trainerType": null,
     "effects": [],
@@ -439,7 +439,7 @@
         "name": "Low Stalk",
         "cost": ["tarn", "plain"],
         "damage": 30,
-        "text": "The opposing active creature is now Poisoned.",
+        "text": "Your opponent's Active creature is now Poisoned.",
         "effects": [
           { "op": "inflictStatus", "status": "poisoned" }
         ]
@@ -479,7 +479,7 @@
         "name": "Undertow",
         "cost": ["tarn", "tarn", "plain"],
         "damage": 90,
-        "text": "The opposing active creature can't retreat during its next turn.",
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
           { "op": "retreatLock" }
         ]
@@ -488,7 +488,7 @@
     "abilities": [
       {
         "name": "Royal Calm",
-        "text": "This creature has no weakness.",
+        "text": "This creature has no Weakness.",
         "effects": [
           { "op": "noWeakness" }
         ]
@@ -518,7 +518,7 @@
         "name": "Mist Nap",
         "cost": ["tarn"],
         "damage": 0,
-        "text": "The opposing active creature is now Asleep.",
+        "text": "Your opponent's Active creature is now Asleep.",
         "effects": [
           { "op": "inflictStatus", "status": "asleep" }
         ]
@@ -549,7 +549,7 @@
         "name": "Lost Trail",
         "cost": ["tarn", "plain"],
         "damage": 40,
-        "text": "Flip a coin. If heads, the opposing active creature is now Confused.",
+        "text": "Flip a coin. If heads, your opponent's Active creature is now Confused.",
         "effects": [
           {
             "op": "coinFlip",
@@ -563,7 +563,7 @@
     "abilities": [
       {
         "name": "Clearing",
-        "text": "When you evolve into this creature, draw 2 cards.",
+        "text": "When you play this creature from your hand to evolve 1 of your creatures, draw 2 cards.",
         "effects": [
           {
             "op": "triggeredAbility",
@@ -599,7 +599,7 @@
         "name": "Pinch",
         "cost": ["tarn", "plain"],
         "damage": 20,
-        "text": "Flip a coin. If heads, the opposing active creature is now Paralyzed.",
+        "text": "Flip a coin. If heads, your opponent's Active creature is now Paralyzed.",
         "effects": [
           {
             "op": "coinFlip",
@@ -643,7 +643,7 @@
     "abilities": [
       {
         "name": "Sucking Mud",
-        "text": "The opposing active creature's retreat costs 1 more.",
+        "text": "Your opponent's Active creature pays 1 more Energy to retreat.",
         "effects": [
           {
             "op": "passiveAbility",
@@ -680,7 +680,7 @@
         "name": "Spearfish",
         "cost": ["tarn"],
         "damage": 0,
-        "text": "Does 20 damage to one opposing benched creature.",
+        "text": "This attack does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
           { "op": "benchSnipe", "amount": 20, "count": 1 }
         ]
@@ -718,7 +718,7 @@
         "name": "Pull Loose",
         "cost": ["tarn", "plain"],
         "damage": 20,
-        "text": "Discard an Energy from the opposing active creature.",
+        "text": "Discard an Energy from your opponent's Active creature.",
         "effects": [
           { "op": "discardEnergy", "count": 1, "target": "defender" }
         ]
@@ -758,7 +758,7 @@
         "name": "Deep Claim",
         "cost": ["tarn", "tarn", "plain", "plain"],
         "damage": 110,
-        "text": "This creature has no weakness during the opponent's next turn.",
+        "text": "During your opponent's next turn, this creature has no Weakness.",
         "effects": [
           { "op": "noWeakness" }
         ]
@@ -768,7 +768,7 @@
     "retreat": 3,
     "prizeValue": 2,
     "rules": [
-      "Grand creature: when this is knocked out, the opponent takes 2 prizes."
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
     ],
     "trainerType": null,
     "effects": [],
@@ -858,7 +858,7 @@
     "abilities": [
       {
         "name": "Side Pocket",
-        "text": "Once per turn, you may draw a card.",
+        "text": "Once during your turn, you may draw a card.",
         "effects": [
           {
             "op": "oncePerTurnAbility",
@@ -893,7 +893,7 @@
         "name": "Claim Check",
         "cost": ["plain", "plain"],
         "damage": 20,
-        "text": "If the opposing active creature is knocked out this turn, take 1 extra prize.",
+        "text": "If your opponent's Active creature is Knocked Out this turn, take 1 more Prize card.",
         "effects": [
           { "op": "prizeValue", "delta": 1 }
         ]
@@ -923,7 +923,7 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Heal 30 damage from one of your creatures."],
+    "rules": ["Heal 30 damage from 1 of your creatures."],
     "trainerType": "item",
     "effects": [
       { "op": "heal", "amount": 30, "target": "choose" }
@@ -946,7 +946,7 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Your active creature recovers from all status conditions."],
+    "rules": ["Your Active creature recovers from all Special Conditions."],
     "trainerType": "item",
     "effects": [
       { "op": "cureStatuses", "target": "active" }
@@ -970,7 +970,7 @@
     "retreat": 0,
     "prizeValue": 1,
     "rules": [
-      "Search your deck for a basic creature and put it on your bench. Shuffle your deck."
+      "Search your deck for a Basic creature and put it onto your Bench. Then, shuffle your deck."
     ],
     "trainerType": "item",
     "effects": [
@@ -1000,14 +1000,14 @@
     "retreat": 0,
     "prizeValue": 1,
     "rules": [
-      "Search your deck for up to 2 Energy and put them in your hand. Shuffle your deck."
+      "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
     ],
     "trainerType": "item",
     "effects": [
       {
         "op": "searchDeck",
         "count": 2,
-        "filter": { "kind": "energy" },
+        "filter": { "kind": "energy", "basicEnergy": true },
         "to": "hand"
       }
     ],
@@ -1029,10 +1029,17 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Attach an Energy from your discard pile to your active creature."],
+    "rules": [
+      "Attach a Basic Energy card from your discard pile to your Active creature."
+    ],
     "trainerType": "item",
     "effects": [
-      { "op": "attachFromDiscard", "count": 1, "target": "active" }
+      {
+        "op": "attachFromDiscard",
+        "count": 1,
+        "basic": true,
+        "target": "active"
+      }
     ],
     "rarity": "uncommon",
     "setId": "first-firing",
@@ -1105,7 +1112,7 @@
     "retreat": 0,
     "prizeValue": 1,
     "rules": [
-      "Search your deck for up to 2 creatures and put them in your hand. Shuffle your deck."
+      "Search your deck for up to 2 creatures, reveal them, and put them into your hand. Then, shuffle your deck."
     ],
     "trainerType": "supporter",
     "effects": [
@@ -1135,7 +1142,7 @@
     "retreat": 0,
     "prizeValue": 1,
     "rules": [
-      "Heal 60 damage from your active creature. It recovers from all status conditions."
+      "Heal 60 damage from your Active creature. Your Active creature recovers from all Special Conditions."
     ],
     "trainerType": "supporter",
     "effects": [
@@ -1160,7 +1167,7 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Draw 2 cards. Flip a coin. If heads, draw 1 more."],
+    "rules": ["Draw 2 cards. Flip a coin. If heads, draw a card."],
     "trainerType": "supporter",
     "effects": [
       { "op": "draw", "count": 2 },
@@ -1189,7 +1196,9 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Attacks by Kiln creatures do 10 more damage."],
+    "rules": [
+      "The attacks of all Kiln creatures do 10 more damage (before applying Weakness and Resistance)."
+    ],
     "trainerType": "stadium",
     "effects": [
       {
@@ -1218,7 +1227,7 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Every creature's retreat costs 1 less."],
+    "rules": ["All creatures pay 1 less Energy to retreat."],
     "trainerType": "stadium",
     "effects": [
       {
@@ -1246,7 +1255,7 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["The creature this is attached to has 20 more HP."],
+    "rules": ["The creature this card is attached to gets +20 HP."],
     "trainerType": "tool",
     "effects": [
       {
@@ -1274,7 +1283,9 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Attacks by the creature this is attached to do 10 more damage."],
+    "rules": [
+      "The attacks of the creature this card is attached to do 10 more damage to your opponent's Active creature (before applying Weakness and Resistance)."
+    ],
     "trainerType": "tool",
     "effects": [
       {
@@ -1332,5 +1343,4213 @@
     "number": "040",
     "artKey": "art:card:tarn-energy",
     "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "grogling",
+    "name": "Grogling",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Rough Mix",
+        "cost": ["kiln"],
+        "damage": 30,
+        "text": "This creature also does 10 damage to itself.",
+        "effects": [
+          { "op": "damage", "amount": 10, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "041",
+    "artKey": "art:card:grogling"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "saggerhorn",
+    "name": "Saggerhorn",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Grogling",
+    "hp": 110,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Shelf Charge",
+        "cost": ["kiln", "plain", "plain"],
+        "damage": 70,
+        "text": "This creature also does 20 damage to itself.",
+        "effects": [
+          { "op": "damage", "amount": 20, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Heat Soak",
+        "text": "When this creature is damaged by an attack, do 10 damage to the Attacking creature.",
+        "effects": [
+          {
+            "op": "triggeredAbility",
+            "on": "damaged",
+            "effects": [
+              { "op": "damage", "amount": 10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "042",
+    "artKey": "art:card:saggerhorn"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pugmill-pup",
+    "name": "Pugmill Pup",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Knead",
+        "cost": ["plain"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Wedge Out",
+        "cost": ["kiln", "plain"],
+        "damage": 20,
+        "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
+        "effects": [
+          { "op": "gust", "chooser": "opponent" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "043",
+    "artKey": "art:card:pugmill-pup"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "crazewing",
+    "name": "Crazewing",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["kiln"],
+    "attacks": [
+      {
+        "name": "Hairline",
+        "cost": ["kiln", "plain"],
+        "damage": 20,
+        "damageText": "20+",
+        "text": "This attack does 10 more damage for each damage counter on this creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "044",
+    "artKey": "art:card:crazewing"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sedgling",
+    "name": "Sedgling",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Rustle",
+        "cost": ["tarn"],
+        "damage": 10,
+        "text": "Heal 10 damage from this creature.",
+        "effects": [
+          { "op": "heal", "amount": 10, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "045",
+    "artKey": "art:card:sedgling"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sedgewarden",
+    "name": "Sedgewarden",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Sedgling",
+    "hp": 110,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Reed Wall",
+        "cost": ["tarn", "plain"],
+        "damage": 40,
+        "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 20 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "046",
+    "artKey": "art:card:sedgewarden"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "skimlet",
+    "name": "Skimlet",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Skip Off",
+        "cost": ["tarn"],
+        "damage": 20,
+        "text": "Switch this creature with 1 of your Benched creatures.",
+        "effects": [
+          { "op": "switchSelf" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "first-firing",
+    "number": "047",
+    "artKey": "art:card:skimlet"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "murkmallow",
+    "name": "Murkmallow",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": ["tarn"],
+    "attacks": [
+      {
+        "name": "Slow Sink",
+        "cost": ["tarn", "plain", "plain"],
+        "damage": 40,
+        "text": "Your opponent's Active creature is now Asleep.",
+        "effects": [
+          { "op": "inflictStatus", "status": "asleep" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "first-firing",
+    "number": "048",
+    "artKey": "art:card:murkmallow"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pipkin",
+    "name": "Pipkin",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Seed Flick",
+        "cost": ["orchard"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Sprout Up",
+        "cost": ["orchard", "plain"],
+        "damage": 20,
+        "text": "Heal 10 damage from this creature.",
+        "effects": [
+          { "op": "heal", "amount": 10, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "001",
+    "artKey": "art:card:pipkin"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "graftail",
+    "name": "Graftail",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Pipkin",
+    "hp": 90,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Splice",
+        "cost": ["orchard", "plain"],
+        "damage": 30,
+        "text": "Attach an Orchard Energy card from your discard pile to this creature.",
+        "effects": [
+          { "op": "attachFromDiscard", "count": 1, "type": "orchard" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "002",
+    "artKey": "art:card:graftail"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "boughmother",
+    "name": "Boughmother",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Graftail",
+    "hp": 160,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Shade",
+        "cost": ["orchard", "plain"],
+        "damage": 40,
+        "text": "Heal 30 damage from this creature.",
+        "effects": [
+          { "op": "heal", "amount": 30, "target": "self" }
+        ]
+      },
+      {
+        "name": "Heavy Crop",
+        "cost": ["orchard", "orchard", "orchard"],
+        "damage": 50,
+        "damageText": "50+",
+        "text": "This attack does 20 more damage for each Orchard Energy attached to this creature.",
+        "effects": [
+          { "op": "damagePerEnergy", "amount": 20, "type": "orchard" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Windfall",
+        "text": "Once during your turn, you may heal 20 damage from 1 of your creatures.",
+        "effects": [
+          {
+            "op": "oncePerTurnAbility",
+            "effects": [
+              { "op": "heal", "amount": 20, "target": "choose" }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "root-and-rubble",
+    "number": "003",
+    "artKey": "art:card:boughmother"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "windfell",
+    "name": "Windfell",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Drop",
+        "cost": ["orchard"],
+        "damage": 0,
+        "damageText": "20x",
+        "text": "Flip 2 coins. This attack does 20 damage for each heads.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "count": 2,
+            "heads": [
+              { "op": "damage", "amount": 20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "004",
+    "artKey": "art:card:windfell"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ciderhorn",
+    "name": "Ciderhorn",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Windfell",
+    "hp": 110,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Ferment",
+        "cost": ["orchard", "plain"],
+        "damage": 30,
+        "text": "Your opponent's Active creature is now Confused.",
+        "effects": [
+          { "op": "inflictStatus", "status": "confused" }
+        ]
+      },
+      {
+        "name": "Press",
+        "cost": ["orchard", "plain", "plain"],
+        "damage": 70,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "005",
+    "artKey": "art:card:ciderhorn"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "barkling",
+    "name": "Barkling",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Knock Wood",
+        "cost": ["orchard", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "006",
+    "artKey": "art:card:barkling"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "barkbarrow",
+    "name": "Barkbarrow",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Barkling",
+    "hp": 130,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Root Hold",
+        "cost": ["orchard", "plain", "plain"],
+        "damage": 50,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Thick Bark",
+        "text": "This creature takes 10 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          {
+            "op": "passiveAbility",
+            "scope": "self",
+            "modifiers": [
+              { "stat": "damageTaken", "amount": -10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "007",
+    "artKey": "art:card:barkbarrow"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "nettlekit",
+    "name": "Nettlekit",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Prickle",
+        "cost": ["orchard"],
+        "damage": 0,
+        "text": "Your opponent's Active creature is now Poisoned.",
+        "effects": [
+          { "op": "inflictStatus", "status": "poisoned" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "008",
+    "artKey": "art:card:nettlekit"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "nettlemane",
+    "name": "Nettlemane",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Nettlekit",
+    "hp": 90,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Rash Pounce",
+        "cost": ["orchard", "plain"],
+        "damage": 30,
+        "text": "Your opponent's Active creature is now Poisoned.",
+        "effects": [
+          { "op": "inflictStatus", "status": "poisoned" }
+        ]
+      },
+      {
+        "name": "Uproot",
+        "cost": ["orchard", "orchard", "plain"],
+        "damage": 70,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stinging Coat",
+        "text": "When this creature is damaged by an attack, your opponent's Active creature is now Poisoned.",
+        "effects": [
+          {
+            "op": "triggeredAbility",
+            "on": "damaged",
+            "effects": [
+              { "op": "inflictStatus", "status": "poisoned" }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "009",
+    "artKey": "art:card:nettlemane"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pollenpost",
+    "name": "Pollenpost",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Drift",
+        "cost": ["orchard"],
+        "damage": 0,
+        "text": "Search your deck for up to 2 Basic creatures and put them onto your Bench. Then, shuffle your deck.",
+        "effects": [
+          {
+            "op": "searchDeck",
+            "count": 2,
+            "filter": { "kind": "pokemon", "stage": "basic" },
+            "to": "bench"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "010",
+    "artKey": "art:card:pollenpost"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "trellisnake",
+    "name": "Trellisnake",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Climb",
+        "cost": ["orchard", "plain"],
+        "damage": 20,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "011",
+    "artKey": "art:card:trellisnake"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "compostrich",
+    "name": "Compostrich",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Turn Over",
+        "cost": ["plain"],
+        "damage": 0,
+        "text": "Attach an Energy card from your discard pile to this creature.",
+        "effects": [
+          { "op": "attachFromDiscard", "count": 1 }
+        ]
+      },
+      {
+        "name": "Kick Dirt",
+        "cost": ["orchard", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "012",
+    "artKey": "art:card:compostrich"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "wickerbee",
+    "name": "Wickerbee",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Pollen Run",
+        "cost": ["orchard"],
+        "damage": 10,
+        "text": "Draw a card.",
+        "effects": [
+          { "op": "draw", "count": 1 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "013",
+    "artKey": "art:card:wickerbee"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "old-rootstock",
+    "name": "Old Rootstock",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 150,
+    "types": ["orchard"],
+    "attacks": [
+      {
+        "name": "Drink Deep",
+        "cost": ["orchard", "orchard"],
+        "damage": 40,
+        "text": "Heal 40 damage from this creature.",
+        "effects": [
+          { "op": "heal", "amount": 40, "target": "self" }
+        ]
+      },
+      {
+        "name": "Topple",
+        "cost": ["orchard", "orchard", "orchard", "plain"],
+        "damage": 130,
+        "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 20 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 4,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "root-and-rubble",
+    "number": "014",
+    "artKey": "art:card:old-rootstock"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pebblet",
+    "name": "Pebblet",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Tumble",
+        "cost": ["quarry"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Roll Over",
+        "cost": ["quarry", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "015",
+    "artKey": "art:card:pebblet"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cairnhound",
+    "name": "Cairnhound",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Pebblet",
+    "hp": 100,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Stack",
+        "cost": ["quarry", "plain"],
+        "damage": 30,
+        "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 20 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "016",
+    "artKey": "art:card:cairnhound"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tormammoth",
+    "name": "Tormammoth",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Cairnhound",
+    "hp": 160,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Lean",
+        "cost": ["quarry", "plain", "plain"],
+        "damage": 60,
+        "text": "During your opponent's next turn, this creature takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 30 }
+        ]
+      },
+      {
+        "name": "Landslip",
+        "cost": ["quarry", "quarry", "quarry", "plain"],
+        "damage": 140,
+        "text": "Discard 2 Energy from this creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 2 }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bedrock",
+        "text": "This creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          {
+            "op": "passiveAbility",
+            "scope": "self",
+            "modifiers": [
+              { "stat": "damageTaken", "amount": -20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 4,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "root-and-rubble",
+    "number": "017",
+    "artKey": "art:card:tormammoth"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "slabbit",
+    "name": "Slabbit",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Thump",
+        "cost": ["quarry"],
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "damage", "amount": 20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "018",
+    "artKey": "art:card:slabbit"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "slatehare",
+    "name": "Slatehare",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Slabbit",
+    "hp": 100,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Split Jump",
+        "cost": ["quarry", "plain"],
+        "damage": 40,
+        "text": "Switch this creature with 1 of your Benched creatures.",
+        "effects": [
+          { "op": "switchSelf" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "019",
+    "artKey": "art:card:slatehare"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gritgrub",
+    "name": "Gritgrub",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Grind",
+        "cost": ["quarry", "plain"],
+        "damage": 20,
+        "damageText": "20+",
+        "text": "This attack does 10 more damage for each damage counter on this creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "020",
+    "artKey": "art:card:gritgrub"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "drillgrub",
+    "name": "Drillgrub",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Gritgrub",
+    "hp": 120,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Bore Through",
+        "cost": ["quarry", "plain", "plain"],
+        "damage": 30,
+        "damageText": "30+",
+        "text": "This attack does 10 more damage for each damage counter on this creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "021",
+    "artKey": "art:card:drillgrub"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chiselbeak",
+    "name": "Chiselbeak",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Chip",
+        "cost": ["quarry"],
+        "damage": 10,
+        "text": "Discard an Energy from your opponent's Active creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 1, "target": "defender" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "022",
+    "artKey": "art:card:chiselbeak"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "masonjay",
+    "name": "Masonjay",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Chiselbeak",
+    "hp": 90,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Clean Cut",
+        "cost": ["quarry", "quarry"],
+        "damage": 50,
+        "text": "This attack also does 10 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
+        "effects": [
+          { "op": "benchSnipe", "amount": 10, "count": 1 }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Foreman",
+        "text": "The attacks of your Quarry creatures do 10 more damage to your opponent's Active creature (before applying Weakness and Resistance).",
+        "effects": [
+          {
+            "op": "passiveAbility",
+            "scope": "allies",
+            "type": "quarry",
+            "modifiers": [
+              { "stat": "damageDealt", "amount": 10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "023",
+    "artKey": "art:card:masonjay"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rubblepup",
+    "name": "Rubblepup",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Dig",
+        "cost": ["plain"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Bury Bone",
+        "cost": ["quarry", "plain"],
+        "damage": 20,
+        "text": "Draw a card.",
+        "effects": [
+          { "op": "draw", "count": 1 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "024",
+    "artKey": "art:card:rubblepup"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gravelgator",
+    "name": "Gravelgator",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Crush",
+        "cost": ["quarry", "plain", "plain"],
+        "damage": 50,
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "tails": [
+              { "op": "failAttack" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "025",
+    "artKey": "art:card:gravelgator"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shalefish",
+    "name": "Shalefish",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Flake",
+        "cost": ["quarry"],
+        "damage": 0,
+        "text": "This attack does 10 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
+        "effects": [
+          { "op": "benchSnipe", "amount": 10, "count": 2 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "026",
+    "artKey": "art:card:shalefish"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lintelope",
+    "name": "Lintelope",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Span",
+        "cost": ["quarry", "plain"],
+        "damage": 20,
+        "text": "During your opponent's next turn, this creature takes 10 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 10 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "027",
+    "artKey": "art:card:lintelope"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "the-overburden",
+    "name": "The Overburden",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 150,
+    "types": ["quarry"],
+    "attacks": [
+      {
+        "name": "Weigh Down",
+        "cost": ["quarry", "plain", "plain"],
+        "damage": 50,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      },
+      {
+        "name": "Give Way",
+        "cost": ["quarry", "quarry", "quarry", "plain"],
+        "damage": 60,
+        "damageText": "60+",
+        "text": "This attack does 10 more damage for each damage counter on this creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 4,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "root-and-rubble",
+    "number": "028",
+    "artKey": "art:card:the-overburden"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "orchard-energy",
+    "name": "Orchard Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["orchard"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "root-and-rubble",
+    "number": "029",
+    "artKey": "art:card:orchard-energy",
+    "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "quarry-energy",
+    "name": "Quarry Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["quarry"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "root-and-rubble",
+    "number": "030",
+    "artKey": "art:card:quarry-energy",
+    "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "parcelot",
+    "name": "Parcelot",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Drop Off",
+        "cost": ["plain"],
+        "damage": 0,
+        "text": "Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "effects": [
+          {
+            "op": "searchDeck",
+            "count": 1,
+            "filter": { "trainerType": "item" },
+            "to": "hand"
+          }
+        ]
+      },
+      {
+        "name": "Swat",
+        "cost": ["plain", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "031",
+    "artKey": "art:card:parcelot"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "freightiger",
+    "name": "Freightiger",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Parcelot",
+    "hp": 120,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Heavy Goods",
+        "cost": ["plain", "plain", "plain"],
+        "damage": 90,
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "tails": [
+              { "op": "failAttack" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "032",
+    "artKey": "art:card:freightiger"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "rope-bridge",
+    "name": "Rope Bridge",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Switch your Active creature with 1 of your Benched creatures."],
+    "trainerType": "item",
+    "effects": [
+      { "op": "switchSelf" }
+    ],
+    "rarity": "common",
+    "setId": "root-and-rubble",
+    "number": "033",
+    "artKey": "art:card:rope-bridge"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "crook-and-line",
+    "name": "Crook and Line",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Switch in 1 of your opponent's Benched creatures to the Active Spot."
+    ],
+    "trainerType": "item",
+    "effects": [
+      { "op": "gust", "chooser": "you" }
+    ],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "034",
+    "artKey": "art:card:crook-and-line"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "foreman-greta",
+    "name": "Foreman Greta",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Attach a Basic Energy card from your discard pile to your Active creature. Draw 2 cards."
+    ],
+    "trainerType": "supporter",
+    "effects": [
+      {
+        "op": "attachFromDiscard",
+        "count": 1,
+        "basic": true,
+        "target": "active"
+      },
+      { "op": "draw", "count": 2 }
+    ],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "035",
+    "artKey": "art:card:foreman-greta"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "windbreak",
+    "name": "Windbreak",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["All Orchard creatures get +20 HP."],
+    "trainerType": "stadium",
+    "effects": [
+      {
+        "op": "stadium",
+        "type": "orchard",
+        "modifiers": [
+          { "stat": "maxHp", "amount": 20 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "036",
+    "artKey": "art:card:windbreak"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cut-face",
+    "name": "Cut Face",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "All Quarry creatures take 10 less damage from attacks (after applying Weakness and Resistance)."
+    ],
+    "trainerType": "stadium",
+    "effects": [
+      {
+        "op": "stadium",
+        "type": "quarry",
+        "modifiers": [
+          { "stat": "damageTaken", "amount": -10 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "root-and-rubble",
+    "number": "037",
+    "artKey": "art:card:cut-face"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "fuselet",
+    "name": "Fuselet",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Pop",
+        "cost": ["dynamo"],
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 20 more damage.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "damage", "amount": 20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "001",
+    "artKey": "art:card:fuselet"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ampheron",
+    "name": "Ampheron",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Fuselet",
+    "hp": 90,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Arc",
+        "cost": ["dynamo", "plain"],
+        "damage": 30,
+        "text": "Flip a coin. If heads, your opponent's Active creature is now Paralyzed.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "inflictStatus", "status": "paralyzed" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "002",
+    "artKey": "art:card:ampheron"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "galvanox",
+    "name": "Galvanox",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Ampheron",
+    "hp": 150,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Discharge",
+        "cost": ["dynamo", "dynamo"],
+        "damage": 0,
+        "damageText": "30x",
+        "text": "This attack does 30 damage for each Dynamo Energy attached to this creature.",
+        "effects": [
+          { "op": "damagePerEnergy", "amount": 30, "type": "dynamo" }
+        ]
+      },
+      {
+        "name": "Overload",
+        "cost": ["dynamo", "dynamo", "dynamo"],
+        "damage": 150,
+        "text": "Discard all Energy from this creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": "all" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Recharge",
+        "text": "Once during your turn, you may attach a Dynamo Energy card from your discard pile to this creature.",
+        "effects": [
+          {
+            "op": "oncePerTurnAbility",
+            "effects": [
+              { "op": "attachFromDiscard", "count": 1, "type": "dynamo" }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "live-wire",
+    "number": "003",
+    "artKey": "art:card:galvanox"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "staticub",
+    "name": "Staticub",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Rub Up",
+        "cost": ["dynamo"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Zap",
+        "cost": ["dynamo", "plain"],
+        "damage": 30,
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "tails": [
+              { "op": "failAttack" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "004",
+    "artKey": "art:card:staticub"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "surgebear",
+    "name": "Surgebear",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Staticub",
+    "hp": 120,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Trip Wire",
+        "cost": ["dynamo", "plain", "plain"],
+        "damage": 90,
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "tails": [
+              { "op": "failAttack" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "005",
+    "artKey": "art:card:surgebear"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ratchick",
+    "name": "Ratchick",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Click",
+        "cost": ["dynamo"],
+        "damage": 0,
+        "damageText": "10x",
+        "text": "Flip 2 coins. This attack does 10 damage for each heads.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "count": 2,
+            "heads": [
+              { "op": "damage", "amount": 10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "006",
+    "artKey": "art:card:ratchick"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ratchetah",
+    "name": "Ratchetah",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Ratchick",
+    "hp": 90,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Quick Gear",
+        "cost": ["dynamo"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Top Gear",
+        "cost": ["dynamo", "dynamo"],
+        "damage": 50,
+        "text": "Switch this creature with 1 of your Benched creatures.",
+        "effects": [
+          { "op": "switchSelf" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "007",
+    "artKey": "art:card:ratchetah"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "wattle",
+    "name": "Wattle",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": ["plain"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Hum",
+        "cost": ["dynamo", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "008",
+    "artKey": "art:card:wattle"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "kilowattle",
+    "name": "Kilowattle",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Wattle",
+    "hp": 110,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Bill Shock",
+        "cost": ["dynamo", "plain", "plain"],
+        "damage": 50,
+        "text": "This attack also does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
+        "effects": [
+          { "op": "benchSnipe", "amount": 20, "count": 1 }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Metered",
+        "text": "Once during your turn, you may draw a card.",
+        "effects": [
+          {
+            "op": "oncePerTurnAbility",
+            "effects": [
+              { "op": "draw", "count": 1 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "009",
+    "artKey": "art:card:kilowattle"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "coilybara",
+    "name": "Coilybara",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Wind Up",
+        "cost": ["dynamo", "plain"],
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin until you get tails. This attack does 20 more damage for each heads.",
+        "effects": [
+          {
+            "op": "flipUntilTails",
+            "perHeads": [
+              { "op": "damage", "amount": 20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "010",
+    "artKey": "art:card:coilybara"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "breakerfly",
+    "name": "Breakerfly",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Short Out",
+        "cost": ["dynamo"],
+        "damage": 0,
+        "text": "Discard an Energy from your opponent's Active creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 1, "target": "defender" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "011",
+    "artKey": "art:card:breakerfly"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ohmster",
+    "name": "Ohmster",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Resist",
+        "cost": ["dynamo", "plain"],
+        "damage": 20,
+        "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 20 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "012",
+    "artKey": "art:card:ohmster"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "blinkbat",
+    "name": "Blinkbat",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Flicker",
+        "cost": ["dynamo"],
+        "damage": 10,
+        "text": "Flip a coin. If heads, your opponent's Active creature is now Confused.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "inflictStatus", "status": "confused" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "013",
+    "artKey": "art:card:blinkbat"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "main-breaker",
+    "name": "Main Breaker",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 140,
+    "types": ["dynamo"],
+    "attacks": [
+      {
+        "name": "Throw Switch",
+        "cost": ["dynamo", "dynamo"],
+        "damage": 40,
+        "text": "Flip a coin. If heads, your opponent's Active creature is now Paralyzed.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "inflictStatus", "status": "paralyzed" }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Blackout",
+        "cost": ["dynamo", "dynamo", "dynamo", "plain"],
+        "damage": 160,
+        "text": "This creature also does 40 damage to itself.",
+        "effects": [
+          { "op": "damage", "amount": 40, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "live-wire",
+    "number": "014",
+    "artKey": "art:card:main-breaker"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bobbinch",
+    "name": "Bobbinch",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Unspool",
+        "cost": ["loom"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Snag",
+        "cost": ["loom", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "015",
+    "artKey": "art:card:bobbinch"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "shuttlewing",
+    "name": "Shuttlewing",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Bobbinch",
+    "hp": 90,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "To and Fro",
+        "cost": ["loom", "plain"],
+        "damage": 40,
+        "text": "Switch this creature with 1 of your Benched creatures.",
+        "effects": [
+          { "op": "switchSelf" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "016",
+    "artKey": "art:card:shuttlewing"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tapestriarch",
+    "name": "Tapestriarch",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Shuttlewing",
+    "hp": 150,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Full Pattern",
+        "cost": ["loom", "plain", "plain"],
+        "damage": 70,
+        "text": "This attack also does 20 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
+        "effects": [
+          { "op": "benchSnipe", "amount": 20, "count": 2 }
+        ]
+      },
+      {
+        "name": "Cut the Thread",
+        "cost": ["loom", "loom", "loom"],
+        "damage": 100,
+        "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
+        "effects": [
+          { "op": "gust", "chooser": "opponent" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Loose Ends",
+        "text": "Once during your turn, you may draw a card.",
+        "effects": [
+          {
+            "op": "oncePerTurnAbility",
+            "effects": [
+              { "op": "draw", "count": 1 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "live-wire",
+    "number": "017",
+    "artKey": "art:card:tapestriarch"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "threadpole",
+    "name": "Threadpole",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Tangle",
+        "cost": ["loom"],
+        "damage": 0,
+        "text": "Your opponent's Active creature is now Confused.",
+        "effects": [
+          { "op": "inflictStatus", "status": "confused" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "018",
+    "artKey": "art:card:threadpole"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "weftoad",
+    "name": "Weftoad",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Threadpole",
+    "hp": 110,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Tongue Tie",
+        "cost": ["loom", "plain"],
+        "damage": 30,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      },
+      {
+        "name": "Crosswise",
+        "cost": ["loom", "plain", "plain"],
+        "damage": 60,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "019",
+    "artKey": "art:card:weftoad"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tuftlet",
+    "name": "Tuftlet",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Static Cling",
+        "cost": ["loom", "plain"],
+        "damage": 20,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "020",
+    "artKey": "art:card:tuftlet"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pileram",
+    "name": "Pileram",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Tuftlet",
+    "hp": 120,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Bundle",
+        "cost": ["loom", "plain", "plain"],
+        "damage": 60,
+        "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 20 }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lanolin",
+        "text": "This creature has no Weakness.",
+        "effects": [
+          { "op": "noWeakness" }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "021",
+    "artKey": "art:card:pileram"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pinpup",
+    "name": "Pinpup",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Jab",
+        "cost": ["loom"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "022",
+    "artKey": "art:card:pinpup"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tailorhound",
+    "name": "Tailorhound",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Pinpup",
+    "hp": 100,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Take In",
+        "cost": ["loom", "plain"],
+        "damage": 30,
+        "damageText": "30+",
+        "text": "This attack does 10 more damage for each damage counter on your opponent's Active creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "defender" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Measure Twice",
+        "text": "When you play this creature from your hand to evolve 1 of your creatures, draw 2 cards.",
+        "effects": [
+          {
+            "op": "triggeredAbility",
+            "on": "evolve",
+            "effects": [
+              { "op": "draw", "count": 2 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "023",
+    "artKey": "art:card:tailorhound"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mothball",
+    "name": "Mothball",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Keep Away",
+        "cost": ["loom"],
+        "damage": 0,
+        "text": "During your opponent's next turn, this creature takes 30 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 30 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "024",
+    "artKey": "art:card:mothball"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "selvedger",
+    "name": "Selvedger",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Hard Edge",
+        "cost": ["loom", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "025",
+    "artKey": "art:card:selvedger"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "knotter",
+    "name": "Knotter",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Tie Off",
+        "cost": ["loom", "plain"],
+        "damage": 20,
+        "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
+        "effects": [
+          { "op": "gust", "chooser": "opponent" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "026",
+    "artKey": "art:card:knotter"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "silkwyrm",
+    "name": "Silkwyrm",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Spin",
+        "cost": ["loom"],
+        "damage": 0,
+        "text": "Search your deck for a creature, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "effects": [
+          {
+            "op": "searchDeck",
+            "count": 1,
+            "filter": { "kind": "pokemon" },
+            "to": "hand"
+          }
+        ]
+      },
+      {
+        "name": "Lash",
+        "cost": ["loom", "plain", "plain"],
+        "damage": 40,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "027",
+    "artKey": "art:card:silkwyrm"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "the-long-weaver",
+    "name": "The Long Weaver",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 140,
+    "types": ["loom"],
+    "attacks": [
+      {
+        "name": "Draw Close",
+        "cost": ["loom", "loom"],
+        "damage": 30,
+        "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
+        "effects": [
+          { "op": "gust", "chooser": "opponent" }
+        ]
+      },
+      {
+        "name": "Every Thread",
+        "cost": ["loom", "loom", "plain", "plain"],
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 20 more damage for each Energy attached to this creature.",
+        "effects": [
+          { "op": "damagePerEnergy", "amount": 20 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "live-wire",
+    "number": "028",
+    "artKey": "art:card:the-long-weaver"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dynamo-energy",
+    "name": "Dynamo Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["dynamo"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "live-wire",
+    "number": "029",
+    "artKey": "art:card:dynamo-energy",
+    "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "loom-energy",
+    "name": "Loom Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["loom"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "live-wire",
+    "number": "030",
+    "artKey": "art:card:loom-energy",
+    "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "signpossum",
+    "name": "Signpossum",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Play Dead",
+        "cost": ["plain"],
+        "damage": 0,
+        "text": "During your opponent's next turn, this creature takes 40 less damage from attacks (after applying Weakness and Resistance).",
+        "effects": [
+          { "op": "shield", "amount": 40 }
+        ]
+      },
+      {
+        "name": "This Way",
+        "cost": ["plain", "plain"],
+        "damage": 20,
+        "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
+        "effects": [
+          { "op": "gust", "chooser": "opponent" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "031",
+    "artKey": "art:card:signpossum"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "stampsnail",
+    "name": "Stampsnail",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Return to Sender",
+        "cost": ["plain", "plain"],
+        "damage": 20,
+        "text": "Switch this creature with 1 of your Benched creatures.",
+        "effects": [
+          { "op": "switchSelf" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "032",
+    "artKey": "art:card:stampsnail"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toolbox-ticket",
+    "name": "Toolbox Ticket",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Search your deck for a Tool card, reveal it, and put it into your hand. Then, shuffle your deck."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "searchDeck",
+        "count": 1,
+        "filter": { "trainerType": "tool" },
+        "to": "hand"
+      }
+    ],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "033",
+    "artKey": "art:card:toolbox-ticket"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sandbag-wall",
+    "name": "Sandbag Wall",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "During your opponent's next turn, your Active creature takes 30 less damage from attacks (after applying Weakness and Resistance)."
+    ],
+    "trainerType": "item",
+    "effects": [
+      { "op": "shield", "amount": 30 }
+    ],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "034",
+    "artKey": "art:card:sandbag-wall"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "scout-petra",
+    "name": "Scout Petra",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Search your deck for up to 2 Stage 1 creatures, reveal them, and put them into your hand. Then, shuffle your deck."
+    ],
+    "trainerType": "supporter",
+    "effects": [
+      {
+        "op": "searchDeck",
+        "count": 2,
+        "filter": { "kind": "pokemon", "stage": "stage1" },
+        "to": "hand"
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "035",
+    "artKey": "art:card:scout-petra"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "live-rail",
+    "name": "Live Rail",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "The attacks of all Dynamo creatures do 10 more damage (before applying Weakness and Resistance)."
+    ],
+    "trainerType": "stadium",
+    "effects": [
+      {
+        "op": "stadium",
+        "type": "dynamo",
+        "modifiers": [
+          { "stat": "damageDealt", "amount": 10 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "live-wire",
+    "number": "036",
+    "artKey": "art:card:live-rail"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "quick-laces",
+    "name": "Quick Laces",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "The creature this card is attached to pays 2 less Energy to retreat."
+    ],
+    "trainerType": "tool",
+    "effects": [
+      {
+        "op": "tool",
+        "modifiers": [
+          { "stat": "retreatCost", "amount": -2 }
+        ]
+      }
+    ],
+    "rarity": "common",
+    "setId": "live-wire",
+    "number": "037",
+    "artKey": "art:card:quick-laces"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "pealkin",
+    "name": "Pealkin",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Ding",
+        "cost": ["belfry"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Dong",
+        "cost": ["belfry", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "001",
+    "artKey": "art:card:pealkin"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "carillion",
+    "name": "Carillion",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Pealkin",
+    "hp": 100,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Run of Notes",
+        "cost": ["belfry", "plain"],
+        "damage": 20,
+        "text": "This attack also does 10 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
+        "effects": [
+          { "op": "benchSnipe", "amount": 10, "count": 2 }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Overtone",
+        "text": "The attacks of your Belfry creatures do 10 more damage to your opponent's Active creature (before applying Weakness and Resistance).",
+        "effects": [
+          {
+            "op": "passiveAbility",
+            "scope": "allies",
+            "type": "belfry",
+            "modifiers": [
+              { "stat": "damageDealt", "amount": 10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "002",
+    "artKey": "art:card:carillion"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "campanarch",
+    "name": "Campanarch",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Carillion",
+    "hp": 150,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Toll the Hour",
+        "cost": ["belfry", "plain", "plain"],
+        "damage": 60,
+        "text": "Your opponent's Active creature is now Asleep.",
+        "effects": [
+          { "op": "inflictStatus", "status": "asleep" }
+        ]
+      },
+      {
+        "name": "All Bells",
+        "cost": ["belfry", "belfry", "belfry"],
+        "damage": 90,
+        "text": "This attack also does 20 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
+        "effects": [
+          { "op": "benchSnipe", "amount": 20, "count": 2 }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Call to Order",
+        "text": "When you play this creature from your hand to evolve 1 of your creatures, draw 3 cards.",
+        "effects": [
+          {
+            "op": "triggeredAbility",
+            "on": "evolve",
+            "effects": [
+              { "op": "draw", "count": 3 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "003",
+    "artKey": "art:card:campanarch"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "clapperjack",
+    "name": "Clapperjack",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Clang",
+        "cost": ["belfry"],
+        "damage": 20,
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "tails": [
+              { "op": "failAttack" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "004",
+    "artKey": "art:card:clapperjack"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tollhound",
+    "name": "Tollhound",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Clapperjack",
+    "hp": 110,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Pay the Toll",
+        "cost": ["belfry", "plain"],
+        "damage": 40,
+        "text": "Discard an Energy from your opponent's Active creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 1, "target": "defender" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "005",
+    "artKey": "art:card:tollhound"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "steepling",
+    "name": "Steepling",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Perch",
+        "cost": ["belfry"],
+        "damage": 0,
+        "text": "Draw a card.",
+        "effects": [
+          { "op": "draw", "count": 1 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "006",
+    "artKey": "art:card:steepling"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "spirehawk",
+    "name": "Spirehawk",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Steepling",
+    "hp": 100,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Dive from Height",
+        "cost": ["belfry", "plain", "plain"],
+        "damage": 60,
+        "text": "Switch this creature with 1 of your Benched creatures.",
+        "effects": [
+          { "op": "switchSelf" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "007",
+    "artKey": "art:card:spirehawk"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lambell",
+    "name": "Lambell",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Follow Me",
+        "cost": ["belfry"],
+        "damage": 10,
+        "text": "Search your deck for a Basic creature and put it onto your Bench. Then, shuffle your deck.",
+        "effects": [
+          {
+            "op": "searchDeck",
+            "count": 1,
+            "filter": { "kind": "pokemon", "stage": "basic" },
+            "to": "bench"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "008",
+    "artKey": "art:card:lambell"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "bellwether",
+    "name": "Bellwether",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Lambell",
+    "hp": 110,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Lead the Flock",
+        "cost": ["belfry", "plain", "plain"],
+        "damage": 60,
+        "text": "Heal 20 damage from this creature.",
+        "effects": [
+          { "op": "heal", "amount": 20, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Steady Lead",
+        "text": "Your Belfry creatures get +10 HP.",
+        "effects": [
+          {
+            "op": "passiveAbility",
+            "scope": "allies",
+            "type": "belfry",
+            "modifiers": [
+              { "stat": "maxHp", "amount": 10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "009",
+    "artKey": "art:card:bellwether"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "dongoose",
+    "name": "Dongoose",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Ring Its Bell",
+        "cost": ["belfry", "plain"],
+        "damage": 20,
+        "text": "Flip a coin. If heads, your opponent's Active creature is now Confused.",
+        "effects": [
+          {
+            "op": "coinFlip",
+            "heads": [
+              { "op": "inflictStatus", "status": "confused" }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "010",
+    "artKey": "art:card:dongoose"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "echolot",
+    "name": "Echolot",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Repeat",
+        "cost": ["belfry", "plain"],
+        "damage": 0,
+        "damageText": "30x",
+        "text": "Flip a coin until you get tails. This attack does 30 damage for each heads.",
+        "effects": [
+          {
+            "op": "flipUntilTails",
+            "perHeads": [
+              { "op": "damage", "amount": 30 }
+            ]
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "011",
+    "artKey": "art:card:echolot"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ropetail",
+    "name": "Ropetail",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Heave",
+        "cost": ["belfry"],
+        "damage": 0,
+        "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
+        "effects": [
+          { "op": "gust", "chooser": "opponent" }
+        ]
+      },
+      {
+        "name": "Swing",
+        "cost": ["belfry", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "012",
+    "artKey": "art:card:ropetail"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "curfewl",
+    "name": "Curfewl",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Lights Down",
+        "cost": ["belfry", "plain"],
+        "damage": 20,
+        "text": "Your opponent's Active creature is now Asleep.",
+        "effects": [
+          { "op": "inflictStatus", "status": "asleep" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "013",
+    "artKey": "art:card:curfewl"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "old-midnight",
+    "name": "Old Midnight",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 140,
+    "types": ["belfry"],
+    "attacks": [
+      {
+        "name": "Eleven",
+        "cost": ["belfry", "plain"],
+        "damage": 30,
+        "text": "Your opponent's Active creature is now Asleep.",
+        "effects": [
+          { "op": "inflictStatus", "status": "asleep" }
+        ]
+      },
+      {
+        "name": "Twelve",
+        "cost": ["belfry", "belfry", "belfry", "plain"],
+        "damage": 130,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 4,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "014",
+    "artKey": "art:card:old-midnight"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gloamkit",
+    "name": "Gloamkit",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Peek",
+        "cost": ["hollow"],
+        "damage": 10,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Nip",
+        "cost": ["hollow", "plain"],
+        "damage": 20,
+        "text": "Your opponent's Active creature is now Poisoned.",
+        "effects": [
+          { "op": "inflictStatus", "status": "poisoned" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "015",
+    "artKey": "art:card:gloamkit"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "vesperine",
+    "name": "Vesperine",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Gloamkit",
+    "hp": 90,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Long Shadow",
+        "cost": ["hollow", "plain"],
+        "damage": 20,
+        "damageText": "20+",
+        "text": "This attack does 10 more damage for each damage counter on your opponent's Active creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "defender" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "016",
+    "artKey": "art:card:vesperine"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "nocturnarch",
+    "name": "Nocturnarch",
+    "kind": "pokemon",
+    "stage": "stage2",
+    "evolvesFrom": "Vesperine",
+    "hp": 150,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Dim",
+        "cost": ["hollow", "plain"],
+        "damage": 40,
+        "text": "Your opponent's Active creature is now Poisoned.",
+        "effects": [
+          { "op": "inflictStatus", "status": "poisoned" }
+        ]
+      },
+      {
+        "name": "Last Light",
+        "cost": ["hollow", "hollow", "hollow"],
+        "damage": 50,
+        "damageText": "50+",
+        "text": "This attack does 10 more damage for each damage counter on your opponent's Active creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "defender" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Creeping Dark",
+        "text": "Once during your turn, you may do 10 damage to your opponent's Active creature.",
+        "effects": [
+          {
+            "op": "oncePerTurnAbility",
+            "effects": [
+              { "op": "damage", "amount": 10 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "017",
+    "artKey": "art:card:nocturnarch"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cobwick",
+    "name": "Cobwick",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Cling",
+        "cost": ["hollow"],
+        "damage": 10,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "018",
+    "artKey": "art:card:cobwick"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cobwraith",
+    "name": "Cobwraith",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Cobwick",
+    "hp": 100,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Snuff",
+        "cost": ["hollow", "plain"],
+        "damage": 30,
+        "text": "Discard an Energy from your opponent's Active creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 1, "target": "defender" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "019",
+    "artKey": "art:card:cobwraith"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "hushmouse",
+    "name": "Hushmouse",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Quiet Step",
+        "cost": ["hollow"],
+        "damage": 10,
+        "text": "Switch this creature with 1 of your Benched creatures.",
+        "effects": [
+          { "op": "switchSelf" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "020",
+    "artKey": "art:card:hushmouse"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "hushowl",
+    "name": "Hushowl",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Hushmouse",
+    "hp": 90,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Soundless",
+        "cost": ["hollow", "plain"],
+        "damage": 30,
+        "text": "This attack also does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
+        "effects": [
+          { "op": "benchSnipe", "amount": 20, "count": 1 }
+        ]
+      },
+      {
+        "name": "Talons",
+        "cost": ["hollow", "hollow", "plain"],
+        "damage": 70,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "021",
+    "artKey": "art:card:hushowl"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "burrowisp",
+    "name": "Burrowisp",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Cold Spot",
+        "cost": ["hollow", "plain"],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "022",
+    "artKey": "art:card:burrowisp"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "barrowight",
+    "name": "Barrowight",
+    "kind": "pokemon",
+    "stage": "stage1",
+    "evolvesFrom": "Burrowisp",
+    "hp": 120,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Grave Weight",
+        "cost": ["hollow", "plain", "plain"],
+        "damage": 30,
+        "damageText": "30+",
+        "text": "This attack does 10 more damage for each damage counter on this creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+        ]
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ill Will",
+        "text": "When this creature is damaged by an attack, do 20 damage to the Attacking creature.",
+        "effects": [
+          {
+            "op": "triggeredAbility",
+            "on": "damaged",
+            "effects": [
+              { "op": "damage", "amount": 20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "retreat": 3,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "023",
+    "artKey": "art:card:barrowight"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cellarkeep",
+    "name": "Cellarkeep",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Lock In",
+        "cost": ["hollow", "plain", "plain"],
+        "damage": 30,
+        "text": "During your opponent's next turn, the Defending creature can't retreat.",
+        "effects": [
+          { "op": "retreatLock" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "024",
+    "artKey": "art:card:cellarkeep"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "umbrat",
+    "name": "Umbrat",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 60,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": ["hollow"],
+        "damage": 30,
+        "text": "This creature also does 20 damage to itself.",
+        "effects": [
+          { "op": "damage", "amount": 20, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "025",
+    "artKey": "art:card:umbrat"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lanternjaw",
+    "name": "Lanternjaw",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Lure",
+        "cost": ["hollow"],
+        "damage": 0,
+        "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
+        "effects": [
+          { "op": "gust", "chooser": "opponent" }
+        ]
+      },
+      {
+        "name": "Snap",
+        "cost": ["hollow", "plain"],
+        "damage": 30,
+        "text": "",
+        "effects": []
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "026",
+    "artKey": "art:card:lanternjaw"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "snufferfly",
+    "name": "Snufferfly",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Put Out",
+        "cost": ["hollow", "plain"],
+        "damage": 10,
+        "text": "If your opponent's Active creature is Knocked Out this turn, take 1 more Prize card.",
+        "effects": [
+          { "op": "prizeValue", "delta": 1 }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "027",
+    "artKey": "art:card:snufferfly"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "the-unlit-king",
+    "name": "The Unlit King",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 140,
+    "types": ["hollow"],
+    "attacks": [
+      {
+        "name": "Tithe",
+        "cost": ["hollow", "hollow"],
+        "damage": 40,
+        "text": "Discard an Energy from your opponent's Active creature.",
+        "effects": [
+          { "op": "discardEnergy", "count": 1, "target": "defender" }
+        ]
+      },
+      {
+        "name": "No Dawn",
+        "cost": ["hollow", "hollow", "hollow", "plain"],
+        "damage": 130,
+        "text": "This creature also does 30 damage to itself.",
+        "effects": [
+          { "op": "damage", "amount": 30, "target": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 3,
+    "prizeValue": 2,
+    "rules": [
+      "Grand rule: When this creature is Knocked Out, your opponent takes 2 Prize cards."
+    ],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "028",
+    "artKey": "art:card:the-unlit-king"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "belfry-energy",
+    "name": "Belfry Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["belfry"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "last-bell",
+    "number": "029",
+    "artKey": "art:card:belfry-energy",
+    "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "hollow-energy",
+    "name": "Hollow Energy",
+    "kind": "energy",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": ["hollow"],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": null,
+    "setId": "last-bell",
+    "number": "030",
+    "artKey": "art:card:hollow-energy",
+    "basicEnergy": true
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mapmink",
+    "name": "Mapmink",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Shortcut",
+        "cost": ["plain"],
+        "damage": 0,
+        "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "effects": [
+          {
+            "op": "searchDeck",
+            "count": 2,
+            "filter": { "kind": "energy", "basicEnergy": true },
+            "to": "hand"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "031",
+    "artKey": "art:card:mapmink"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "milemarkhor",
+    "name": "Milemarkhor",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": ["plain"],
+    "attacks": [
+      {
+        "name": "Keep Going",
+        "cost": ["plain", "plain", "plain"],
+        "damage": 30,
+        "damageText": "30+",
+        "text": "This attack does 10 more damage for each damage counter on this creature.",
+        "effects": [
+          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 2,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "032",
+    "artKey": "art:card:milemarkhor"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "smoke-pellet",
+    "name": "Smoke Pellet",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Flip a coin. If heads, your opponent's Active creature is now Confused."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "coinFlip",
+        "heads": [
+          { "op": "inflictStatus", "status": "confused" }
+        ]
+      }
+    ],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "033",
+    "artKey": "art:card:smoke-pellet"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "iron-rations",
+    "name": "Iron Rations",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["Heal 20 damage from your Active creature. Draw a card."],
+    "trainerType": "item",
+    "effects": [
+      { "op": "heal", "amount": 20, "target": "active" },
+      { "op": "draw", "count": 1 }
+    ],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "034",
+    "artKey": "art:card:iron-rations"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "auctioneer-lorne",
+    "name": "Auctioneer Lorne",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Switch in 1 of your opponent's Benched creatures to the Active Spot. Draw a card."
+    ],
+    "trainerType": "supporter",
+    "effects": [
+      { "op": "gust", "chooser": "you" },
+      { "op": "draw", "count": 1 }
+    ],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "035",
+    "artKey": "art:card:auctioneer-lorne"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "evensong-tower",
+    "name": "Evensong Tower",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": ["All Belfry creatures get +20 HP."],
+    "trainerType": "stadium",
+    "effects": [
+      {
+        "op": "stadium",
+        "type": "belfry",
+        "modifiers": [
+          { "stat": "maxHp", "amount": 20 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "036",
+    "artKey": "art:card:evensong-tower"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lights-out",
+    "name": "Lights Out",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "The attacks of all Hollow creatures do 10 more damage (before applying Weakness and Resistance)."
+    ],
+    "trainerType": "stadium",
+    "effects": [
+      {
+        "op": "stadium",
+        "type": "hollow",
+        "modifiers": [
+          { "stat": "damageDealt", "amount": 10 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "037",
+    "artKey": "art:card:lights-out"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "lead-boots",
+    "name": "Lead Boots",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "The creature this card is attached to takes 10 less damage from attacks (after applying Weakness and Resistance). The creature this card is attached to pays 1 more Energy to retreat."
+    ],
+    "trainerType": "tool",
+    "effects": [
+      {
+        "op": "tool",
+        "modifiers": [
+          { "stat": "damageTaken", "amount": -10 },
+          { "stat": "retreatCost", "amount": 1 }
+        ]
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "038",
+    "artKey": "art:card:lead-boots"
   }
 ]

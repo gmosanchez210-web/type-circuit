@@ -54,6 +54,34 @@
         "minLength": 1,
         "maxLength": 110
       }
+    },
+    "rival": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110
+          }
+        },
+        "after": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110
+          }
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -63,7 +91,8 @@
     "challenge",
     "win",
     "lose",
-    "rematch"
+    "rematch",
+    "rival"
   ],
   "additionalProperties": false
 }

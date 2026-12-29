@@ -2,6 +2,7 @@
   "title": "Type Circuit",
   "tagline": "Eight halls. Sixty cards.",
   "playerName": "You",
+  "rival": { "name": "Juno", "art": "art:leader:9", "sprite": "art:tile:30" },
   "rules": {
     "deckSize": 60,
     "prizes": 6,
@@ -21,11 +22,13 @@
       { "card": "marshmonarch", "count": 1 },
       { "card": "siltcrab", "count": 3 },
       { "card": "bogbastion", "count": 2 },
-      { "card": "newtide", "count": 2 },
-      { "card": "packmoth", "count": 4 },
+      { "card": "sedgling", "count": 2 },
+      { "card": "sedgewarden", "count": 1 },
+      { "card": "newtide", "count": 1 },
+      { "card": "packmoth", "count": 3 },
       { "card": "satchelope", "count": 3 },
       { "card": "caravantler", "count": 2 },
-      { "card": "gearling", "count": 2 },
+      { "card": "gearling", "count": 1 },
       { "card": "quartermaster-odile", "count": 3 },
       { "card": "courier-tam", "count": 2 },
       { "card": "medic-bram", "count": 2 },
@@ -50,11 +53,11 @@
   },
   "text": {
     "sealed": "The door is bricked up. A card reads: under construction.",
-    "locked": "The latch will not move. It wants a seal you do not have.",
+    "locked": "The latch will not move. It wants the seal from the hall before.",
     "save": "The terminal hums. Save your progress?",
     "welcome": [
-      "Welcome to the Circuit.",
-      "Two halls are open. Win a duel at each to earn its seal.",
+      "Welcome to the Circuit. Eight halls, eight leaders, eight seals.",
+      "Each leader has three decks. Beat the first for the seal. The other two are for bragging.",
       "The terminal by the crossroads saves your game. Press B or Esc for the menu."
     ]
   }

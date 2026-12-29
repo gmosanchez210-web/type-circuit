@@ -4,13 +4,11 @@ import { art, game, gyms, overworld } from '../content.ts';
 import { Menu, Panel, Text } from '../kit.tsx';
 import { useKeys } from '../input.ts';
 import { Dialogue } from './Dialogue.tsx';
-import { Seal } from './Seal.tsx';
+import { Seal, Tiers } from './Seal.tsx';
 import { TileMap, type Place } from './TileMap.tsx';
 
 /** Games already welcomed, by seed, so leaving and coming back does not repeat it. */
 const welcomed = new Set<number>();
-/** The map draws every gym door open. One still locked wears the shut door used by the unbuilt halls. */
-const shutDoor = overworld.doors.map((d) => overworld.legend[overworld.rows[d.y][d.x]]).find((t) => t.solid)?.art;
 type Mode = { is: 'walk' } | { is: 'say'; lines: string[] } | { is: 'menu' } | { is: 'seals' } | { is: 'quit' };
 
 export function Overworld() {
@@ -57,7 +55,7 @@ export function Overworld() {
           const won = gym && save.badges.includes(gym.id);
           return (
             <Fragment key={d.slot}>
-              {gym && shutDoor && !isOpen(d.x, d.y) && <img src={art(shutDoor)} width={16} height={16} alt="" style={{ left: d.x * 16, top: d.y * 16 }} />}
+              {gym && !isOpen(d.x, d.y) && <img src={art(overworld.shutDoor)} width={16} height={16} alt="" style={{ left: d.x * 16, top: d.y * 16 }} />}
               <div className="at row" style={{ left: d.x * 16 + 3, top: d.y * 16 - 12, gap: 3 }}>
                 <span className="doorplate"><Text font="tiny">{String(d.slot)}</Text></span>
                 {won && <Seal color={gym.badge.color} />}
@@ -94,18 +92,21 @@ function Seals({ onClose }: { onClose(): void }) {
   useKeys((k) => { if (k === 'a' || k === 'b') onClose(); });
   return (
     <div className="overlay" onClick={onClose} role="dialog" aria-label="Seals">
-      <Panel style={{ position: 'absolute', left: 20, top: 12, width: 200, height: 136 }}>
+      <Panel style={{ position: 'absolute', left: 8, top: 8, width: 224, height: 144 }}>
         <div className="row" style={{ justifyContent: 'space-between', marginBottom: 7 }}>
           <Text>Seals</Text><Text font="tiny">{`${save.record.wins} won  ${save.record.losses} lost`}</Text>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '7px 6px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5px 6px' }}>
           {overworld.doors.map(({ slot }) => {
             const gym = gyms.find((g) => g.slot === slot);
             const won = gym && save.badges.includes(gym.id);
             return (
               <div key={slot} className="row" style={{ gap: 5 }}>
                 <Seal size={22} color={won ? gym.badge.color : undefined} />
-                <Text width={62} color={won ? undefined : '#6d6b5d'}>{won ? gym.badge.name : gym ? 'Not earned' : 'Sealed'}</Text>
+                <div className="col" style={{ gap: 3 }}>
+                  <Text clip={80} color={won ? undefined : '#6d6b5d'}>{won ? gym.badge.name : gym ? 'Not earned' : 'Sealed'}</Text>
+                  {gym && <Tiers beaten={save.tiers[gym.id] ?? 0} />}
+                </div>
               </div>
             );
           })}

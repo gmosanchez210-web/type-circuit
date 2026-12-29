@@ -64,7 +64,7 @@ export type Frame =
   | { t: 'step'; name: StepName; player: PlayerId; to?: number; choice?: number[] };
 
 export type PromptKind =
-  | 'setup-active' | 'setup-bench' | 'promote' | 'discard-energy' | 'heal' | 'search' | 'attach' | 'snipe';
+  | 'setup-active' | 'setup-bench' | 'promote' | 'discard-energy' | 'heal' | 'search' | 'attach' | 'snipe' | 'gust';
 
 export interface Prompt {
   player: PlayerId;

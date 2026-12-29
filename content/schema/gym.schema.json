@@ -65,9 +65,14 @@
         "pattern": "^[a-z0-9][a-z0-9_.-]*$"
       }
     },
-    "deck": {
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+    "decks": {
+      "minItems": 3,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+      }
     },
     "dialogue": {
       "type": "string",
@@ -164,7 +169,7 @@
     "leader",
     "badge",
     "requires",
-    "deck",
+    "decks",
     "dialogue",
     "setId",
     "interior"

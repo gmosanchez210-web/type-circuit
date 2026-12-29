@@ -28,7 +28,7 @@ export const typeOf = (id: string) => types.types.find((t) => t.id === id);
 /** Frame palette for a card: its type, or a neutral for trainers. */
 export const paletteOf = (card: Card) => {
   const t = card.types[0] ? typeOf(card.types[0]) : undefined;
-  return t ? { color: t.color, dark: t.dark } : { color: '#8a6f9e', dark: '#43314f' };
+  return t ? { color: t.color, dark: t.dark } : { color: '#a89f8c', dark: '#45403a' };
 };
 export const art = (key: string, card?: Card): string => resolveArt(manifest, key, card && paletteOf(card)).src;
 

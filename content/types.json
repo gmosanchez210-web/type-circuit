@@ -15,6 +15,48 @@
       "glyph": ["..#..", ".###.", "#####", "#####", ".###."]
     },
     {
+      "id": "orchard",
+      "name": "Orchard",
+      "color": "#7fa63d",
+      "dark": "#38511c",
+      "glyph": ["..##.", ".#...", "#####", "#####", ".###."]
+    },
+    {
+      "id": "quarry",
+      "name": "Quarry",
+      "color": "#75869a",
+      "dark": "#33404f",
+      "glyph": [".###.", "#####", "##.##", "#####", "#...#"]
+    },
+    {
+      "id": "dynamo",
+      "name": "Dynamo",
+      "color": "#e6b422",
+      "dark": "#6b4d0c",
+      "glyph": ["...#.", "..#..", ".###.", "..#..", ".#..."]
+    },
+    {
+      "id": "loom",
+      "name": "Loom",
+      "color": "#9a68c4",
+      "dark": "#472a63",
+      "glyph": ["#.#.#", ".#.#.", "#.#.#", ".#.#.", "#.#.#"]
+    },
+    {
+      "id": "belfry",
+      "name": "Belfry",
+      "color": "#d07a92",
+      "dark": "#6a2c40",
+      "glyph": ["..#..", ".###.", ".###.", "#####", "..#.."]
+    },
+    {
+      "id": "hollow",
+      "name": "Hollow",
+      "color": "#5a66b8",
+      "dark": "#242a5c",
+      "glyph": [".###.", "##...", "##...", "##...", ".###."]
+    },
+    {
       "id": "plain",
       "name": "Plain",
       "color": "#b7a27a",
@@ -31,8 +73,38 @@
     },
     {
       "type": "tarn",
-      "weakness": { "type": "kiln", "multiplier": 2 },
+      "weakness": { "type": "dynamo", "multiplier": 2 },
       "resistance": null
+    },
+    {
+      "type": "dynamo",
+      "weakness": { "type": "quarry", "multiplier": 2 },
+      "resistance": null
+    },
+    {
+      "type": "quarry",
+      "weakness": { "type": "orchard", "multiplier": 2 },
+      "resistance": { "type": "kiln", "amount": 30 }
+    },
+    {
+      "type": "orchard",
+      "weakness": { "type": "kiln", "multiplier": 2 },
+      "resistance": { "type": "tarn", "amount": 30 }
+    },
+    {
+      "type": "belfry",
+      "weakness": { "type": "loom", "multiplier": 2 },
+      "resistance": null
+    },
+    {
+      "type": "loom",
+      "weakness": { "type": "hollow", "multiplier": 2 },
+      "resistance": { "type": "dynamo", "amount": 30 }
+    },
+    {
+      "type": "hollow",
+      "weakness": { "type": "belfry", "multiplier": 2 },
+      "resistance": { "type": "loom", "amount": 30 }
     }
   ]
 }

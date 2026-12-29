@@ -1,7 +1,7 @@
 /** Versioned save data. Add a migration whenever the shape changes; never edit an old one. */
 import { z } from 'zod';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const SAVE_KEY = 'type-circuit.save';
 
 const Counts = z.record(z.string(), z.number().int().min(0));
@@ -10,6 +10,8 @@ export const SaveSchema = z.object({
   deck: Counts,
   collection: Counts,
   badges: z.array(z.string()),
+  /** Gym id -> strongest leader deck beaten, 1 to 3. */
+  tiers: z.record(z.string(), z.number().int().min(0).max(3)),
   pos: z.object({ x: z.number().int(), y: z.number().int(), facing: z.enum(['up', 'down', 'left', 'right']) }),
   /** Seed for the next duel or booster. Advances after each. */
   seed: z.number().int().min(0),
@@ -31,6 +33,8 @@ const MIGRATIONS: Record<number, (old: Loose) => Loose> = {
     version: 2, deck: tally(o.deck ?? []), collection: tally(o.cards ?? []), badges: o.badges ?? [],
     pos: { x: o.x, y: o.y, facing: 'down' }, seed: 1, record: { wins: 0, losses: 0 },
   }),
+  // v2 had one deck per leader, so a badge meant that deck was beaten.
+  2: (o) => ({ ...o, version: 3, tiers: Object.fromEntries(((o.badges ?? []) as string[]).map((id) => [id, 1])) }),
 };
 
 export function parseSave(text: string): Save {

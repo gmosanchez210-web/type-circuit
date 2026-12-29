@@ -1,20 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { deckProblems, type Difficulty } from '../../engine/index.ts';
+import { deckProblems } from '../../engine/index.ts';
 import { useApp } from '../app-context.tsx';
 import { art, ctx, game, gyms, leaderDecks, overworld } from '../content.ts';
 import { useKeys } from '../input.ts';
 import { Button, PAPER, Text } from '../kit.tsx';
 import { expand } from '../save.ts';
-import { Seal } from './Seal.tsx';
+import { Seal, Tiers } from './Seal.tsx';
 import './world.css';
 
-const LEVELS: { id: Difficulty; label: string }[] = [{ id: 'easy', label: 'Easy' }, { id: 'normal', label: 'Normal' }, { id: 'hard', label: 'Hard' }];
+const Padlock = () => (
+  <svg width={5} height={7} viewBox="0 0 5 7" shapeRendering="crispEdges" aria-hidden><path fill="currentColor" d="M1 0h3v1h1v6h-5v-6h1zM1 1v2h3v-2z" fillRule="evenodd" /></svg>
+);
 
 export function PreDuel({ gymId }: { gymId: string }) {
   const { save, go } = useApp();
   const gym = gyms.find((g) => g.id === gymId)!;
-  const deck = leaderDecks.find((d) => d.id === gym.deck)!;
-  const [level, setLevel] = useState<Difficulty>(deck.difficulty);
+  const beaten = save.tiers[gymId] ?? 0;
+  const [tier, setTier] = useState(Math.min(3, beaten + 1));
+  /** A locked deck the player just tried to pick. */
+  const [refused, setRefused] = useState<number | null>(null);
+  const deck = leaderDecks.find((d) => d.id === gym.decks[tier - 1])!;
   const cards = useMemo(() => expand(save.deck), [save.deck]);
   const problems = useMemo(() => deckProblems(ctx, cards), [cards]);
   const root = useRef<HTMLDivElement>(null);
@@ -39,7 +44,7 @@ export function PreDuel({ gymId }: { gymId: string }) {
 
   return (
     <div className="versus" ref={root}>
-      <div className="head"><Text color={PAPER}>{gym.name}</Text><span className="row gap"><Text font="tiny" color={PAPER}>{gym.badge.name}</Text><Seal color={save.badges.includes(gymId) ? gym.badge.color : undefined} /></span></div>
+      <div className="head"><Text color={PAPER}>{gym.name}</Text><span className="row gap"><Text font="tiny" color={PAPER}>{gym.badge.name}</Text><Tiers beaten={beaten} color={PAPER} /><Seal color={save.badges.includes(gymId) ? gym.badge.color : undefined} /></span></div>
       <div className="corner you">
         <div className="face"><div><img src={art(overworld.player.right)} width={48} height={48} alt="" /></div></div>
         <Text>{game.playerName}</Text>
@@ -57,16 +62,27 @@ export function PreDuel({ gymId }: { gymId: string }) {
         {problems.length ? (
           <Text width={226} color="#a32b1c">{`Fix your deck first. ${problems[0]}${problems.length > 1 ? ` And ${problems.length - 1} more.` : ''}`}</Text>
         ) : (
-          <div className="row gap" role="group" aria-label="Difficulty">
-            <Text style={{ marginRight: 4 }}>Leader plays</Text>
-            {LEVELS.map((l) => <Button key={l.id} selected={level === l.id} onClick={() => setLevel(l.id)} style={{ width: 44 }}>{l.label}</Button>)}
+          <div className="col" style={{ gap: 5 }}>
+            <div className="row gap" role="group" aria-label="Leader's deck">
+              {gym.decks.map((id, i) => {
+                const n = i + 1;
+                const locked = n > beaten + 1;
+                return (
+                  <Button key={id} selected={tier === n} label={`Deck ${n}${locked ? ', locked' : ''}`} style={{ flex: 1, ...(locked ? { opacity: 0.55 } : {}) }}
+                    onClick={() => { if (locked) setRefused(n); else { setTier(n); setRefused(null); } }}>
+                    <span className="row" style={{ gap: 5 }}>{locked && <Padlock />}<Text>{`Deck ${n}`}</Text></span>
+                  </Button>
+                );
+              })}
+            </div>
+            <Text color={refused ? '#a32b1c' : undefined}>{refused ? `Beat deck ${refused - 1} to unlock deck ${refused}.` : `Played on ${deck.difficulty}.${tier <= beaten ? ' You have beaten this one.' : ''}`}</Text>
           </div>
         )}
         <div className="row" style={{ position: 'absolute', left: 6, right: 6, bottom: 6, gap: 4 }}>
           <Button onClick={back} style={{ width: 46, height: 17 }}>Back</Button>
           <Button onClick={() => go({ name: 'deck', next: { name: 'preduel', gymId } })} style={{ width: 60, height: 17 }}>Edit deck</Button>
           <div ref={start} style={{ flex: 1 }}>
-            <Button tone="main" disabled={problems.length > 0} onClick={() => go({ name: 'duel', gymId, difficulty: level, seed: save.seed })} style={{ width: '100%', height: 17 }}>Start duel</Button>
+            <Button tone="main" disabled={problems.length > 0} onClick={() => go({ name: 'duel', gymId, tier, seed: save.seed })} style={{ width: '100%', height: 17 }}>Start duel</Button>
           </div>
         </div>
       </div>

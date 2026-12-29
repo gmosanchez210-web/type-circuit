@@ -7,7 +7,6 @@
     "H": { "art": "art:tile:5", "solid": true },
     "R": { "art": "art:tile:6", "solid": true },
     "D": { "art": "art:tile:7", "solid": false },
-    "L": { "art": "art:tile:8", "solid": true },
     "?": { "art": "art:tile:9", "solid": true },
     "S": { "art": "art:tile:10", "solid": true },
     "f": { "art": "art:tile:11", "solid": false },
@@ -16,14 +15,20 @@
     "A": { "art": "art:tile:16", "solid": true },
     "B": { "art": "art:tile:17", "solid": true },
     "C": { "art": "art:tile:18", "solid": false },
-    "X": { "art": "art:tile:19", "solid": false }
+    "X": { "art": "art:tile:19", "solid": false },
+    "O": { "art": "art:tile:31", "solid": true },
+    "Q": { "art": "art:tile:32", "solid": true },
+    "Y": { "art": "art:tile:33", "solid": true },
+    "M": { "art": "art:tile:34", "solid": true },
+    "N": { "art": "art:tile:35", "solid": true },
+    "U": { "art": "art:tile:36", "solid": true }
   },
   "rows": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
     "T............................T",
     "T..RRRR..RRRR....RRRR..RRRR..T",
-    "T..HDHH..HDHH....HLHH..HLHH..T",
-    "T...p?....p?......p.....p....T",
+    "T..HDHH..HDHH....HDHH..HDHH..T",
+    "T...p?....p?......p?....p?...T",
     "T.pppppppppppppppppppppppppp.T",
     "T.p...........pp...........p.T",
     "T.p..TT.f..T..pp..~~~~~~~..p.T",
@@ -34,8 +39,8 @@
     "T.p.T.......S.pp?f...TT.f..p.T",
     "T.p....T......pp..f......T.p.T",
     "T.pRRRR..RRRR.pp.RRRR..RRRRp.T",
-    "T.pHLHH..HLHH.pp.HLHH..HLHHp.T",
-    "T.p.p.....p...pp..p.....p..p.T",
+    "T.pHDHH..HDHH.pp.HDHH..HDHHp.T",
+    "T.p.p?....p?..pp..p?....p?.p.T",
     "T.pppppppppppppppppppppppppp.T",
     "T....f.......................T",
     "T.....f.TT..f....f..TT...T...T",
@@ -60,6 +65,7 @@
     { "slot": 7, "x": 18, "y": 15 },
     { "slot": 8, "x": 24, "y": 15 }
   ],
+  "shutDoor": "art:tile:8",
   "signs": [
     {
       "x": 5,
@@ -69,12 +75,34 @@
     {
       "x": 11,
       "y": 4,
-      "text": "SLUICE HALL. Leader: Isolde. Opens after the Ember Seal."
+      "text": "SLUICE HALL. Leader: Isolde. Please wait to be called."
     },
+    {
+      "x": 19,
+      "y": 4,
+      "text": "THE OLD ROWS. Leader: Hettie. Help yourself to plums."
+    },
+    { "x": 25, "y": 4, "text": "THE CUT. Leader: Dov. Hard hats past this point." },
+    {
+      "x": 5,
+      "y": 16,
+      "text": "THE POWERHOUSE. Leader: Pell. DO NOT TOUCH. (Not that either.)"
+    },
+    {
+      "x": 11,
+      "y": 16,
+      "text": "WARP AND WEFT. Leader: Noor. Mending while you wait."
+    },
+    {
+      "x": 19,
+      "y": 16,
+      "text": "THE NINTH BELL. Leader: Cornelius. Ring for attention."
+    },
+    { "x": 25, "y": 16, "text": "THE UNLIT HALL. Leader: Ansa. Mind the step." },
     {
       "x": 16,
       "y": 12,
-      "text": "THE CIRCUIT. Eight halls, eight seals. Gyms 1 and 2 are north."
+      "text": "THE CIRCUIT. Halls 1 to 4 north, 5 to 8 south. Each seal opens the next door."
     }
   ]
 }

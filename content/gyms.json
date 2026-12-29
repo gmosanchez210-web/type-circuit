@@ -11,7 +11,7 @@
     },
     "badge": { "name": "Ember Seal", "color": "#d8562f" },
     "requires": [],
-    "deck": "marl-deck",
+    "decks": ["marl-1", "marl-2", "marl-3"],
     "dialogue": "marl",
     "setId": "first-firing",
     "interior": {
@@ -44,7 +44,7 @@
     },
     "badge": { "name": "Sluice Seal", "color": "#2e8c8f" },
     "requires": ["firing-floor"],
-    "deck": "isolde-deck",
+    "decks": ["isolde-1", "isolde-2", "isolde-3"],
     "dialogue": "isolde",
     "setId": "first-firing",
     "interior": {
@@ -57,6 +57,204 @@
         "WFFFFFCCCFFFFFW",
         "WFAFFFCCCFFFAFW",
         "WFFFFFCCCFFFFFW",
+        "WFFFFFCCCFFFFFW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  },
+  {
+    "id": "the-old-rows",
+    "slot": 3,
+    "name": "The Old Rows",
+    "leader": {
+      "name": "Hettie Crabb",
+      "title": "Grower of the Old Rows",
+      "art": "art:leader:3",
+      "sprite": "art:tile:24"
+    },
+    "badge": { "name": "Graft Seal", "color": "#7fa63d" },
+    "requires": ["sluice-hall"],
+    "decks": ["hettie-1", "hettie-2", "hettie-3"],
+    "dialogue": "hettie",
+    "setId": "root-and-rubble",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WOFFFFFFFFFFFOW",
+        "WFFFFFFFFFFFFFW",
+        "WFFFFFFFFFFFFFW",
+        "WFOFOFCCCFOFOFW",
+        "WFFFFFCCCFFFFFW",
+        "WFOFOFCCCFOFOFW",
+        "WFFFFFCCCFFFFFW",
+        "WOFFFFCCCFFFFOW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  },
+  {
+    "id": "the-cut",
+    "slot": 4,
+    "name": "The Cut",
+    "leader": {
+      "name": "Dov Stannard",
+      "title": "Foreman of the Lower Bench",
+      "art": "art:leader:4",
+      "sprite": "art:tile:25"
+    },
+    "badge": { "name": "Plumb Seal", "color": "#75869a" },
+    "requires": ["the-old-rows"],
+    "decks": ["dov-1", "dov-2", "dov-3"],
+    "dialogue": "dov",
+    "setId": "root-and-rubble",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WFFFFFFFFFFFFFW",
+        "WFQFFFFFFFFFQFW",
+        "WFFFFFFFFFFFFFW",
+        "WFFFFFCCCFFFFFW",
+        "WQQQFFCCCFFQQQW",
+        "WFFFFFCCCFFFFFW",
+        "WQQQFFCCCFFQQQW",
+        "WFFFFFCCCFFFFFW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  },
+  {
+    "id": "the-powerhouse",
+    "slot": 5,
+    "name": "The Powerhouse",
+    "leader": {
+      "name": "Pell Ramsey",
+      "title": "Engineer on Night Shift",
+      "art": "art:leader:5",
+      "sprite": "art:tile:26"
+    },
+    "badge": { "name": "Live Seal", "color": "#e6b422" },
+    "requires": ["the-cut"],
+    "decks": ["pell-1", "pell-2", "pell-3"],
+    "dialogue": "pell",
+    "setId": "live-wire",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WFFYFFFFFFFYFFW",
+        "WFFFFFFFFFFFFFW",
+        "WYFFFFFFFFFFFYW",
+        "WFFFFFCCCFFFFFW",
+        "WFFYFFCCCFFYFFW",
+        "WFFFFFCCCFFFFFW",
+        "WYFFFFCCCFFFFYW",
+        "WFFFFFCCCFFFFFW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  },
+  {
+    "id": "warp-and-weft",
+    "slot": 6,
+    "name": "Warp and Weft",
+    "leader": {
+      "name": "Noor Selvane",
+      "title": "Mender of the Great Cloth",
+      "art": "art:leader:6",
+      "sprite": "art:tile:27"
+    },
+    "badge": { "name": "Woven Seal", "color": "#9a68c4" },
+    "requires": ["the-powerhouse"],
+    "decks": ["noor-1", "noor-2", "noor-3"],
+    "dialogue": "noor",
+    "setId": "live-wire",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WMFFFFFFFFFFFMW",
+        "WFFFFFFFFFFFFFW",
+        "WFFFFFFFFFFFFFW",
+        "WFMFMFCCCFMFMFW",
+        "WFFFFFCCCFFFFFW",
+        "WFMFMFCCCFMFMFW",
+        "WFFFFFCCCFFFFFW",
+        "WMFFFFCCCFFFFMW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  },
+  {
+    "id": "the-ninth-bell",
+    "slot": 7,
+    "name": "The Ninth Bell",
+    "leader": {
+      "name": "Cornelius Thrupp",
+      "title": "Ringer of the Late Hours",
+      "art": "art:leader:7",
+      "sprite": "art:tile:28"
+    },
+    "badge": { "name": "Struck Seal", "color": "#d07a92" },
+    "requires": ["warp-and-weft"],
+    "decks": ["cornelius-1", "cornelius-2", "cornelius-3"],
+    "dialogue": "cornelius",
+    "setId": "last-bell",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WFFNFFFFFFFNFFW",
+        "WFFFFFFFFFFFFFW",
+        "WNFFFFFFFFFFFNW",
+        "WFFFFFCCCFFFFFW",
+        "WFFNFFCCCFFNFFW",
+        "WFFFFFCCCFFFFFW",
+        "WNFFFFCCCFFFFNW",
+        "WFFFFFCCCFFFFFW",
+        "WWWWWWWXWWWWWWW"
+      ],
+      "spawn": { "x": 7, "y": 8 },
+      "leader": { "x": 7, "y": 2 },
+      "exit": { "x": 7, "y": 9 }
+    }
+  },
+  {
+    "id": "the-unlit-hall",
+    "slot": 8,
+    "name": "The Unlit Hall",
+    "leader": {
+      "name": "Ansa Vey",
+      "title": "Last Light on the Circuit",
+      "art": "art:leader:8",
+      "sprite": "art:tile:29"
+    },
+    "badge": { "name": "Unlit Seal", "color": "#5a66b8" },
+    "requires": ["the-ninth-bell"],
+    "decks": ["ansa-1", "ansa-2", "ansa-3"],
+    "dialogue": "ansa",
+    "setId": "last-bell",
+    "interior": {
+      "rows": [
+        "WWWWWWWWWWWWWWW",
+        "WFFFFFFFFFFFFFW",
+        "WFUFFFFFFFFFUFW",
+        "WFFFFFFFFFFFFFW",
+        "WFFFFFCCCFFFFFW",
+        "WUUUFFCCCFFUUUW",
+        "WFFFFFCCCFFFFFW",
+        "WUUUFFCCCFFUUUW",
         "WFFFFFCCCFFFFFW",
         "WWWWWWWXWWWWWWW"
       ],

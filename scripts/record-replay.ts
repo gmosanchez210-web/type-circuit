@@ -1,14 +1,14 @@
-/** npm run replay:record -- [--seed 7] [--gym 1] [--out examples/duel-gym1.json] : AI against AI. */
+/** npm run replay:record -- [--seed 7] [--gym 1] [--tier 1] [--out examples/duel-gym1.json] : AI against AI. */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { applyAction, createGame, decide, expandDeck, hashState, newReplay } from '../src/engine/index.ts';
 import { loadContent } from './load-content.ts';
 
-const { values } = parseArgs({ options: { seed: { type: 'string', default: '7' }, gym: { type: 'string', default: '1' }, out: { type: 'string' } } });
+const { values } = parseArgs({ options: { seed: { type: 'string', default: '7' }, gym: { type: 'string', default: '1' }, tier: { type: 'string', default: '1' }, out: { type: 'string' } } });
 const out = values.out ?? `examples/duel-gym${values.gym}.json`;
 const { ctx, game, gyms, decks } = loadContent();
-const deck = decks.find((d) => d.id === gyms.find((g) => g.slot === Number(values.gym))?.deck);
+const deck = decks.find((d) => d.id === gyms.find((g) => g.slot === Number(values.gym))?.decks[Number(values.tier) - 1]);
 if (!deck) throw new Error(`No gym in slot ${values.gym}`);
 
 const replay = newReplay(Number(values.seed), expandDeck(game.starter.deck), expandDeck(deck.cards));

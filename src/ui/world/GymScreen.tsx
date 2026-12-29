@@ -1,37 +1,65 @@
 import { useState } from 'react';
 import { useApp } from '../app-context.tsx';
-import { art, dialogue, gyms } from '../content.ts';
+import { art, dialogue, game, gyms } from '../content.ts';
 import { Dialogue } from './Dialogue.tsx';
 import { TileMap, type Place } from './TileMap.tsx';
 
 /** Leaders who have already introduced themselves this session. */
 const met = new Set<string>();
 
-export function GymScreen({ gymId, result }: { gymId: string; result?: 'win' | 'lose' }) {
+type Part = { by: 'leader' | 'rival'; lines: string[] };
+interface Talk { parts: Part[]; at: number; then?(): void }
+
+export function GymScreen({ gymId, result }: { gymId: string; result?: 'first-win' | 'win' | 'lose' }) {
   const { save, go } = useApp();
   const gym = gyms.find((g) => g.id === gymId)!;
   const script = dialogue.find((d) => d.id === gym.dialogue)!;
   const { rows, spawn, leader, exit } = gym.interior;
+  const rival = { x: leader.x - 2, y: leader.y + 1 };
+  const won = save.badges.includes(gymId);
+  // Still in the hall right after your first win; gone when you next come back.
+  const [rivalHere] = useState(!won || result === 'first-win');
   const [start] = useState<Place>(() => (result ? { x: leader.x, y: leader.y + 1, facing: 'up' } : { ...spawn, facing: 'up' }));
-  const [talk, setTalk] = useState<{ lines: string[]; then(): void } | null>(() => (result ? { lines: script[result], then: () => setTalk(null) } : null));
+  const [talk, setTalk] = useState<Talk | null>(() => {
+    const parts: Part[] = result === 'first-win' ? [{ by: 'leader', lines: script.win }, { by: 'rival', lines: script.rival.after }]
+      : result === 'win' ? [{ by: 'leader', lines: script.win.slice(0, 1) }]
+        : result === 'lose' ? [{ by: 'leader', lines: script.lose }] : [];
+    return parts.length ? { parts, at: 0 } : null;
+  });
 
   const greet = () => {
-    const lines = save.badges.includes(gymId) ? script.rematch : met.has(gymId) ? script.challenge : [...script.intro, ...script.challenge];
-    setTalk({ lines, then: () => { met.add(gymId); go({ name: 'preduel', gymId }); } });
+    const parts: Part[] = won ? [{ by: 'leader', lines: script.rematch }]
+      : met.has(gymId) ? [{ by: 'leader', lines: script.challenge }]
+        : [{ by: 'rival', lines: script.rival.before }, { by: 'leader', lines: [...script.intro, ...script.challenge] }];
+    setTalk({ parts, at: 0, then: () => { met.add(gymId); go({ name: 'preduel', gymId }); } });
   };
-  const leave = () => go({ name: 'overworld' });
+  const next = () => {
+    if (!talk) return;
+    if (talk.at + 1 < talk.parts.length) setTalk({ ...talk, at: talk.at + 1 });
+    else { setTalk(null); talk.then?.(); }
+  };
+  const isLeader = (x: number, y: number) => x === leader.x && y === leader.y;
+  const isRival = (x: number, y: number) => rivalHere && x === rival.x && y === rival.y;
+  const part = talk?.parts[talk.at];
   return (
     <>
       <TileMap
         label={gym.name} rows={rows} start={start} active={!talk}
-        solid={(x, y) => x === leader.x && y === leader.y}
-        onInteract={(x, y) => { if (x === leader.x && y === leader.y) greet(); }}
+        solid={(x, y) => isLeader(x, y) || isRival(x, y)}
+        onInteract={(x, y) => {
+          if (isLeader(x, y)) greet();
+          else if (isRival(x, y)) setTalk({ parts: [{ by: 'rival', lines: won ? script.rival.after : script.rival.before }], at: 0 });
+        }}
         onMenu={() => {}}
-        onStep={(at) => { if (at.x === exit.x && at.y === exit.y) leave(); }}
+        onStep={(at) => { if (at.x === exit.x && at.y === exit.y) go({ name: 'overworld' }); }}
       >
         <img src={art(gym.leader.sprite)} width={16} height={16} alt={gym.leader.name} style={{ left: leader.x * 16, top: leader.y * 16 }} />
+        {rivalHere && <img src={art(game.rival.sprite)} width={16} height={16} alt={game.rival.name} style={{ left: rival.x * 16, top: rival.y * 16 }} />}
       </TileMap>
-      {talk && <Dialogue key={talk.lines[0]} lines={talk.lines} speaker={script.speaker} portrait={art(gym.leader.art)} onDone={talk.then} />}
+      {talk && part && (
+        <Dialogue key={`${talk.at}${part.lines[0]}`} lines={part.lines} speaker={part.by === 'rival' ? game.rival.name : script.speaker}
+          portrait={art(part.by === 'rival' ? game.rival.art : gym.leader.art)} onDone={next} />
+      )}
     </>
   );
 }

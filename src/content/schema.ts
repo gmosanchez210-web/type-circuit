@@ -103,7 +103,7 @@ export const KeywordSchema = z.strictObject({
 export const DeckEntrySchema = z.strictObject({ card: slug, count: z.number().int().positive() });
 
 export const LeaderDeckSchema = z.strictObject({
-  id: slug, name: z.string(), difficulty: z.enum(['easy', 'normal', 'hard']), cards: z.array(DeckEntrySchema).min(1),
+  id: slug, name: z.string(), tier: z.number().int().min(1).max(3), difficulty: z.enum(['easy', 'normal', 'hard']), cards: z.array(DeckEntrySchema).min(1),
 });
 
 const TileSchema = z.strictObject({ art: artKey, solid: z.boolean() });
@@ -116,7 +116,8 @@ export const GymSchema = z.strictObject({
   leader: z.strictObject({ name: z.string(), title: z.string(), art: artKey, sprite: artKey }),
   badge: z.strictObject({ name: z.string(), color }),
   requires: z.array(slug),
-  deck: slug,
+  /** Leader deck ids, weakest first. Beating one unlocks the next. */
+  decks: z.array(slug).length(3),
   dialogue: slug,
   setId: slug,
   interior: z.strictObject({ rows: z.array(z.string()).min(1), spawn: Point, leader: Point, exit: Point }),
@@ -126,6 +127,8 @@ const Lines = z.array(z.string().min(1).max(110)).min(1);
 export const DialogueSchema = z.strictObject({
   id: slug, speaker: z.string(),
   intro: Lines, challenge: Lines, win: Lines, lose: Lines, rematch: Lines,
+  /** The rival's beat in this hall: before your first duel, and after you win it. */
+  rival: z.strictObject({ before: Lines, after: Lines }),
 });
 
 export const RulesSchema = z.strictObject({
@@ -143,6 +146,7 @@ export const RulesSchema = z.strictObject({
 
 export const GameSchema = z.strictObject({
   title: z.string(), tagline: z.string(), playerName: z.string(),
+  rival: z.strictObject({ name: z.string(), art: artKey, sprite: artKey }),
   rules: RulesSchema,
   starter: z.strictObject({ name: z.string(), deck: z.array(DeckEntrySchema), extras: z.array(DeckEntrySchema) }),
   text: z.strictObject({ sealed: z.string(), locked: z.string(), save: z.string(), welcome: Lines }),
@@ -155,6 +159,8 @@ export const OverworldSchema = z.strictObject({
   save: Point,
   player: z.strictObject({ down: artKey, up: artKey, left: artKey, right: artKey }),
   doors: z.array(z.strictObject({ slot: z.number().int().min(1).max(8), x: z.number().int(), y: z.number().int() })).length(8),
+  /** Drawn over a gym door that is still locked. */
+  shutDoor: artKey,
   signs: z.array(z.strictObject({ x: z.number().int(), y: z.number().int(), text: z.string() })),
 });
 

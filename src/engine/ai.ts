@@ -26,6 +26,7 @@ function promise(a: Attack, c: Creature): number {
     if (e.op === 'damagePerEnergy') n += Number(e.amount) * Math.max(1, c.energy.length);
     else if (e.op === 'benchSnipe') n += Number(e.amount) * 0.6;
     else if (e.op === 'flipUntilTails') n += 30;
+    else if (e.op === 'damagePerCounter') n += Number(e.amount) * (c.damage / 10);
     else n += 8;
   }
   return n;
@@ -101,7 +102,7 @@ export function choose(ctx: Ctx, s: GameState): Action {
       }
       case 'setup-bench': return card(uid).hp ?? 0;
       case 'promote': return readiness(ctx, find(s, uid)!.c) + left(uid) * 0.3;
-      case 'snipe': return -left(uid);
+      case 'snipe': case 'gust': return -left(uid);
       case 'heal': return find(s, uid)!.c.damage;
       case 'discard-energy': {
         // Spend whichever energy there is most of.

@@ -108,6 +108,12 @@ it('recognises each supported phrase, and output passes engine review', () => {
     ['Attach up to 2 Kiln Energy cards from your discard pile to this Pokémon.', 'attack', 'attachFromDiscard'],
     ['Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck.', 'trainer', 'searchDeck'],
     ['Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.', 'trainer', 'searchDeck'],
+    ['Attach 2 Basic Energy cards from your discard pile to this Pokémon.', 'attack', 'attachFromDiscard'],
+    ['Flip a coin. If tails, this attack does nothing.', 'attack', 'coinFlip'], ['This attack does 10 more damage for each damage counter on this Pokémon.', 'attack', 'damagePerCounter'],
+    ['Switch this Pokémon with 1 of your Benched Pokémon.', 'attack', 'switchSelf'], ['Switch your Active Pokémon with 1 of your Benched Pokémon.', 'trainer', 'switchSelf'],
+    ["Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)", 'attack', 'gust'],
+    ["Switch in 1 of your opponent's Benched Pokémon to the Active Spot.", 'trainer', 'gust'],
+    ["During your opponent's next turn, this Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance).", 'attack', 'shield'],
     ['Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.', 'trainer', 'searchDeck'],
     ['Your Active Pokémon recovers from all Special Conditions.', 'trainer', 'cureStatuses'],
     ['This Pokémon has no Weakness.', 'static', 'noWeakness'], ["Your opponent's Active Pokémon can't retreat.", 'static', 'retreatLock'],
@@ -125,6 +131,5 @@ it('recognises each supported phrase, and output passes engine review', () => {
         : { ...card, kind: 'trainer', trainerType: where === 'tool' ? 'tool' : 'item', effects };
     expect(reviewCard(CardSchema.parse(probe))).toEqual([]);
   }
-  expect(mapText('Attach 2 Basic Energy cards from your discard pile to this Pokémon.', 'attack', type)).toBeNull();
   expect(mapText('Discard a Gale Energy from this Pokémon.', 'attack', type)).toBeNull();
 });

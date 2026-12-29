@@ -13,6 +13,7 @@
     "schema": "tsx scripts/gen-schema.ts",
     "art": "tsx scripts/gen-art.ts",
     "validate:content": "tsx scripts/validate-content.ts",
+    "audit:seed": "tsx scripts/import-tcg-audit.ts",
     "import": "node scripts/import-tcg.mjs",
     "replay": "tsx scripts/replay.ts",
     "replay:record": "tsx scripts/record-replay.ts",

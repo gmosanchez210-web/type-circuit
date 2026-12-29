@@ -8,6 +8,7 @@ import { z } from 'zod';
 import * as S from '../src/content/schema.ts';
 import { isLocalArtPath } from '../src/art/resolve.ts';
 import { createCtx, deckProblems, expandDeck, registry } from '../src/engine/index.ts';
+import { cardText, textDrift } from './card-text.ts';
 import { render } from './gen-schema.ts';
 import { cardFiles } from './load-content.ts';
 
@@ -68,9 +69,10 @@ export function validate(root = '.') {
   for (const k of keywords) for (const op of k.ops) if (!Object.hasOwn(registry, op)) err(`keyword ${k.id}: unknown op "${op}"`);
 
   const ctx = createCtx(cards, types, game.rules);
+  const write = cardText(types);
   const names = new Set(cards.map((c) => c.name));
   const covered = new Set(keywords.flatMap((k) => k.ops));
-  const structural = new Set(['damage', 'stadium', 'tool']);
+  const structural = new Set(['damage']);
   const uncovered = new Set<string>();
   const effectTypes = (where: string, v: unknown) => {
     if (Array.isArray(v)) v.forEach((x) => effectTypes(where, x));
@@ -93,6 +95,7 @@ export function validate(root = '.') {
       const problems = ctx.review[c.id];
       const hard = problems.filter((m) => !/manual: |incomplete|missing/.test(m));
       hard.forEach((m) => err(`${at}: ${m}`));
+      if (!imported && !problems.length) textDrift(c, write).forEach((m) => err(`${at}: ${m}`));
       if (problems.length && !hard.length) { manual++; if (!imported) warn(`${at}: ${problems.join('; ')}`); }
     }
     if (imported && manual) warn(`${file}: ${manual} of ${list!.length} cards need review and cannot be played yet`);
@@ -139,6 +142,7 @@ export function validate(root = '.') {
   Object.values(world.legend).forEach((t) => artKeys.add(t.art));
   Object.values(world.player).forEach((k) => artKeys.add(k));
   artKeys.add('art:splash:title');
+  [world.shutDoor, game.rival.art, game.rival.sprite].forEach((k) => artKeys.add(k));
   map('overworld', world.rows);
   walkable('overworld spawn', world.rows, world.spawn);
   if (!reaches(world.rows, world.spawn, world.save)) err('overworld: save point cannot be reached');
@@ -155,14 +159,20 @@ export function validate(root = '.') {
   for (const g of gyms) {
     const at = `gym ${g.id}`;
     if (!world.doors.some((d) => d.slot === g.slot)) err(`${at}: no door for slot ${g.slot}`);
-    if (!decks.some((d) => d.id === g.deck)) err(`${at}: unknown deck "${g.deck}"`);
+    g.decks.forEach((id, i) => {
+      const d = decks.find((x) => x.id === id);
+      if (!d) err(`${at}: unknown deck "${id}"`);
+      else if (d.tier !== i + 1) err(`${at}: deck "${id}" is tier ${d.tier} but listed as number ${i + 1}`);
+    });
+    const rivalSpot = { x: g.interior.leader.x - 2, y: g.interior.leader.y + 1 };
+    walkable(`${at} rival`, g.interior.rows, rivalSpot);
     if (!dialogue.some((d) => d.id === g.dialogue)) err(`${at}: unknown dialogue "${g.dialogue}"`);
     if (!sets.some((s) => s.id === g.setId)) err(`${at}: unknown set "${g.setId}"`);
     for (const r of g.requires) if (r === g.id || !gyms.some((x) => x.id === r)) err(`${at}: requires unknown gym "${r}"`);
     map(at, g.interior.rows);
     walkable(`${at} spawn`, g.interior.rows, g.interior.spawn);
     walkable(`${at} exit`, g.interior.rows, g.interior.exit);
-    const isLeader = (x: number, y: number) => x === g.interior.leader.x && y === g.interior.leader.y;
+    const isLeader = (x: number, y: number) => (x === g.interior.leader.x && y === g.interior.leader.y) || (x === rivalSpot.x && y === rivalSpot.y);
     if (!reaches(g.interior.rows, g.interior.spawn, g.interior.leader, isLeader)) err(`${at}: leader cannot be reached`);
     if (!reaches(g.interior.rows, g.interior.spawn, g.interior.exit, isLeader)) err(`${at}: exit cannot be reached`);
     artKeys.add(g.leader.art); artKeys.add(g.leader.sprite);
@@ -187,7 +197,7 @@ export function validate(root = '.') {
   const words = new Set([
     ...seed.map((c) => c.name),
     ...types.types.map((t) => t.name), ...gyms.flatMap((g) => [g.name, g.leader.name, g.badge.name]),
-    ...dialogue.map((d) => d.speaker), ...decks.map((d) => d.name), ...sets.map((s) => s.name),
+    game.rival.name, ...dialogue.map((d) => d.speaker), ...decks.map((d) => d.name), ...sets.map((s) => s.name),
   ]);
   // Attack names are often ordinary words, so they only count as whole string literals.
   const ids = new Set([...seed.flatMap((c) => [...c.attacks, ...c.abilities].map((a) => a.name)), ...cards.map((c) => c.id), ...cards.map((c) => c.name), ...typeIds, ...gyms.map((g) => g.id), ...decks.map((d) => d.id), ...sets.map((s) => s.id)]);

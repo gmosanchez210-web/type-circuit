@@ -23,12 +23,12 @@ const REASON: Record<string, [string, string]> = {
   concede: ['The rival conceded.', 'You conceded.'],
 };
 
-export function DuelScreen(props: { gymId: string; difficulty: Difficulty; seed: number }) {
+export function DuelScreen(props: { gymId: string; tier: number; seed: number }) {
   const app = useApp();
   const [start] = useState(() => {
     const gym = gyms.find((g) => g.id === props.gymId)!;
     const deckA = expand(app.save.deck);
-    const deckB = expandDeck(leaderDecks.find((d) => d.id === gym.deck)!.cards);
+    const deckB = expandDeck(leaderDecks.find((d) => d.id === gym.decks[props.tier - 1])!.cards);
     try { return { state: createGame(ctx, props.seed, deckA, deckB), replay: newReplay(props.seed, deckA, deckB) }; } catch (e) { return { error: (e as Error).message }; }
   });
   if ('error' in start) {
@@ -45,9 +45,10 @@ export function DuelScreen(props: { gymId: string; difficulty: Difficulty; seed:
   return <Duel {...props} initial={start.state!} replay={start.replay!} />;
 }
 
-function Duel({ gymId, difficulty, initial, replay }: { gymId: string; difficulty: Difficulty; initial: GameState; replay: Replay }) {
+function Duel({ gymId, tier, initial, replay }: { gymId: string; tier: number; initial: GameState; replay: Replay }) {
   const app = useApp();
   const gym = gyms.find((g) => g.id === gymId)!;
+  const difficulty: Difficulty = leaderDecks.find((d) => d.id === gym.decks[tier - 1])!.difficulty;
   const [s, setS] = useState(initial);
   const now = useRef(s);
   const [sel, setSel] = useState<number | null>(null);
@@ -113,11 +114,11 @@ function Duel({ gymId, difficulty, initial, replay }: { gymId: string; difficult
     const after = int(fork(seed, 1), 0x7fffffff);
     if (s.winner === 0) {
       const pack = rollBooster(sets.find((x) => x.id === gym.setId)!, cards, seed);
-      next.current = { name: 'pack', cards: pack, next: { name: 'gym', gymId, result: 'win' } };
+      next.current = { name: 'pack', cards: pack, next: { name: 'gym', gymId, result: app.save.badges.includes(gymId) ? 'win' : 'first-win' } };
       app.update((v) => {
         const collection = { ...v.collection };
         for (const id of pack) collection[id] = (collection[id] ?? 0) + 1;
-        return { ...v, collection, seed: after, badges: v.badges.includes(gymId) ? v.badges : [...v.badges, gymId], record: { ...v.record, wins: v.record.wins + 1 } };
+        return { ...v, collection, seed: after, badges: v.badges.includes(gymId) ? v.badges : [...v.badges, gymId], tiers: { ...v.tiers, [gymId]: Math.max(v.tiers[gymId] ?? 0, tier) }, record: { ...v.record, wins: v.record.wins + 1 } };
       }, true);
     } else {
       next.current = { name: 'gym', gymId, result: 'lose' };
