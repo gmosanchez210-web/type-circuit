@@ -2,7 +2,7 @@
   {
     "schemaVersion": 1,
     "id": "ashfall",
-    "name": "Ashfall",
+    "name": "Reshiram (30TH)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -41,7 +41,7 @@
   {
     "schemaVersion": 1,
     "id": "grounds-sweep",
-    "name": "Grounds Sweep",
+    "name": "Transformation Tome",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -68,7 +68,7 @@
   {
     "schemaVersion": 1,
     "id": "cold-audit",
-    "name": "Cold Audit",
+    "name": "Grimsley's Move",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,

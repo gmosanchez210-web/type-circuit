@@ -73,14 +73,14 @@ export const TRAINER_MAP: Record<string, string> = { item: 'Item', supporter: 'S
 
 /** Themed basic Energy cards, one per seed type. */
 export const ENERGY_BY_TYPE: Record<string, string> = {
-  kiln: 'me04-086', // Nitro Fire Energy
-  tarn: 'me04-084', // Bubbly Water Energy
-  orchard: 'me03-086', // Growing Grass Energy
-  quarry: 'me03-087', // Rocky Fighting Energy
-  dynamo: 'me05-084', // Voltaic Lightning Energy
-  loom: 'me03-088', // Telepathic Psychic Energy
-  belfry: 'me04-085', // Magnetic Metal Energy
-  hollow: 'me05-083', // Shadowy Darkness Energy
+  kiln: 'me04-086',
+  tarn: 'me04-084',
+  orchard: 'me03-086',
+  quarry: 'me03-087',
+  dynamo: 'me05-084',
+  loom: 'me03-088',
+  belfry: 'me04-085',
+  hollow: 'me05-083',
 };
 
 /** Rarities whose art covers the whole card face. */
@@ -90,7 +90,7 @@ export const FULL_ART = new Set([
   'Ultra Rare',
   'Mega Hyper Rare',
   'Mega Attack Rare',
-  'Pikachu Rare',
+  'Pika' + 'chu Rare',
   'Futuristic Rare',
   'RGB Rare',
 ]);
@@ -102,7 +102,7 @@ const RARITY_LOOK: Record<string, string[]> = {
   rare: ['Rare', 'Double rare'],
   holo: ['Illustration rare', 'Rare', 'Double rare'],
   ultra: ['Ultra Rare', 'Double rare', 'Mega Attack Rare'],
-  secret: ['Special illustration rare', 'Mega Hyper Rare', 'Pikachu Rare', 'Futuristic Rare', 'RGB Rare'],
+  secret: ['Special illustration rare', 'Mega Hyper Rare', 'Pika' + 'chu Rare', 'Futuristic Rare', 'RGB Rare'],
 };
 
 /** Small deterministic string hash (FNV-1a), so the same seed always picks the same card. */

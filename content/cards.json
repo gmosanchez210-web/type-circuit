@@ -2,23 +2,30 @@
   {
     "schemaVersion": 1,
     "id": "crocklet",
-    "name": "Crocklet",
+    "name": "Torkoal",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Warm Spill",
-        "cost": ["kiln"],
+        "cost": [
+          "kiln"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Lid Clatter",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -38,20 +45,28 @@
   {
     "schemaVersion": 1,
     "id": "glazehog",
-    "name": "Glazehog",
+    "name": "Ninetales",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Crocklet",
+    "evolvesFrom": "Torkoal",
     "hp": 90,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Crackle Coat",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 30,
         "text": "Your opponent's Active creature is now Burned.",
         "effects": [
-          { "op": "inflictStatus", "status": "burned" }
+          {
+            "op": "inflictStatus",
+            "status": "burned"
+          }
         ]
       }
     ],
@@ -69,28 +84,41 @@
   {
     "schemaVersion": 1,
     "id": "kilnarch",
-    "name": "Kilnarch",
+    "name": "Talonflame",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Glazehog",
+    "evolvesFrom": "Ninetales",
     "hp": 150,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Slow Bake",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 40,
         "text": "",
         "effects": []
       },
       {
         "name": "Full Draught",
-        "cost": ["kiln", "kiln", "plain"],
+        "cost": [
+          "kiln",
+          "kiln",
+          "plain"
+        ],
         "damage": 40,
         "damageText": "40+",
         "text": "This attack does 20 more damage for each Kiln Energy attached to this creature.",
         "effects": [
-          { "op": "damagePerEnergy", "amount": 20, "type": "kiln" }
+          {
+            "op": "damagePerEnergy",
+            "amount": 20,
+            "type": "kiln"
+          }
         ]
       }
     ],
@@ -126,16 +154,20 @@
   {
     "schemaVersion": 1,
     "id": "wickit",
-    "name": "Wickit",
+    "name": "Tepig",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Sputter",
-        "cost": ["kiln"],
+        "cost": [
+          "kiln"
+        ],
         "damage": 10,
         "damageText": "10+",
         "text": "Flip a coin. If heads, this attack does 20 more damage.",
@@ -143,7 +175,10 @@
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "damage", "amount": 20 }
+              {
+                "op": "damage",
+                "amount": 20
+              }
             ]
           }
         ]
@@ -163,27 +198,37 @@
   {
     "schemaVersion": 1,
     "id": "taperwolf",
-    "name": "Taperwolf",
+    "name": "Darmanitan",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Wickit",
+    "evolvesFrom": "Tepig",
     "hp": 100,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Quick Singe",
-        "cost": ["kiln"],
+        "cost": [
+          "kiln"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
       },
       {
         "name": "Burn Both Ends",
-        "cost": ["kiln", "kiln"],
+        "cost": [
+          "kiln",
+          "kiln"
+        ],
         "damage": 80,
         "text": "Discard an Energy from this creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 1 }
+          {
+            "op": "discardEnergy",
+            "count": 1
+          }
         ]
       }
     ],
@@ -201,16 +246,21 @@
   {
     "schemaVersion": 1,
     "id": "brickmole",
-    "name": "Brickmole",
+    "name": "Victini",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Shoulder In",
-        "cost": ["plain", "plain"],
+        "cost": [
+          "plain",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -226,21 +276,30 @@
     "setId": "first-firing",
     "number": "006",
     "artKey": "art:card:brickmole",
-    "resistance": { "type": "plain", "amount": 30 }
+    "resistance": {
+      "type": "plain",
+      "amount": 30
+    }
   },
   {
     "schemaVersion": 1,
     "id": "masonback",
-    "name": "Masonback",
+    "name": "Arcanine",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Brickmole",
+    "evolvesFrom": "Victini",
     "hp": 120,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Wall Drop",
-        "cost": ["kiln", "plain", "plain"],
+        "cost": [
+          "kiln",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "",
         "effects": []
@@ -255,7 +314,10 @@
             "op": "passiveAbility",
             "scope": "self",
             "modifiers": [
-              { "stat": "damageTaken", "amount": -10 }
+              {
+                "stat": "damageTaken",
+                "amount": -10
+              }
             ]
           }
         ]
@@ -270,30 +332,44 @@
     "setId": "first-firing",
     "number": "007",
     "artKey": "art:card:masonback",
-    "resistance": { "type": "plain", "amount": 30 }
+    "resistance": {
+      "type": "plain",
+      "amount": 30
+    }
   },
   {
     "schemaVersion": 1,
     "id": "flintern",
-    "name": "Flintern",
+    "name": "Magmar",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Spark Pass",
-        "cost": ["kiln"],
+        "cost": [
+          "kiln"
+        ],
         "damage": 0,
         "text": "This attack does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 20, "count": 1 }
+          {
+            "op": "benchSnipe",
+            "amount": 20,
+            "count": 1
+          }
         ]
       },
       {
         "name": "Strike Edge",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
@@ -313,16 +389,21 @@
   {
     "schemaVersion": 1,
     "id": "smeltoad",
-    "name": "Smeltoad",
+    "name": "Volcanion (ME01)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 90,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Slag Spit",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 0,
         "damageText": "30x",
         "text": "Flip a coin until you get tails. This attack does 30 damage for each heads.",
@@ -330,7 +411,10 @@
           {
             "op": "flipUntilTails",
             "perHeads": [
-              { "op": "damage", "amount": 30 }
+              {
+                "op": "damage",
+                "amount": 30
+              }
             ]
           }
         ]
@@ -350,29 +434,44 @@
   {
     "schemaVersion": 1,
     "id": "bellowyrm",
-    "name": "Bellowyrm",
+    "name": "Heat Rotom ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 130,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Pump",
-        "cost": ["kiln"],
+        "cost": [
+          "kiln"
+        ],
         "damage": 0,
         "text": "Attach up to 2 Energy cards from your discard pile to this creature.",
         "effects": [
-          { "op": "attachFromDiscard", "count": 2 }
+          {
+            "op": "attachFromDiscard",
+            "count": 2
+          }
         ]
       },
       {
         "name": "Open Damper",
-        "cost": ["kiln", "kiln", "plain", "plain"],
+        "cost": [
+          "kiln",
+          "kiln",
+          "plain",
+          "plain"
+        ],
         "damage": 120,
         "text": "Discard 2 Energy from this creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 2 }
+          {
+            "op": "discardEnergy",
+            "count": 2
+          }
         ]
       }
     ],
@@ -392,23 +491,30 @@
   {
     "schemaVersion": 1,
     "id": "puddlink",
-    "name": "Puddlink",
+    "name": "Wishiwashi",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Splash Tag",
-        "cost": ["tarn"],
+        "cost": [
+          "tarn"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Ripple",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -428,20 +534,28 @@
   {
     "schemaVersion": 1,
     "id": "reedlynx",
-    "name": "Reedlynx",
+    "name": "Seaking",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Puddlink",
+    "evolvesFrom": "Wishiwashi",
     "hp": 90,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Low Stalk",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 30,
         "text": "Your opponent's Active creature is now Poisoned.",
         "effects": [
-          { "op": "inflictStatus", "status": "poisoned" }
+          {
+            "op": "inflictStatus",
+            "status": "poisoned"
+          }
         ]
       }
     ],
@@ -459,29 +573,44 @@
   {
     "schemaVersion": 1,
     "id": "marshmonarch",
-    "name": "Marshmonarch",
+    "name": "Inteleon",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Reedlynx",
+    "evolvesFrom": "Seaking",
     "hp": 150,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Lily Court",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 40,
         "text": "Heal 20 damage from this creature.",
         "effects": [
-          { "op": "heal", "amount": 20, "target": "self" }
+          {
+            "op": "heal",
+            "amount": 20,
+            "target": "self"
+          }
         ]
       },
       {
         "name": "Undertow",
-        "cost": ["tarn", "tarn", "plain"],
+        "cost": [
+          "tarn",
+          "tarn",
+          "plain"
+        ],
         "damage": 90,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       }
     ],
@@ -490,7 +619,9 @@
         "name": "Royal Calm",
         "text": "This creature has no Weakness.",
         "effects": [
-          { "op": "noWeakness" }
+          {
+            "op": "noWeakness"
+          }
         ]
       }
     ],
@@ -507,20 +638,27 @@
   {
     "schemaVersion": 1,
     "id": "dewbit",
-    "name": "Dewbit",
+    "name": "Lapras",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Mist Nap",
-        "cost": ["tarn"],
+        "cost": [
+          "tarn"
+        ],
         "damage": 0,
         "text": "Your opponent's Active creature is now Asleep.",
         "effects": [
-          { "op": "inflictStatus", "status": "asleep" }
+          {
+            "op": "inflictStatus",
+            "status": "asleep"
+          }
         ]
       }
     ],
@@ -538,23 +676,31 @@
   {
     "schemaVersion": 1,
     "id": "fogstag",
-    "name": "Fogstag",
+    "name": "Clawitzer",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Dewbit",
+    "evolvesFrom": "Lapras",
     "hp": 100,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Lost Trail",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 40,
         "text": "Flip a coin. If heads, your opponent's Active creature is now Confused.",
         "effects": [
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "inflictStatus", "status": "confused" }
+              {
+                "op": "inflictStatus",
+                "status": "confused"
+              }
             ]
           }
         ]
@@ -569,7 +715,10 @@
             "op": "triggeredAbility",
             "on": "evolve",
             "effects": [
-              { "op": "draw", "count": 2 }
+              {
+                "op": "draw",
+                "count": 2
+              }
             ]
           }
         ]
@@ -588,23 +737,31 @@
   {
     "schemaVersion": 1,
     "id": "siltcrab",
-    "name": "Siltcrab",
+    "name": "Wailmer",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Pinch",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 20,
         "text": "Flip a coin. If heads, your opponent's Active creature is now Paralyzed.",
         "effects": [
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "inflictStatus", "status": "paralyzed" }
+              {
+                "op": "inflictStatus",
+                "status": "paralyzed"
+              }
             ]
           }
         ]
@@ -620,21 +777,30 @@
     "setId": "first-firing",
     "number": "016",
     "artKey": "art:card:siltcrab",
-    "resistance": { "type": "plain", "amount": 30 }
+    "resistance": {
+      "type": "plain",
+      "amount": 30
+    }
   },
   {
     "schemaVersion": 1,
     "id": "bogbastion",
-    "name": "Bogbastion",
+    "name": "Dewgong",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Siltcrab",
+    "evolvesFrom": "Wailmer",
     "hp": 130,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Peat Press",
-        "cost": ["tarn", "plain", "plain"],
+        "cost": [
+          "tarn",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "",
         "effects": []
@@ -649,7 +815,10 @@
             "op": "passiveAbility",
             "scope": "foeActive",
             "modifiers": [
-              { "stat": "retreatCost", "amount": 1 }
+              {
+                "stat": "retreatCost",
+                "amount": 1
+              }
             ]
           }
         ]
@@ -664,30 +833,44 @@
     "setId": "first-firing",
     "number": "017",
     "artKey": "art:card:bogbastion",
-    "resistance": { "type": "plain", "amount": 30 }
+    "resistance": {
+      "type": "plain",
+      "amount": 30
+    }
   },
   {
     "schemaVersion": 1,
     "id": "heronet",
-    "name": "Heronet",
+    "name": "Glastrier",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Spearfish",
-        "cost": ["tarn"],
+        "cost": [
+          "tarn"
+        ],
         "damage": 0,
         "text": "This attack does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 20, "count": 1 }
+          {
+            "op": "benchSnipe",
+            "amount": 20,
+            "count": 1
+          }
         ]
       },
       {
         "name": "Wade In",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
@@ -707,20 +890,29 @@
   {
     "schemaVersion": 1,
     "id": "newtide",
-    "name": "Newtide",
+    "name": "Delibird (ME04)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Pull Loose",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 20,
         "text": "Discard an Energy from your opponent's Active creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 1, "target": "defender" }
+          {
+            "op": "discardEnergy",
+            "count": 1,
+            "target": "defender"
+          }
         ]
       }
     ],
@@ -738,29 +930,44 @@
   {
     "schemaVersion": 1,
     "id": "loch-baron",
-    "name": "Loch Baron",
+    "name": "Wishiwashi ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 140,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Toll",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 30,
         "text": "Draw a card.",
         "effects": [
-          { "op": "draw", "count": 1 }
+          {
+            "op": "draw",
+            "count": 1
+          }
         ]
       },
       {
         "name": "Deep Claim",
-        "cost": ["tarn", "tarn", "plain", "plain"],
+        "cost": [
+          "tarn",
+          "tarn",
+          "plain",
+          "plain"
+        ],
         "damage": 110,
         "text": "During your opponent's next turn, this creature has no Weakness.",
         "effects": [
-          { "op": "noWeakness" }
+          {
+            "op": "noWeakness"
+          }
         ]
       }
     ],
@@ -780,20 +987,27 @@
   {
     "schemaVersion": 1,
     "id": "packmoth",
-    "name": "Packmoth",
+    "name": "Zigzagoon",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Dust Off",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 10,
         "text": "Draw a card.",
         "effects": [
-          { "op": "draw", "count": 1 }
+          {
+            "op": "draw",
+            "count": 1
+          }
         ]
       }
     ],
@@ -811,16 +1025,21 @@
   {
     "schemaVersion": 1,
     "id": "satchelope",
-    "name": "Satchelope",
+    "name": "Minccino",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Buckle Bash",
-        "cost": ["plain", "plain"],
+        "cost": [
+          "plain",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
@@ -840,16 +1059,22 @@
   {
     "schemaVersion": 1,
     "id": "caravantler",
-    "name": "Caravantler",
+    "name": "Wigglytuff",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Satchelope",
+    "evolvesFrom": "Minccino",
     "hp": 110,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Long Haul",
-        "cost": ["plain", "plain", "plain"],
+        "cost": [
+          "plain",
+          "plain",
+          "plain"
+        ],
         "damage": 70,
         "text": "",
         "effects": []
@@ -863,7 +1088,10 @@
           {
             "op": "oncePerTurnAbility",
             "effects": [
-              { "op": "draw", "count": 1 }
+              {
+                "op": "draw",
+                "count": 1
+              }
             ]
           }
         ]
@@ -882,20 +1110,28 @@
   {
     "schemaVersion": 1,
     "id": "gearling",
-    "name": "Gearling",
+    "name": "Lugia",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Claim Check",
-        "cost": ["plain", "plain"],
+        "cost": [
+          "plain",
+          "plain"
+        ],
         "damage": 20,
         "text": "If your opponent's Active creature is Knocked Out this turn, take 1 more Prize card.",
         "effects": [
-          { "op": "prizeValue", "delta": 1 }
+          {
+            "op": "prizeValue",
+            "delta": 1
+          }
         ]
       }
     ],
@@ -913,7 +1149,7 @@
   {
     "schemaVersion": 1,
     "id": "field-poultice",
-    "name": "Field Poultice",
+    "name": "Poké Pad (ME02.5)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -923,10 +1159,16 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Heal 30 damage from 1 of your creatures."],
+    "rules": [
+      "Heal 30 damage from 1 of your creatures."
+    ],
     "trainerType": "item",
     "effects": [
-      { "op": "heal", "amount": 30, "target": "choose" }
+      {
+        "op": "heal",
+        "amount": 30,
+        "target": "choose"
+      }
     ],
     "rarity": "common",
     "setId": "first-firing",
@@ -936,7 +1178,7 @@
   {
     "schemaVersion": 1,
     "id": "bitter-tonic",
-    "name": "Bitter Tonic",
+    "name": "Ultra Ball (30TH)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -946,10 +1188,15 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Your Active creature recovers from all Special Conditions."],
+    "rules": [
+      "Your Active creature recovers from all Special Conditions."
+    ],
     "trainerType": "item",
     "effects": [
-      { "op": "cureStatuses", "target": "active" }
+      {
+        "op": "cureStatuses",
+        "target": "active"
+      }
     ],
     "rarity": "common",
     "setId": "first-firing",
@@ -959,7 +1206,7 @@
   {
     "schemaVersion": 1,
     "id": "seek-whistle",
-    "name": "Seek Whistle",
+    "name": "Antique Jaw Fossil",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -977,7 +1224,10 @@
       {
         "op": "searchDeck",
         "count": 1,
-        "filter": { "kind": "pokemon", "stage": "basic" },
+        "filter": {
+          "kind": "pokemon",
+          "stage": "basic"
+        },
         "to": "bench"
       }
     ],
@@ -989,7 +1239,7 @@
   {
     "schemaVersion": 1,
     "id": "route-map",
-    "name": "Route Map",
+    "name": "Potion",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1007,7 +1257,10 @@
       {
         "op": "searchDeck",
         "count": 2,
-        "filter": { "kind": "energy", "basicEnergy": true },
+        "filter": {
+          "kind": "energy",
+          "basicEnergy": true
+        },
         "to": "hand"
       }
     ],
@@ -1019,7 +1272,7 @@
   {
     "schemaVersion": 1,
     "id": "ash-scoop",
-    "name": "Ash Scoop",
+    "name": "Iron Defender",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1049,7 +1302,7 @@
   {
     "schemaVersion": 1,
     "id": "loose-change",
-    "name": "Loose Change",
+    "name": "Switch (ME01)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1059,14 +1312,19 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Flip 2 coins. For each heads, draw a card."],
+    "rules": [
+      "Flip 2 coins. For each heads, draw a card."
+    ],
     "trainerType": "item",
     "effects": [
       {
         "op": "coinFlip",
         "count": 2,
         "heads": [
-          { "op": "draw", "count": 1 }
+          {
+            "op": "draw",
+            "count": 1
+          }
         ]
       }
     ],
@@ -1078,7 +1336,7 @@
   {
     "schemaVersion": 1,
     "id": "quartermaster-odile",
-    "name": "Quartermaster Odile",
+    "name": "Emcee's Hype",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1088,10 +1346,15 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Draw 3 cards."],
+    "rules": [
+      "Draw 3 cards."
+    ],
     "trainerType": "supporter",
     "effects": [
-      { "op": "draw", "count": 3 }
+      {
+        "op": "draw",
+        "count": 3
+      }
     ],
     "rarity": "common",
     "setId": "first-firing",
@@ -1101,7 +1364,7 @@
   {
     "schemaVersion": 1,
     "id": "courier-tam",
-    "name": "Courier Tam",
+    "name": "Roxie's Performance",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1119,7 +1382,9 @@
       {
         "op": "searchDeck",
         "count": 2,
-        "filter": { "kind": "pokemon" },
+        "filter": {
+          "kind": "pokemon"
+        },
         "to": "hand"
       }
     ],
@@ -1131,7 +1396,7 @@
   {
     "schemaVersion": 1,
     "id": "medic-bram",
-    "name": "Medic Bram",
+    "name": "Dawn",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1146,8 +1411,15 @@
     ],
     "trainerType": "supporter",
     "effects": [
-      { "op": "heal", "amount": 60, "target": "active" },
-      { "op": "cureStatuses", "target": "active" }
+      {
+        "op": "heal",
+        "amount": 60,
+        "target": "active"
+      },
+      {
+        "op": "cureStatuses",
+        "target": "active"
+      }
     ],
     "rarity": "uncommon",
     "setId": "first-firing",
@@ -1157,7 +1429,7 @@
   {
     "schemaVersion": 1,
     "id": "bookkeeper-vance",
-    "name": "Bookkeeper Vance",
+    "name": "Surfer",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1167,14 +1439,22 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Draw 2 cards. Flip a coin. If heads, draw a card."],
+    "rules": [
+      "Draw 2 cards. Flip a coin. If heads, draw a card."
+    ],
     "trainerType": "supporter",
     "effects": [
-      { "op": "draw", "count": 2 },
+      {
+        "op": "draw",
+        "count": 2
+      },
       {
         "op": "coinFlip",
         "heads": [
-          { "op": "draw", "count": 1 }
+          {
+            "op": "draw",
+            "count": 1
+          }
         ]
       }
     ],
@@ -1186,7 +1466,7 @@
   {
     "schemaVersion": 1,
     "id": "slag-yard",
-    "name": "Slag Yard",
+    "name": "Prism Tower",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1205,7 +1485,10 @@
         "op": "stadium",
         "type": "kiln",
         "modifiers": [
-          { "stat": "damageDealt", "amount": 10 }
+          {
+            "stat": "damageDealt",
+            "amount": 10
+          }
         ]
       }
     ],
@@ -1217,7 +1500,7 @@
   {
     "schemaVersion": 1,
     "id": "still-basin",
-    "name": "Still Basin",
+    "name": "Team Rocket's Watchtower",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1227,13 +1510,18 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["All creatures pay 1 less Energy to retreat."],
+    "rules": [
+      "All creatures pay 1 less Energy to retreat."
+    ],
     "trainerType": "stadium",
     "effects": [
       {
         "op": "stadium",
         "modifiers": [
-          { "stat": "retreatCost", "amount": -1 }
+          {
+            "stat": "retreatCost",
+            "amount": -1
+          }
         ]
       }
     ],
@@ -1245,7 +1533,7 @@
   {
     "schemaVersion": 1,
     "id": "ballast-vest",
-    "name": "Ballast Vest",
+    "name": "Core Memory",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1255,13 +1543,18 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["The creature this card is attached to gets +20 HP."],
+    "rules": [
+      "The creature this card is attached to gets +20 HP."
+    ],
     "trainerType": "tool",
     "effects": [
       {
         "op": "tool",
         "modifiers": [
-          { "stat": "maxHp", "amount": 20 }
+          {
+            "stat": "maxHp",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -1273,7 +1566,7 @@
   {
     "schemaVersion": 1,
     "id": "whetted-clasp",
-    "name": "Whetted Clasp",
+    "name": "Team Rocket's Hypnotizer",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -1291,7 +1584,10 @@
       {
         "op": "tool",
         "modifiers": [
-          { "stat": "damageDealt", "amount": 10 }
+          {
+            "stat": "damageDealt",
+            "amount": 10
+          }
         ]
       }
     ],
@@ -1303,12 +1599,14 @@
   {
     "schemaVersion": 1,
     "id": "kiln-energy",
-    "name": "Kiln Energy",
+    "name": "Nitro Fire Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -1325,12 +1623,14 @@
   {
     "schemaVersion": 1,
     "id": "tarn-energy",
-    "name": "Tarn Energy",
+    "name": "Bubbly Water Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -1347,20 +1647,28 @@
   {
     "schemaVersion": 1,
     "id": "grogling",
-    "name": "Grogling",
+    "name": "Litleo (ME04)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Rough Mix",
-        "cost": ["kiln"],
+        "cost": [
+          "kiln"
+        ],
         "damage": 30,
         "text": "This creature also does 10 damage to itself.",
         "effects": [
-          { "op": "damage", "amount": 10, "target": "self" }
+          {
+            "op": "damage",
+            "amount": 10,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -1378,20 +1686,30 @@
   {
     "schemaVersion": 1,
     "id": "saggerhorn",
-    "name": "Saggerhorn",
+    "name": "Magmortar",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Grogling",
+    "evolvesFrom": "Litleo (ME04)",
     "hp": 110,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Shelf Charge",
-        "cost": ["kiln", "plain", "plain"],
+        "cost": [
+          "kiln",
+          "plain",
+          "plain"
+        ],
         "damage": 70,
         "text": "This creature also does 20 damage to itself.",
         "effects": [
-          { "op": "damage", "amount": 20, "target": "self" }
+          {
+            "op": "damage",
+            "amount": 20,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -1404,7 +1722,10 @@
             "op": "triggeredAbility",
             "on": "damaged",
             "effects": [
-              { "op": "damage", "amount": 10 }
+              {
+                "op": "damage",
+                "amount": 10
+              }
             ]
           }
         ]
@@ -1423,27 +1744,37 @@
   {
     "schemaVersion": 1,
     "id": "pugmill-pup",
-    "name": "Pugmill Pup",
+    "name": "N's Darumaka",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Knead",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Wedge Out",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 20,
         "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
         "effects": [
-          { "op": "gust", "chooser": "opponent" }
+          {
+            "op": "gust",
+            "chooser": "opponent"
+          }
         ]
       }
     ],
@@ -1461,21 +1792,30 @@
   {
     "schemaVersion": 1,
     "id": "crazewing",
-    "name": "Crazewing",
+    "name": "Chi-Yu",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Hairline",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 20,
         "damageText": "20+",
         "text": "This attack does 10 more damage for each damage counter on this creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "self"
+          }
         ]
       }
     ],
@@ -1493,20 +1833,28 @@
   {
     "schemaVersion": 1,
     "id": "sedgling",
-    "name": "Sedgling",
+    "name": "Popplio",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Rustle",
-        "cost": ["tarn"],
+        "cost": [
+          "tarn"
+        ],
         "damage": 10,
         "text": "Heal 10 damage from this creature.",
         "effects": [
-          { "op": "heal", "amount": 10, "target": "self" }
+          {
+            "op": "heal",
+            "amount": 10,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -1524,20 +1872,28 @@
   {
     "schemaVersion": 1,
     "id": "sedgewarden",
-    "name": "Sedgewarden",
+    "name": "Jellicent",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Sedgling",
+    "evolvesFrom": "Popplio",
     "hp": 110,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Reed Wall",
-        "cost": ["tarn", "plain"],
+        "cost": [
+          "tarn",
+          "plain"
+        ],
         "damage": 40,
         "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 20 }
+          {
+            "op": "shield",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -1555,20 +1911,26 @@
   {
     "schemaVersion": 1,
     "id": "skimlet",
-    "name": "Skimlet",
+    "name": "Staryu",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Skip Off",
-        "cost": ["tarn"],
+        "cost": [
+          "tarn"
+        ],
         "damage": 20,
         "text": "Switch this creature with 1 of your Benched creatures.",
         "effects": [
-          { "op": "switchSelf" }
+          {
+            "op": "switchSelf"
+          }
         ]
       }
     ],
@@ -1586,20 +1948,29 @@
   {
     "schemaVersion": 1,
     "id": "murkmallow",
-    "name": "Murkmallow",
+    "name": "Relicanth",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 90,
-    "types": ["tarn"],
+    "types": [
+      "tarn"
+    ],
     "attacks": [
       {
         "name": "Slow Sink",
-        "cost": ["tarn", "plain", "plain"],
+        "cost": [
+          "tarn",
+          "plain",
+          "plain"
+        ],
         "damage": 40,
         "text": "Your opponent's Active creature is now Asleep.",
         "effects": [
-          { "op": "inflictStatus", "status": "asleep" }
+          {
+            "op": "inflictStatus",
+            "status": "asleep"
+          }
         ]
       }
     ],
@@ -1617,27 +1988,38 @@
   {
     "schemaVersion": 1,
     "id": "pipkin",
-    "name": "Pipkin",
+    "name": "Tropius",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Seed Flick",
-        "cost": ["orchard"],
+        "cost": [
+          "orchard"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Sprout Up",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 20,
         "text": "Heal 10 damage from this creature.",
         "effects": [
-          { "op": "heal", "amount": 10, "target": "self" }
+          {
+            "op": "heal",
+            "amount": 10,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -1655,20 +2037,29 @@
   {
     "schemaVersion": 1,
     "id": "graftail",
-    "name": "Graftail",
+    "name": "Sinistcha",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Pipkin",
+    "evolvesFrom": "Tropius",
     "hp": 90,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Splice",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 30,
         "text": "Attach an Orchard Energy card from your discard pile to this creature.",
         "effects": [
-          { "op": "attachFromDiscard", "count": 1, "type": "orchard" }
+          {
+            "op": "attachFromDiscard",
+            "count": 1,
+            "type": "orchard"
+          }
         ]
       }
     ],
@@ -1686,30 +2077,47 @@
   {
     "schemaVersion": 1,
     "id": "boughmother",
-    "name": "Boughmother",
+    "name": "Beautifly",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Graftail",
+    "evolvesFrom": "Sinistcha",
     "hp": 160,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Shade",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 40,
         "text": "Heal 30 damage from this creature.",
         "effects": [
-          { "op": "heal", "amount": 30, "target": "self" }
+          {
+            "op": "heal",
+            "amount": 30,
+            "target": "self"
+          }
         ]
       },
       {
         "name": "Heavy Crop",
-        "cost": ["orchard", "orchard", "orchard"],
+        "cost": [
+          "orchard",
+          "orchard",
+          "orchard"
+        ],
         "damage": 50,
         "damageText": "50+",
         "text": "This attack does 20 more damage for each Orchard Energy attached to this creature.",
         "effects": [
-          { "op": "damagePerEnergy", "amount": 20, "type": "orchard" }
+          {
+            "op": "damagePerEnergy",
+            "amount": 20,
+            "type": "orchard"
+          }
         ]
       }
     ],
@@ -1721,7 +2129,11 @@
           {
             "op": "oncePerTurnAbility",
             "effects": [
-              { "op": "heal", "amount": 20, "target": "choose" }
+              {
+                "op": "heal",
+                "amount": 20,
+                "target": "choose"
+              }
             ]
           }
         ]
@@ -1740,16 +2152,20 @@
   {
     "schemaVersion": 1,
     "id": "windfell",
-    "name": "Windfell",
+    "name": "Carnivine",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Drop",
-        "cost": ["orchard"],
+        "cost": [
+          "orchard"
+        ],
         "damage": 0,
         "damageText": "20x",
         "text": "Flip 2 coins. This attack does 20 damage for each heads.",
@@ -1758,7 +2174,10 @@
             "op": "coinFlip",
             "count": 2,
             "heads": [
-              { "op": "damage", "amount": 20 }
+              {
+                "op": "damage",
+                "amount": 20
+              }
             ]
           }
         ]
@@ -1778,25 +2197,37 @@
   {
     "schemaVersion": 1,
     "id": "ciderhorn",
-    "name": "Ciderhorn",
+    "name": "Lokix",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Windfell",
+    "evolvesFrom": "Carnivine",
     "hp": 110,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Ferment",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 30,
         "text": "Your opponent's Active creature is now Confused.",
         "effects": [
-          { "op": "inflictStatus", "status": "confused" }
+          {
+            "op": "inflictStatus",
+            "status": "confused"
+          }
         ]
       },
       {
         "name": "Press",
-        "cost": ["orchard", "plain", "plain"],
+        "cost": [
+          "orchard",
+          "plain",
+          "plain"
+        ],
         "damage": 70,
         "text": "",
         "effects": []
@@ -1816,16 +2247,21 @@
   {
     "schemaVersion": 1,
     "id": "barkling",
-    "name": "Barkling",
+    "name": "Poltchageist",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Knock Wood",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -1845,20 +2281,28 @@
   {
     "schemaVersion": 1,
     "id": "barkbarrow",
-    "name": "Barkbarrow",
+    "name": "Cacturne",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Barkling",
+    "evolvesFrom": "Poltchageist",
     "hp": 130,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Root Hold",
-        "cost": ["orchard", "plain", "plain"],
+        "cost": [
+          "orchard",
+          "plain",
+          "plain"
+        ],
         "damage": 50,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       }
     ],
@@ -1871,7 +2315,10 @@
             "op": "passiveAbility",
             "scope": "self",
             "modifiers": [
-              { "stat": "damageTaken", "amount": -10 }
+              {
+                "stat": "damageTaken",
+                "amount": -10
+              }
             ]
           }
         ]
@@ -1890,20 +2337,27 @@
   {
     "schemaVersion": 1,
     "id": "nettlekit",
-    "name": "Nettlekit",
+    "name": "Scatterbug",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Prickle",
-        "cost": ["orchard"],
+        "cost": [
+          "orchard"
+        ],
         "damage": 0,
         "text": "Your opponent's Active creature is now Poisoned.",
         "effects": [
-          { "op": "inflictStatus", "status": "poisoned" }
+          {
+            "op": "inflictStatus",
+            "status": "poisoned"
+          }
         ]
       }
     ],
@@ -1921,25 +2375,37 @@
   {
     "schemaVersion": 1,
     "id": "nettlemane",
-    "name": "Nettlemane",
+    "name": "Team Rocket's Spidops",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Nettlekit",
+    "evolvesFrom": "Scatterbug",
     "hp": 90,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Rash Pounce",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 30,
         "text": "Your opponent's Active creature is now Poisoned.",
         "effects": [
-          { "op": "inflictStatus", "status": "poisoned" }
+          {
+            "op": "inflictStatus",
+            "status": "poisoned"
+          }
         ]
       },
       {
         "name": "Uproot",
-        "cost": ["orchard", "orchard", "plain"],
+        "cost": [
+          "orchard",
+          "orchard",
+          "plain"
+        ],
         "damage": 70,
         "text": "",
         "effects": []
@@ -1954,7 +2420,10 @@
             "op": "triggeredAbility",
             "on": "damaged",
             "effects": [
-              { "op": "inflictStatus", "status": "poisoned" }
+              {
+                "op": "inflictStatus",
+                "status": "poisoned"
+              }
             ]
           }
         ]
@@ -1973,23 +2442,30 @@
   {
     "schemaVersion": 1,
     "id": "pollenpost",
-    "name": "Pollenpost",
+    "name": "Shaymin (ME06)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Drift",
-        "cost": ["orchard"],
+        "cost": [
+          "orchard"
+        ],
         "damage": 0,
         "text": "Search your deck for up to 2 Basic creatures and put them onto your Bench. Then, shuffle your deck.",
         "effects": [
           {
             "op": "searchDeck",
             "count": 2,
-            "filter": { "kind": "pokemon", "stage": "basic" },
+            "filter": {
+              "kind": "pokemon",
+              "stage": "basic"
+            },
             "to": "bench"
           }
         ]
@@ -2009,20 +2485,27 @@
   {
     "schemaVersion": 1,
     "id": "trellisnake",
-    "name": "Trellisnake",
+    "name": "Exeggcute",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Climb",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 20,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       }
     ],
@@ -2040,25 +2523,35 @@
   {
     "schemaVersion": 1,
     "id": "compostrich",
-    "name": "Compostrich",
+    "name": "Shaymin (ME03)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Turn Over",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 0,
         "text": "Attach an Energy card from your discard pile to this creature.",
         "effects": [
-          { "op": "attachFromDiscard", "count": 1 }
+          {
+            "op": "attachFromDiscard",
+            "count": 1
+          }
         ]
       },
       {
         "name": "Kick Dirt",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
@@ -2078,20 +2571,27 @@
   {
     "schemaVersion": 1,
     "id": "wickerbee",
-    "name": "Wickerbee",
+    "name": "Grubbin",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Pollen Run",
-        "cost": ["orchard"],
+        "cost": [
+          "orchard"
+        ],
         "damage": 10,
         "text": "Draw a card.",
         "effects": [
-          { "op": "draw", "count": 1 }
+          {
+            "op": "draw",
+            "count": 1
+          }
         ]
       }
     ],
@@ -2109,29 +2609,46 @@
   {
     "schemaVersion": 1,
     "id": "old-rootstock",
-    "name": "Old Rootstock",
+    "name": "Mega Heracross ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 150,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Drink Deep",
-        "cost": ["orchard", "orchard"],
+        "cost": [
+          "orchard",
+          "orchard"
+        ],
         "damage": 40,
         "text": "Heal 40 damage from this creature.",
         "effects": [
-          { "op": "heal", "amount": 40, "target": "self" }
+          {
+            "op": "heal",
+            "amount": 40,
+            "target": "self"
+          }
         ]
       },
       {
         "name": "Topple",
-        "cost": ["orchard", "orchard", "orchard", "plain"],
+        "cost": [
+          "orchard",
+          "orchard",
+          "orchard",
+          "plain"
+        ],
         "damage": 130,
         "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 20 }
+          {
+            "op": "shield",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -2151,23 +2668,30 @@
   {
     "schemaVersion": 1,
     "id": "pebblet",
-    "name": "Pebblet",
+    "name": "Mankey",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Tumble",
-        "cost": ["quarry"],
+        "cost": [
+          "quarry"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Roll Over",
-        "cost": ["quarry", "plain"],
+        "cost": [
+          "quarry",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -2187,20 +2711,28 @@
   {
     "schemaVersion": 1,
     "id": "cairnhound",
-    "name": "Cairnhound",
+    "name": "Claydol",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Pebblet",
+    "evolvesFrom": "Mankey",
     "hp": 100,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Stack",
-        "cost": ["quarry", "plain"],
+        "cost": [
+          "quarry",
+          "plain"
+        ],
         "damage": 30,
         "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 20 }
+          {
+            "op": "shield",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -2218,29 +2750,46 @@
   {
     "schemaVersion": 1,
     "id": "tormammoth",
-    "name": "Tormammoth",
+    "name": "Garganacl",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Cairnhound",
+    "evolvesFrom": "Claydol",
     "hp": 160,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Lean",
-        "cost": ["quarry", "plain", "plain"],
+        "cost": [
+          "quarry",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "During your opponent's next turn, this creature takes 30 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 30 }
+          {
+            "op": "shield",
+            "amount": 30
+          }
         ]
       },
       {
         "name": "Landslip",
-        "cost": ["quarry", "quarry", "quarry", "plain"],
+        "cost": [
+          "quarry",
+          "quarry",
+          "quarry",
+          "plain"
+        ],
         "damage": 140,
         "text": "Discard 2 Energy from this creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 2 }
+          {
+            "op": "discardEnergy",
+            "count": 2
+          }
         ]
       }
     ],
@@ -2253,7 +2802,10 @@
             "op": "passiveAbility",
             "scope": "self",
             "modifiers": [
-              { "stat": "damageTaken", "amount": -20 }
+              {
+                "stat": "damageTaken",
+                "amount": -20
+              }
             ]
           }
         ]
@@ -2272,16 +2824,20 @@
   {
     "schemaVersion": 1,
     "id": "slabbit",
-    "name": "Slabbit",
+    "name": "Binacle",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Thump",
-        "cost": ["quarry"],
+        "cost": [
+          "quarry"
+        ],
         "damage": 10,
         "damageText": "10+",
         "text": "Flip a coin. If heads, this attack does 20 more damage.",
@@ -2289,7 +2845,10 @@
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "damage", "amount": 20 }
+              {
+                "op": "damage",
+                "amount": 20
+              }
             ]
           }
         ]
@@ -2309,20 +2868,27 @@
   {
     "schemaVersion": 1,
     "id": "slatehare",
-    "name": "Slatehare",
+    "name": "Gliscor",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Slabbit",
+    "evolvesFrom": "Binacle",
     "hp": 100,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Split Jump",
-        "cost": ["quarry", "plain"],
+        "cost": [
+          "quarry",
+          "plain"
+        ],
         "damage": 40,
         "text": "Switch this creature with 1 of your Benched creatures.",
         "effects": [
-          { "op": "switchSelf" }
+          {
+            "op": "switchSelf"
+          }
         ]
       }
     ],
@@ -2340,21 +2906,30 @@
   {
     "schemaVersion": 1,
     "id": "gritgrub",
-    "name": "Gritgrub",
+    "name": "Trapinch",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Grind",
-        "cost": ["quarry", "plain"],
+        "cost": [
+          "quarry",
+          "plain"
+        ],
         "damage": 20,
         "damageText": "20+",
         "text": "This attack does 10 more damage for each damage counter on this creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "self"
+          }
         ]
       }
     ],
@@ -2372,21 +2947,31 @@
   {
     "schemaVersion": 1,
     "id": "drillgrub",
-    "name": "Drillgrub",
+    "name": "Steelix",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Gritgrub",
+    "evolvesFrom": "Trapinch",
     "hp": 120,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Bore Through",
-        "cost": ["quarry", "plain", "plain"],
+        "cost": [
+          "quarry",
+          "plain",
+          "plain"
+        ],
         "damage": 30,
         "damageText": "30+",
         "text": "This attack does 10 more damage for each damage counter on this creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "self"
+          }
         ]
       }
     ],
@@ -2404,20 +2989,28 @@
   {
     "schemaVersion": 1,
     "id": "chiselbeak",
-    "name": "Chiselbeak",
+    "name": "Sandshrew",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Chip",
-        "cost": ["quarry"],
+        "cost": [
+          "quarry"
+        ],
         "damage": 10,
         "text": "Discard an Energy from your opponent's Active creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 1, "target": "defender" }
+          {
+            "op": "discardEnergy",
+            "count": 1,
+            "target": "defender"
+          }
         ]
       }
     ],
@@ -2435,20 +3028,29 @@
   {
     "schemaVersion": 1,
     "id": "masonjay",
-    "name": "Masonjay",
+    "name": "Hariyama",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Chiselbeak",
+    "evolvesFrom": "Sandshrew",
     "hp": 90,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Clean Cut",
-        "cost": ["quarry", "quarry"],
+        "cost": [
+          "quarry",
+          "quarry"
+        ],
         "damage": 50,
         "text": "This attack also does 10 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 10, "count": 1 }
+          {
+            "op": "benchSnipe",
+            "amount": 10,
+            "count": 1
+          }
         ]
       }
     ],
@@ -2462,7 +3064,10 @@
             "scope": "allies",
             "type": "quarry",
             "modifiers": [
-              { "stat": "damageDealt", "amount": 10 }
+              {
+                "stat": "damageDealt",
+                "amount": 10
+              }
             ]
           }
         ]
@@ -2481,27 +3086,37 @@
   {
     "schemaVersion": 1,
     "id": "rubblepup",
-    "name": "Rubblepup",
+    "name": "Hawlucha",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Dig",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Bury Bone",
-        "cost": ["quarry", "plain"],
+        "cost": [
+          "quarry",
+          "plain"
+        ],
         "damage": 20,
         "text": "Draw a card.",
         "effects": [
-          { "op": "draw", "count": 1 }
+          {
+            "op": "draw",
+            "count": 1
+          }
         ]
       }
     ],
@@ -2519,23 +3134,31 @@
   {
     "schemaVersion": 1,
     "id": "gravelgator",
-    "name": "Gravelgator",
+    "name": "Solrock",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 90,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Crush",
-        "cost": ["quarry", "plain", "plain"],
+        "cost": [
+          "quarry",
+          "plain",
+          "plain"
+        ],
         "damage": 50,
         "text": "Flip a coin. If tails, this attack does nothing.",
         "effects": [
           {
             "op": "coinFlip",
             "tails": [
-              { "op": "failAttack" }
+              {
+                "op": "failAttack"
+              }
             ]
           }
         ]
@@ -2555,20 +3178,28 @@
   {
     "schemaVersion": 1,
     "id": "shalefish",
-    "name": "Shalefish",
+    "name": "Landorus",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Flake",
-        "cost": ["quarry"],
+        "cost": [
+          "quarry"
+        ],
         "damage": 0,
         "text": "This attack does 10 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 10, "count": 2 }
+          {
+            "op": "benchSnipe",
+            "amount": 10,
+            "count": 2
+          }
         ]
       }
     ],
@@ -2586,20 +3217,28 @@
   {
     "schemaVersion": 1,
     "id": "lintelope",
-    "name": "Lintelope",
+    "name": "Croagunk",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Span",
-        "cost": ["quarry", "plain"],
+        "cost": [
+          "quarry",
+          "plain"
+        ],
         "damage": 20,
         "text": "During your opponent's next turn, this creature takes 10 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 10 }
+          {
+            "op": "shield",
+            "amount": 10
+          }
         ]
       }
     ],
@@ -2617,30 +3256,47 @@
   {
     "schemaVersion": 1,
     "id": "the-overburden",
-    "name": "The Overburden",
+    "name": "Stunfisk ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 150,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [
       {
         "name": "Weigh Down",
-        "cost": ["quarry", "plain", "plain"],
+        "cost": [
+          "quarry",
+          "plain",
+          "plain"
+        ],
         "damage": 50,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       },
       {
         "name": "Give Way",
-        "cost": ["quarry", "quarry", "quarry", "plain"],
+        "cost": [
+          "quarry",
+          "quarry",
+          "quarry",
+          "plain"
+        ],
         "damage": 60,
         "damageText": "60+",
         "text": "This attack does 10 more damage for each damage counter on this creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "self"
+          }
         ]
       }
     ],
@@ -2660,12 +3316,14 @@
   {
     "schemaVersion": 1,
     "id": "orchard-energy",
-    "name": "Orchard Energy",
+    "name": "Growing Grass Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -2682,12 +3340,14 @@
   {
     "schemaVersion": 1,
     "id": "quarry-energy",
-    "name": "Quarry Energy",
+    "name": "Rocky Fighting Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["quarry"],
+    "types": [
+      "quarry"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -2704,30 +3364,39 @@
   {
     "schemaVersion": 1,
     "id": "parcelot",
-    "name": "Parcelot",
+    "name": "Eevee",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Drop Off",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 0,
         "text": "Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck.",
         "effects": [
           {
             "op": "searchDeck",
             "count": 1,
-            "filter": { "trainerType": "item" },
+            "filter": {
+              "trainerType": "item"
+            },
             "to": "hand"
           }
         ]
       },
       {
         "name": "Swat",
-        "cost": ["plain", "plain"],
+        "cost": [
+          "plain",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -2747,23 +3416,31 @@
   {
     "schemaVersion": 1,
     "id": "freightiger",
-    "name": "Freightiger",
+    "name": "Diggersby",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Parcelot",
+    "evolvesFrom": "Eevee",
     "hp": 120,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Heavy Goods",
-        "cost": ["plain", "plain", "plain"],
+        "cost": [
+          "plain",
+          "plain",
+          "plain"
+        ],
         "damage": 90,
         "text": "Flip a coin. If tails, this attack does nothing.",
         "effects": [
           {
             "op": "coinFlip",
             "tails": [
-              { "op": "failAttack" }
+              {
+                "op": "failAttack"
+              }
             ]
           }
         ]
@@ -2783,7 +3460,7 @@
   {
     "schemaVersion": 1,
     "id": "rope-bridge",
-    "name": "Rope Bridge",
+    "name": "Glass Trumpet",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -2793,10 +3470,14 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Switch your Active creature with 1 of your Benched creatures."],
+    "rules": [
+      "Switch your Active creature with 1 of your Benched creatures."
+    ],
     "trainerType": "item",
     "effects": [
-      { "op": "switchSelf" }
+      {
+        "op": "switchSelf"
+      }
     ],
     "rarity": "common",
     "setId": "root-and-rubble",
@@ -2806,7 +3487,7 @@
   {
     "schemaVersion": 1,
     "id": "crook-and-line",
-    "name": "Crook and Line",
+    "name": "Dark Bell",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -2821,7 +3502,10 @@
     ],
     "trainerType": "item",
     "effects": [
-      { "op": "gust", "chooser": "you" }
+      {
+        "op": "gust",
+        "chooser": "you"
+      }
     ],
     "rarity": "uncommon",
     "setId": "root-and-rubble",
@@ -2831,7 +3515,7 @@
   {
     "schemaVersion": 1,
     "id": "foreman-greta",
-    "name": "Foreman Greta",
+    "name": "Team Rocket's Proton",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -2852,7 +3536,10 @@
         "basic": true,
         "target": "active"
       },
-      { "op": "draw", "count": 2 }
+      {
+        "op": "draw",
+        "count": 2
+      }
     ],
     "rarity": "uncommon",
     "setId": "root-and-rubble",
@@ -2862,7 +3549,7 @@
   {
     "schemaVersion": 1,
     "id": "windbreak",
-    "name": "Windbreak",
+    "name": "Forest of Vitality (ME01)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -2872,14 +3559,19 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["All Orchard creatures get +20 HP."],
+    "rules": [
+      "All Orchard creatures get +20 HP."
+    ],
     "trainerType": "stadium",
     "effects": [
       {
         "op": "stadium",
         "type": "orchard",
         "modifiers": [
-          { "stat": "maxHp", "amount": 20 }
+          {
+            "stat": "maxHp",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -2891,7 +3583,7 @@
   {
     "schemaVersion": 1,
     "id": "cut-face",
-    "name": "Cut Face",
+    "name": "Risky Ruins",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -2910,7 +3602,10 @@
         "op": "stadium",
         "type": "quarry",
         "modifiers": [
-          { "stat": "damageTaken", "amount": -10 }
+          {
+            "stat": "damageTaken",
+            "amount": -10
+          }
         ]
       }
     ],
@@ -2922,16 +3617,20 @@
   {
     "schemaVersion": 1,
     "id": "fuselet",
-    "name": "Fuselet",
+    "name": "Pawmi (ME06)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Pop",
-        "cost": ["dynamo"],
+        "cost": [
+          "dynamo"
+        ],
         "damage": 10,
         "damageText": "10+",
         "text": "Flip a coin. If heads, this attack does 20 more damage.",
@@ -2939,7 +3638,10 @@
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "damage", "amount": 20 }
+              {
+                "op": "damage",
+                "amount": 20
+              }
             ]
           }
         ]
@@ -2959,23 +3661,31 @@
   {
     "schemaVersion": 1,
     "id": "ampheron",
-    "name": "Ampheron",
+    "name": "Heliolisk",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Fuselet",
+    "evolvesFrom": "Pawmi (ME06)",
     "hp": 90,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Arc",
-        "cost": ["dynamo", "plain"],
+        "cost": [
+          "dynamo",
+          "plain"
+        ],
         "damage": 30,
         "text": "Flip a coin. If heads, your opponent's Active creature is now Paralyzed.",
         "effects": [
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "inflictStatus", "status": "paralyzed" }
+              {
+                "op": "inflictStatus",
+                "status": "paralyzed"
+              }
             ]
           }
         ]
@@ -2995,30 +3705,46 @@
   {
     "schemaVersion": 1,
     "id": "galvanox",
-    "name": "Galvanox",
+    "name": "Vikavolt",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Ampheron",
+    "evolvesFrom": "Heliolisk",
     "hp": 150,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Discharge",
-        "cost": ["dynamo", "dynamo"],
+        "cost": [
+          "dynamo",
+          "dynamo"
+        ],
         "damage": 0,
         "damageText": "30x",
         "text": "This attack does 30 damage for each Dynamo Energy attached to this creature.",
         "effects": [
-          { "op": "damagePerEnergy", "amount": 30, "type": "dynamo" }
+          {
+            "op": "damagePerEnergy",
+            "amount": 30,
+            "type": "dynamo"
+          }
         ]
       },
       {
         "name": "Overload",
-        "cost": ["dynamo", "dynamo", "dynamo"],
+        "cost": [
+          "dynamo",
+          "dynamo",
+          "dynamo"
+        ],
         "damage": 150,
         "text": "Discard all Energy from this creature.",
         "effects": [
-          { "op": "discardEnergy", "count": "all" }
+          {
+            "op": "discardEnergy",
+            "count": "all"
+          }
         ]
       }
     ],
@@ -3030,7 +3756,11 @@
           {
             "op": "oncePerTurnAbility",
             "effects": [
-              { "op": "attachFromDiscard", "count": 1, "type": "dynamo" }
+              {
+                "op": "attachFromDiscard",
+                "count": 1,
+                "type": "dynamo"
+              }
             ]
           }
         ]
@@ -3049,30 +3779,39 @@
   {
     "schemaVersion": 1,
     "id": "staticub",
-    "name": "Staticub",
+    "name": "Pikachu",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Rub Up",
-        "cost": ["dynamo"],
+        "cost": [
+          "dynamo"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Zap",
-        "cost": ["dynamo", "plain"],
+        "cost": [
+          "dynamo",
+          "plain"
+        ],
         "damage": 30,
         "text": "Flip a coin. If tails, this attack does nothing.",
         "effects": [
           {
             "op": "coinFlip",
             "tails": [
-              { "op": "failAttack" }
+              {
+                "op": "failAttack"
+              }
             ]
           }
         ]
@@ -3092,23 +3831,31 @@
   {
     "schemaVersion": 1,
     "id": "surgebear",
-    "name": "Surgebear",
+    "name": "Iono's Kilowattrel",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Staticub",
+    "evolvesFrom": "Pikachu",
     "hp": 120,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Trip Wire",
-        "cost": ["dynamo", "plain", "plain"],
+        "cost": [
+          "dynamo",
+          "plain",
+          "plain"
+        ],
         "damage": 90,
         "text": "Flip a coin. If tails, this attack does nothing.",
         "effects": [
           {
             "op": "coinFlip",
             "tails": [
-              { "op": "failAttack" }
+              {
+                "op": "failAttack"
+              }
             ]
           }
         ]
@@ -3128,16 +3875,20 @@
   {
     "schemaVersion": 1,
     "id": "ratchick",
-    "name": "Ratchick",
+    "name": "Pincurchin",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Click",
-        "cost": ["dynamo"],
+        "cost": [
+          "dynamo"
+        ],
         "damage": 0,
         "damageText": "10x",
         "text": "Flip 2 coins. This attack does 10 damage for each heads.",
@@ -3146,7 +3897,10 @@
             "op": "coinFlip",
             "count": 2,
             "heads": [
-              { "op": "damage", "amount": 10 }
+              {
+                "op": "damage",
+                "amount": 10
+              }
             ]
           }
         ]
@@ -3166,27 +3920,36 @@
   {
     "schemaVersion": 1,
     "id": "ratchetah",
-    "name": "Ratchetah",
+    "name": "Eelektrik",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Ratchick",
+    "evolvesFrom": "Pincurchin",
     "hp": 90,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Quick Gear",
-        "cost": ["dynamo"],
+        "cost": [
+          "dynamo"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
       },
       {
         "name": "Top Gear",
-        "cost": ["dynamo", "dynamo"],
+        "cost": [
+          "dynamo",
+          "dynamo"
+        ],
         "damage": 50,
         "text": "Switch this creature with 1 of your Benched creatures.",
         "effects": [
-          { "op": "switchSelf" }
+          {
+            "op": "switchSelf"
+          }
         ]
       }
     ],
@@ -3204,23 +3967,30 @@
   {
     "schemaVersion": 1,
     "id": "wattle",
-    "name": "Wattle",
+    "name": "Toxel",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Peck",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Hum",
-        "cost": ["dynamo", "plain"],
+        "cost": [
+          "dynamo",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -3240,20 +4010,30 @@
   {
     "schemaVersion": 1,
     "id": "kilowattle",
-    "name": "Kilowattle",
+    "name": "Mega Manectric ex",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Wattle",
+    "evolvesFrom": "Toxel",
     "hp": 110,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Bill Shock",
-        "cost": ["dynamo", "plain", "plain"],
+        "cost": [
+          "dynamo",
+          "plain",
+          "plain"
+        ],
         "damage": 50,
         "text": "This attack also does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 20, "count": 1 }
+          {
+            "op": "benchSnipe",
+            "amount": 20,
+            "count": 1
+          }
         ]
       }
     ],
@@ -3265,7 +4045,10 @@
           {
             "op": "oncePerTurnAbility",
             "effects": [
-              { "op": "draw", "count": 1 }
+              {
+                "op": "draw",
+                "count": 1
+              }
             ]
           }
         ]
@@ -3284,16 +4067,21 @@
   {
     "schemaVersion": 1,
     "id": "coilybara",
-    "name": "Coilybara",
+    "name": "Thundurus",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 90,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Wind Up",
-        "cost": ["dynamo", "plain"],
+        "cost": [
+          "dynamo",
+          "plain"
+        ],
         "damage": 20,
         "damageText": "20+",
         "text": "Flip a coin until you get tails. This attack does 20 more damage for each heads.",
@@ -3301,7 +4089,10 @@
           {
             "op": "flipUntilTails",
             "perHeads": [
-              { "op": "damage", "amount": 20 }
+              {
+                "op": "damage",
+                "amount": 20
+              }
             ]
           }
         ]
@@ -3321,20 +4112,28 @@
   {
     "schemaVersion": 1,
     "id": "breakerfly",
-    "name": "Breakerfly",
+    "name": "Miraidon",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Short Out",
-        "cost": ["dynamo"],
+        "cost": [
+          "dynamo"
+        ],
         "damage": 0,
         "text": "Discard an Energy from your opponent's Active creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 1, "target": "defender" }
+          {
+            "op": "discardEnergy",
+            "count": 1,
+            "target": "defender"
+          }
         ]
       }
     ],
@@ -3352,20 +4151,28 @@
   {
     "schemaVersion": 1,
     "id": "ohmster",
-    "name": "Ohmster",
+    "name": "Pawmi (ME02)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Resist",
-        "cost": ["dynamo", "plain"],
+        "cost": [
+          "dynamo",
+          "plain"
+        ],
         "damage": 20,
         "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 20 }
+          {
+            "op": "shield",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -3383,23 +4190,30 @@
   {
     "schemaVersion": 1,
     "id": "blinkbat",
-    "name": "Blinkbat",
+    "name": "Stunfisk",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Flicker",
-        "cost": ["dynamo"],
+        "cost": [
+          "dynamo"
+        ],
         "damage": 10,
         "text": "Flip a coin. If heads, your opponent's Active creature is now Confused.",
         "effects": [
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "inflictStatus", "status": "confused" }
+              {
+                "op": "inflictStatus",
+                "status": "confused"
+              }
             ]
           }
         ]
@@ -3419,34 +4233,51 @@
   {
     "schemaVersion": 1,
     "id": "main-breaker",
-    "name": "Main Breaker",
+    "name": "Mega Zeraora ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 140,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Throw Switch",
-        "cost": ["dynamo", "dynamo"],
+        "cost": [
+          "dynamo",
+          "dynamo"
+        ],
         "damage": 40,
         "text": "Flip a coin. If heads, your opponent's Active creature is now Paralyzed.",
         "effects": [
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "inflictStatus", "status": "paralyzed" }
+              {
+                "op": "inflictStatus",
+                "status": "paralyzed"
+              }
             ]
           }
         ]
       },
       {
         "name": "Blackout",
-        "cost": ["dynamo", "dynamo", "dynamo", "plain"],
+        "cost": [
+          "dynamo",
+          "dynamo",
+          "dynamo",
+          "plain"
+        ],
         "damage": 160,
         "text": "This creature also does 40 damage to itself.",
         "effects": [
-          { "op": "damage", "amount": 40, "target": "self" }
+          {
+            "op": "damage",
+            "amount": 40,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -3466,23 +4297,30 @@
   {
     "schemaVersion": 1,
     "id": "bobbinch",
-    "name": "Bobbinch",
+    "name": "Golett",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Unspool",
-        "cost": ["loom"],
+        "cost": [
+          "loom"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Snag",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -3502,20 +4340,27 @@
   {
     "schemaVersion": 1,
     "id": "shuttlewing",
-    "name": "Shuttlewing",
+    "name": "Kadabra",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Bobbinch",
+    "evolvesFrom": "Golett",
     "hp": 90,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "To and Fro",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 40,
         "text": "Switch this creature with 1 of your Benched creatures.",
         "effects": [
-          { "op": "switchSelf" }
+          {
+            "op": "switchSelf"
+          }
         ]
       }
     ],
@@ -3533,29 +4378,46 @@
   {
     "schemaVersion": 1,
     "id": "tapestriarch",
-    "name": "Tapestriarch",
+    "name": "Togekiss",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Shuttlewing",
+    "evolvesFrom": "Kadabra",
     "hp": 150,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Full Pattern",
-        "cost": ["loom", "plain", "plain"],
+        "cost": [
+          "loom",
+          "plain",
+          "plain"
+        ],
         "damage": 70,
         "text": "This attack also does 20 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 20, "count": 2 }
+          {
+            "op": "benchSnipe",
+            "amount": 20,
+            "count": 2
+          }
         ]
       },
       {
         "name": "Cut the Thread",
-        "cost": ["loom", "loom", "loom"],
+        "cost": [
+          "loom",
+          "loom",
+          "loom"
+        ],
         "damage": 100,
         "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
         "effects": [
-          { "op": "gust", "chooser": "opponent" }
+          {
+            "op": "gust",
+            "chooser": "opponent"
+          }
         ]
       }
     ],
@@ -3567,7 +4429,10 @@
           {
             "op": "oncePerTurnAbility",
             "effects": [
-              { "op": "draw", "count": 1 }
+              {
+                "op": "draw",
+                "count": 1
+              }
             ]
           }
         ]
@@ -3586,20 +4451,27 @@
   {
     "schemaVersion": 1,
     "id": "threadpole",
-    "name": "Threadpole",
+    "name": "Slowpoke",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Tangle",
-        "cost": ["loom"],
+        "cost": [
+          "loom"
+        ],
         "damage": 0,
         "text": "Your opponent's Active creature is now Confused.",
         "effects": [
-          { "op": "inflictStatus", "status": "confused" }
+          {
+            "op": "inflictStatus",
+            "status": "confused"
+          }
         ]
       }
     ],
@@ -3617,25 +4489,36 @@
   {
     "schemaVersion": 1,
     "id": "weftoad",
-    "name": "Weftoad",
+    "name": "Meowstic",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Threadpole",
+    "evolvesFrom": "Slowpoke",
     "hp": 110,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Tongue Tie",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 30,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       },
       {
         "name": "Crosswise",
-        "cost": ["loom", "plain", "plain"],
+        "cost": [
+          "loom",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "",
         "effects": []
@@ -3655,20 +4538,27 @@
   {
     "schemaVersion": 1,
     "id": "tuftlet",
-    "name": "Tuftlet",
+    "name": "Gimmighoul",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Static Cling",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 20,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       }
     ],
@@ -3686,20 +4576,29 @@
   {
     "schemaVersion": 1,
     "id": "pileram",
-    "name": "Pileram",
+    "name": "Mismagius",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Tuftlet",
+    "evolvesFrom": "Gimmighoul",
     "hp": 120,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Bundle",
-        "cost": ["loom", "plain", "plain"],
+        "cost": [
+          "loom",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "During your opponent's next turn, this creature takes 20 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 20 }
+          {
+            "op": "shield",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -3708,7 +4607,9 @@
         "name": "Lanolin",
         "text": "This creature has no Weakness.",
         "effects": [
-          { "op": "noWeakness" }
+          {
+            "op": "noWeakness"
+          }
         ]
       }
     ],
@@ -3725,16 +4626,20 @@
   {
     "schemaVersion": 1,
     "id": "pinpup",
-    "name": "Pinpup",
+    "name": "Snubbull",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Jab",
-        "cost": ["loom"],
+        "cost": [
+          "loom"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -3754,21 +4659,30 @@
   {
     "schemaVersion": 1,
     "id": "tailorhound",
-    "name": "Tailorhound",
+    "name": "Team Rocket's Exeggutor",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Pinpup",
+    "evolvesFrom": "Snubbull",
     "hp": 100,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Take In",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 30,
         "damageText": "30+",
         "text": "This attack does 10 more damage for each damage counter on your opponent's Active creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "defender" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "defender"
+          }
         ]
       }
     ],
@@ -3781,7 +4695,10 @@
             "op": "triggeredAbility",
             "on": "evolve",
             "effects": [
-              { "op": "draw", "count": 2 }
+              {
+                "op": "draw",
+                "count": 2
+              }
             ]
           }
         ]
@@ -3800,20 +4717,27 @@
   {
     "schemaVersion": 1,
     "id": "mothball",
-    "name": "Mothball",
+    "name": "Phantump",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Keep Away",
-        "cost": ["loom"],
+        "cost": [
+          "loom"
+        ],
         "damage": 0,
         "text": "During your opponent's next turn, this creature takes 30 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 30 }
+          {
+            "op": "shield",
+            "amount": 30
+          }
         ]
       }
     ],
@@ -3831,16 +4755,21 @@
   {
     "schemaVersion": 1,
     "id": "selvedger",
-    "name": "Selvedger",
+    "name": "Spoink",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Hard Edge",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
@@ -3860,20 +4789,28 @@
   {
     "schemaVersion": 1,
     "id": "knotter",
-    "name": "Knotter",
+    "name": "Enamorus",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Tie Off",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 20,
         "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
         "effects": [
-          { "op": "gust", "chooser": "opponent" }
+          {
+            "op": "gust",
+            "chooser": "opponent"
+          }
         ]
       }
     ],
@@ -3891,30 +4828,40 @@
   {
     "schemaVersion": 1,
     "id": "silkwyrm",
-    "name": "Silkwyrm",
+    "name": "Dhelmise",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Spin",
-        "cost": ["loom"],
+        "cost": [
+          "loom"
+        ],
         "damage": 0,
         "text": "Search your deck for a creature, reveal it, and put it into your hand. Then, shuffle your deck.",
         "effects": [
           {
             "op": "searchDeck",
             "count": 1,
-            "filter": { "kind": "pokemon" },
+            "filter": {
+              "kind": "pokemon"
+            },
             "to": "hand"
           }
         ]
       },
       {
         "name": "Lash",
-        "cost": ["loom", "plain", "plain"],
+        "cost": [
+          "loom",
+          "plain",
+          "plain"
+        ],
         "damage": 40,
         "text": "",
         "effects": []
@@ -3934,30 +4881,46 @@
   {
     "schemaVersion": 1,
     "id": "the-long-weaver",
-    "name": "The Long Weaver",
+    "name": "Mega Golurk ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 140,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Draw Close",
-        "cost": ["loom", "loom"],
+        "cost": [
+          "loom",
+          "loom"
+        ],
         "damage": 30,
         "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
         "effects": [
-          { "op": "gust", "chooser": "opponent" }
+          {
+            "op": "gust",
+            "chooser": "opponent"
+          }
         ]
       },
       {
         "name": "Every Thread",
-        "cost": ["loom", "loom", "plain", "plain"],
+        "cost": [
+          "loom",
+          "loom",
+          "plain",
+          "plain"
+        ],
         "damage": 40,
         "damageText": "40+",
         "text": "This attack does 20 more damage for each Energy attached to this creature.",
         "effects": [
-          { "op": "damagePerEnergy", "amount": 20 }
+          {
+            "op": "damagePerEnergy",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -3977,12 +4940,14 @@
   {
     "schemaVersion": 1,
     "id": "dynamo-energy",
-    "name": "Dynamo Energy",
+    "name": "Voltaic Lightning Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -3999,12 +4964,14 @@
   {
     "schemaVersion": 1,
     "id": "loom-energy",
-    "name": "Loom Energy",
+    "name": "Telepathic Psychic Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -4021,29 +4988,42 @@
   {
     "schemaVersion": 1,
     "id": "signpossum",
-    "name": "Signpossum",
+    "name": "Igglybuff",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Play Dead",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 0,
         "text": "During your opponent's next turn, this creature takes 40 less damage from attacks (after applying Weakness and Resistance).",
         "effects": [
-          { "op": "shield", "amount": 40 }
+          {
+            "op": "shield",
+            "amount": 40
+          }
         ]
       },
       {
         "name": "This Way",
-        "cost": ["plain", "plain"],
+        "cost": [
+          "plain",
+          "plain"
+        ],
         "damage": 20,
         "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
         "effects": [
-          { "op": "gust", "chooser": "opponent" }
+          {
+            "op": "gust",
+            "chooser": "opponent"
+          }
         ]
       }
     ],
@@ -4061,20 +5041,27 @@
   {
     "schemaVersion": 1,
     "id": "stampsnail",
-    "name": "Stampsnail",
+    "name": "Kangaskhan",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Return to Sender",
-        "cost": ["plain", "plain"],
+        "cost": [
+          "plain",
+          "plain"
+        ],
         "damage": 20,
         "text": "Switch this creature with 1 of your Benched creatures.",
         "effects": [
-          { "op": "switchSelf" }
+          {
+            "op": "switchSelf"
+          }
         ]
       }
     ],
@@ -4092,7 +5079,7 @@
   {
     "schemaVersion": 1,
     "id": "toolbox-ticket",
-    "name": "Toolbox Ticket",
+    "name": "Poké Ball",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -4110,7 +5097,9 @@
       {
         "op": "searchDeck",
         "count": 1,
-        "filter": { "trainerType": "tool" },
+        "filter": {
+          "trainerType": "tool"
+        },
         "to": "hand"
       }
     ],
@@ -4122,7 +5111,7 @@
   {
     "schemaVersion": 1,
     "id": "sandbag-wall",
-    "name": "Sandbag Wall",
+    "name": "Switch (30TH)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -4137,7 +5126,10 @@
     ],
     "trainerType": "item",
     "effects": [
-      { "op": "shield", "amount": 30 }
+      {
+        "op": "shield",
+        "amount": 30
+      }
     ],
     "rarity": "common",
     "setId": "live-wire",
@@ -4147,7 +5139,7 @@
   {
     "schemaVersion": 1,
     "id": "scout-petra",
-    "name": "Scout Petra",
+    "name": "Gladion's Final Battle",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -4165,7 +5157,10 @@
       {
         "op": "searchDeck",
         "count": 2,
-        "filter": { "kind": "pokemon", "stage": "stage1" },
+        "filter": {
+          "kind": "pokemon",
+          "stage": "stage1"
+        },
         "to": "hand"
       }
     ],
@@ -4177,7 +5172,7 @@
   {
     "schemaVersion": 1,
     "id": "live-rail",
-    "name": "Live Rail",
+    "name": "Battle Cage",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -4196,7 +5191,10 @@
         "op": "stadium",
         "type": "dynamo",
         "modifiers": [
-          { "stat": "damageDealt", "amount": 10 }
+          {
+            "stat": "damageDealt",
+            "amount": 10
+          }
         ]
       }
     ],
@@ -4208,7 +5206,7 @@
   {
     "schemaVersion": 1,
     "id": "quick-laces",
-    "name": "Quick Laces",
+    "name": "Counter Gain",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -4226,7 +5224,10 @@
       {
         "op": "tool",
         "modifiers": [
-          { "stat": "retreatCost", "amount": -2 }
+          {
+            "stat": "retreatCost",
+            "amount": -2
+          }
         ]
       }
     ],
@@ -4238,23 +5239,30 @@
   {
     "schemaVersion": 1,
     "id": "pealkin",
-    "name": "Pealkin",
+    "name": "Stufful",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Ding",
-        "cost": ["belfry"],
+        "cost": [
+          "belfry"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Dong",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -4274,20 +5282,29 @@
   {
     "schemaVersion": 1,
     "id": "carillion",
-    "name": "Carillion",
+    "name": "Larry's Braviary",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Pealkin",
+    "evolvesFrom": "Stufful",
     "hp": 100,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Run of Notes",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 20,
         "text": "This attack also does 10 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 10, "count": 2 }
+          {
+            "op": "benchSnipe",
+            "amount": 10,
+            "count": 2
+          }
         ]
       }
     ],
@@ -4301,7 +5318,10 @@
             "scope": "allies",
             "type": "belfry",
             "modifiers": [
-              { "stat": "damageDealt", "amount": 10 }
+              {
+                "stat": "damageDealt",
+                "amount": 10
+              }
             ]
           }
         ]
@@ -4320,29 +5340,46 @@
   {
     "schemaVersion": 1,
     "id": "campanarch",
-    "name": "Campanarch",
+    "name": "Larry's Staraptor",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Carillion",
+    "evolvesFrom": "Larry's Braviary",
     "hp": 150,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Toll the Hour",
-        "cost": ["belfry", "plain", "plain"],
+        "cost": [
+          "belfry",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "Your opponent's Active creature is now Asleep.",
         "effects": [
-          { "op": "inflictStatus", "status": "asleep" }
+          {
+            "op": "inflictStatus",
+            "status": "asleep"
+          }
         ]
       },
       {
         "name": "All Bells",
-        "cost": ["belfry", "belfry", "belfry"],
+        "cost": [
+          "belfry",
+          "belfry",
+          "belfry"
+        ],
         "damage": 90,
         "text": "This attack also does 20 damage to 2 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 20, "count": 2 }
+          {
+            "op": "benchSnipe",
+            "amount": 20,
+            "count": 2
+          }
         ]
       }
     ],
@@ -4355,7 +5392,10 @@
             "op": "triggeredAbility",
             "on": "evolve",
             "effects": [
-              { "op": "draw", "count": 3 }
+              {
+                "op": "draw",
+                "count": 3
+              }
             ]
           }
         ]
@@ -4374,23 +5414,29 @@
   {
     "schemaVersion": 1,
     "id": "clapperjack",
-    "name": "Clapperjack",
+    "name": "Type: Null",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Clang",
-        "cost": ["belfry"],
+        "cost": [
+          "belfry"
+        ],
         "damage": 20,
         "text": "Flip a coin. If tails, this attack does nothing.",
         "effects": [
           {
             "op": "coinFlip",
             "tails": [
-              { "op": "failAttack" }
+              {
+                "op": "failAttack"
+              }
             ]
           }
         ]
@@ -4410,20 +5456,29 @@
   {
     "schemaVersion": 1,
     "id": "tollhound",
-    "name": "Tollhound",
+    "name": "Raticate",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Clapperjack",
+    "evolvesFrom": "Type: Null",
     "hp": 110,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Pay the Toll",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 40,
         "text": "Discard an Energy from your opponent's Active creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 1, "target": "defender" }
+          {
+            "op": "discardEnergy",
+            "count": 1,
+            "target": "defender"
+          }
         ]
       }
     ],
@@ -4441,20 +5496,27 @@
   {
     "schemaVersion": 1,
     "id": "steepling",
-    "name": "Steepling",
+    "name": "Pikipek",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Perch",
-        "cost": ["belfry"],
+        "cost": [
+          "belfry"
+        ],
         "damage": 0,
         "text": "Draw a card.",
         "effects": [
-          { "op": "draw", "count": 1 }
+          {
+            "op": "draw",
+            "count": 1
+          }
         ]
       }
     ],
@@ -4472,20 +5534,28 @@
   {
     "schemaVersion": 1,
     "id": "spirehawk",
-    "name": "Spirehawk",
+    "name": "Larry's Staravia",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Steepling",
+    "evolvesFrom": "Pikipek",
     "hp": 100,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Dive from Height",
-        "cost": ["belfry", "plain", "plain"],
+        "cost": [
+          "belfry",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "Switch this creature with 1 of your Benched creatures.",
         "effects": [
-          { "op": "switchSelf" }
+          {
+            "op": "switchSelf"
+          }
         ]
       }
     ],
@@ -4503,23 +5573,30 @@
   {
     "schemaVersion": 1,
     "id": "lambell",
-    "name": "Lambell",
+    "name": "Skitty",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Follow Me",
-        "cost": ["belfry"],
+        "cost": [
+          "belfry"
+        ],
         "damage": 10,
         "text": "Search your deck for a Basic creature and put it onto your Bench. Then, shuffle your deck.",
         "effects": [
           {
             "op": "searchDeck",
             "count": 1,
-            "filter": { "kind": "pokemon", "stage": "basic" },
+            "filter": {
+              "kind": "pokemon",
+              "stage": "basic"
+            },
             "to": "bench"
           }
         ]
@@ -4539,20 +5616,30 @@
   {
     "schemaVersion": 1,
     "id": "bellwether",
-    "name": "Bellwether",
+    "name": "Ambipom",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Lambell",
+    "evolvesFrom": "Skitty",
     "hp": 110,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Lead the Flock",
-        "cost": ["belfry", "plain", "plain"],
+        "cost": [
+          "belfry",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "Heal 20 damage from this creature.",
         "effects": [
-          { "op": "heal", "amount": 20, "target": "self" }
+          {
+            "op": "heal",
+            "amount": 20,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -4566,7 +5653,10 @@
             "scope": "allies",
             "type": "belfry",
             "modifiers": [
-              { "stat": "maxHp", "amount": 10 }
+              {
+                "stat": "maxHp",
+                "amount": 10
+              }
             ]
           }
         ]
@@ -4585,23 +5675,31 @@
   {
     "schemaVersion": 1,
     "id": "dongoose",
-    "name": "Dongoose",
+    "name": "Rattata",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Ring Its Bell",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 20,
         "text": "Flip a coin. If heads, your opponent's Active creature is now Confused.",
         "effects": [
           {
             "op": "coinFlip",
             "heads": [
-              { "op": "inflictStatus", "status": "confused" }
+              {
+                "op": "inflictStatus",
+                "status": "confused"
+              }
             ]
           }
         ]
@@ -4621,16 +5719,21 @@
   {
     "schemaVersion": 1,
     "id": "echolot",
-    "name": "Echolot",
+    "name": "Delibird (ME06)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Repeat",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 0,
         "damageText": "30x",
         "text": "Flip a coin until you get tails. This attack does 30 damage for each heads.",
@@ -4638,7 +5741,10 @@
           {
             "op": "flipUntilTails",
             "perHeads": [
-              { "op": "damage", "amount": 30 }
+              {
+                "op": "damage",
+                "amount": 30
+              }
             ]
           }
         ]
@@ -4658,25 +5764,35 @@
   {
     "schemaVersion": 1,
     "id": "ropetail",
-    "name": "Ropetail",
+    "name": "Meowth",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Heave",
-        "cost": ["belfry"],
+        "cost": [
+          "belfry"
+        ],
         "damage": 0,
         "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
         "effects": [
-          { "op": "gust", "chooser": "opponent" }
+          {
+            "op": "gust",
+            "chooser": "opponent"
+          }
         ]
       },
       {
         "name": "Swing",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
@@ -4696,20 +5812,28 @@
   {
     "schemaVersion": 1,
     "id": "curfewl",
-    "name": "Curfewl",
+    "name": "Hop's Cramorant",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 80,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Lights Down",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 20,
         "text": "Your opponent's Active creature is now Asleep.",
         "effects": [
-          { "op": "inflictStatus", "status": "asleep" }
+          {
+            "op": "inflictStatus",
+            "status": "asleep"
+          }
         ]
       }
     ],
@@ -4727,29 +5851,44 @@
   {
     "schemaVersion": 1,
     "id": "old-midnight",
-    "name": "Old Midnight",
+    "name": "Mega Audino ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 140,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "Eleven",
-        "cost": ["belfry", "plain"],
+        "cost": [
+          "belfry",
+          "plain"
+        ],
         "damage": 30,
         "text": "Your opponent's Active creature is now Asleep.",
         "effects": [
-          { "op": "inflictStatus", "status": "asleep" }
+          {
+            "op": "inflictStatus",
+            "status": "asleep"
+          }
         ]
       },
       {
         "name": "Twelve",
-        "cost": ["belfry", "belfry", "belfry", "plain"],
+        "cost": [
+          "belfry",
+          "belfry",
+          "belfry",
+          "plain"
+        ],
         "damage": 130,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       }
     ],
@@ -4769,27 +5908,37 @@
   {
     "schemaVersion": 1,
     "id": "gloamkit",
-    "name": "Gloamkit",
+    "name": "N's Zorua",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Peek",
-        "cost": ["hollow"],
+        "cost": [
+          "hollow"
+        ],
         "damage": 10,
         "text": "",
         "effects": []
       },
       {
         "name": "Nip",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 20,
         "text": "Your opponent's Active creature is now Poisoned.",
         "effects": [
-          { "op": "inflictStatus", "status": "poisoned" }
+          {
+            "op": "inflictStatus",
+            "status": "poisoned"
+          }
         ]
       }
     ],
@@ -4807,21 +5956,30 @@
   {
     "schemaVersion": 1,
     "id": "vesperine",
-    "name": "Vesperine",
+    "name": "Pangoro",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Gloamkit",
+    "evolvesFrom": "N's Zorua",
     "hp": 90,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Long Shadow",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 20,
         "damageText": "20+",
         "text": "This attack does 10 more damage for each damage counter on your opponent's Active creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "defender" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "defender"
+          }
         ]
       }
     ],
@@ -4839,30 +5997,46 @@
   {
     "schemaVersion": 1,
     "id": "nocturnarch",
-    "name": "Nocturnarch",
+    "name": "Crobat",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Vesperine",
+    "evolvesFrom": "Pangoro",
     "hp": 150,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Dim",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 40,
         "text": "Your opponent's Active creature is now Poisoned.",
         "effects": [
-          { "op": "inflictStatus", "status": "poisoned" }
+          {
+            "op": "inflictStatus",
+            "status": "poisoned"
+          }
         ]
       },
       {
         "name": "Last Light",
-        "cost": ["hollow", "hollow", "hollow"],
+        "cost": [
+          "hollow",
+          "hollow",
+          "hollow"
+        ],
         "damage": 50,
         "damageText": "50+",
         "text": "This attack does 10 more damage for each damage counter on your opponent's Active creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "defender" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "defender"
+          }
         ]
       }
     ],
@@ -4874,7 +6048,10 @@
           {
             "op": "oncePerTurnAbility",
             "effects": [
-              { "op": "damage", "amount": 10 }
+              {
+                "op": "damage",
+                "amount": 10
+              }
             ]
           }
         ]
@@ -4893,20 +6070,26 @@
   {
     "schemaVersion": 1,
     "id": "cobwick",
-    "name": "Cobwick",
+    "name": "Inkay",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Cling",
-        "cost": ["hollow"],
+        "cost": [
+          "hollow"
+        ],
         "damage": 10,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       }
     ],
@@ -4924,20 +6107,29 @@
   {
     "schemaVersion": 1,
     "id": "cobwraith",
-    "name": "Cobwraith",
+    "name": "Honchkrow",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Cobwick",
+    "evolvesFrom": "Inkay",
     "hp": 100,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Snuff",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 30,
         "text": "Discard an Energy from your opponent's Active creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 1, "target": "defender" }
+          {
+            "op": "discardEnergy",
+            "count": 1,
+            "target": "defender"
+          }
         ]
       }
     ],
@@ -4955,20 +6147,26 @@
   {
     "schemaVersion": 1,
     "id": "hushmouse",
-    "name": "Hushmouse",
+    "name": "Gastly",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Quiet Step",
-        "cost": ["hollow"],
+        "cost": [
+          "hollow"
+        ],
         "damage": 10,
         "text": "Switch this creature with 1 of your Benched creatures.",
         "effects": [
-          { "op": "switchSelf" }
+          {
+            "op": "switchSelf"
+          }
         ]
       }
     ],
@@ -4986,25 +6184,38 @@
   {
     "schemaVersion": 1,
     "id": "hushowl",
-    "name": "Hushowl",
+    "name": "Toxtricity",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Hushmouse",
+    "evolvesFrom": "Gastly",
     "hp": 90,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Soundless",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 30,
         "text": "This attack also does 20 damage to 1 of your opponent's Benched creatures. (Don't apply Weakness and Resistance for Benched creatures.)",
         "effects": [
-          { "op": "benchSnipe", "amount": 20, "count": 1 }
+          {
+            "op": "benchSnipe",
+            "amount": 20,
+            "count": 1
+          }
         ]
       },
       {
         "name": "Talons",
-        "cost": ["hollow", "hollow", "plain"],
+        "cost": [
+          "hollow",
+          "hollow",
+          "plain"
+        ],
         "damage": 70,
         "text": "",
         "effects": []
@@ -5024,16 +6235,21 @@
   {
     "schemaVersion": 1,
     "id": "burrowisp",
-    "name": "Burrowisp",
+    "name": "Alolan Meowth",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Cold Spot",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 20,
         "text": "",
         "effects": []
@@ -5053,21 +6269,31 @@
   {
     "schemaVersion": 1,
     "id": "barrowight",
-    "name": "Barrowight",
+    "name": "Team Rocket's Honchkrow",
     "kind": "pokemon",
     "stage": "stage1",
-    "evolvesFrom": "Burrowisp",
+    "evolvesFrom": "Alolan Meowth",
     "hp": 120,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Grave Weight",
-        "cost": ["hollow", "plain", "plain"],
+        "cost": [
+          "hollow",
+          "plain",
+          "plain"
+        ],
         "damage": 30,
         "damageText": "30+",
         "text": "This attack does 10 more damage for each damage counter on this creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "self"
+          }
         ]
       }
     ],
@@ -5080,7 +6306,10 @@
             "op": "triggeredAbility",
             "on": "damaged",
             "effects": [
-              { "op": "damage", "amount": 20 }
+              {
+                "op": "damage",
+                "amount": 20
+              }
             ]
           }
         ]
@@ -5099,20 +6328,28 @@
   {
     "schemaVersion": 1,
     "id": "cellarkeep",
-    "name": "Cellarkeep",
+    "name": "Nidoran♀",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 90,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Lock In",
-        "cost": ["hollow", "plain", "plain"],
+        "cost": [
+          "hollow",
+          "plain",
+          "plain"
+        ],
         "damage": 30,
         "text": "During your opponent's next turn, the Defending creature can't retreat.",
         "effects": [
-          { "op": "retreatLock" }
+          {
+            "op": "retreatLock"
+          }
         ]
       }
     ],
@@ -5130,20 +6367,28 @@
   {
     "schemaVersion": 1,
     "id": "umbrat",
-    "name": "Umbrat",
+    "name": "Maschiff",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 60,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Gnaw",
-        "cost": ["hollow"],
+        "cost": [
+          "hollow"
+        ],
         "damage": 30,
         "text": "This creature also does 20 damage to itself.",
         "effects": [
-          { "op": "damage", "amount": 20, "target": "self" }
+          {
+            "op": "damage",
+            "amount": 20,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -5161,25 +6406,35 @@
   {
     "schemaVersion": 1,
     "id": "lanternjaw",
-    "name": "Lanternjaw",
+    "name": "Cynthia's Spiritomb",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Lure",
-        "cost": ["hollow"],
+        "cost": [
+          "hollow"
+        ],
         "damage": 0,
         "text": "Switch out your opponent's Active creature to the Bench. (Your opponent chooses the new Active creature.)",
         "effects": [
-          { "op": "gust", "chooser": "opponent" }
+          {
+            "op": "gust",
+            "chooser": "opponent"
+          }
         ]
       },
       {
         "name": "Snap",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
@@ -5199,20 +6454,28 @@
   {
     "schemaVersion": 1,
     "id": "snufferfly",
-    "name": "Snufferfly",
+    "name": "Yveltal",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Put Out",
-        "cost": ["hollow", "plain"],
+        "cost": [
+          "hollow",
+          "plain"
+        ],
         "damage": 10,
         "text": "If your opponent's Active creature is Knocked Out this turn, take 1 more Prize card.",
         "effects": [
-          { "op": "prizeValue", "delta": 1 }
+          {
+            "op": "prizeValue",
+            "delta": 1
+          }
         ]
       }
     ],
@@ -5230,29 +6493,47 @@
   {
     "schemaVersion": 1,
     "id": "the-unlit-king",
-    "name": "The Unlit King",
+    "name": "Mega Malamar ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 140,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [
       {
         "name": "Tithe",
-        "cost": ["hollow", "hollow"],
+        "cost": [
+          "hollow",
+          "hollow"
+        ],
         "damage": 40,
         "text": "Discard an Energy from your opponent's Active creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 1, "target": "defender" }
+          {
+            "op": "discardEnergy",
+            "count": 1,
+            "target": "defender"
+          }
         ]
       },
       {
         "name": "No Dawn",
-        "cost": ["hollow", "hollow", "hollow", "plain"],
+        "cost": [
+          "hollow",
+          "hollow",
+          "hollow",
+          "plain"
+        ],
         "damage": 130,
         "text": "This creature also does 30 damage to itself.",
         "effects": [
-          { "op": "damage", "amount": 30, "target": "self" }
+          {
+            "op": "damage",
+            "amount": 30,
+            "target": "self"
+          }
         ]
       }
     ],
@@ -5272,12 +6553,14 @@
   {
     "schemaVersion": 1,
     "id": "belfry-energy",
-    "name": "Belfry Energy",
+    "name": "Magnetic Metal Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -5294,12 +6577,14 @@
   {
     "schemaVersion": 1,
     "id": "hollow-energy",
-    "name": "Hollow Energy",
+    "name": "Shadowy Darkness Energy",
     "kind": "energy",
     "stage": null,
     "evolvesFrom": null,
     "hp": null,
-    "types": ["hollow"],
+    "types": [
+      "hollow"
+    ],
     "attacks": [],
     "abilities": [],
     "retreat": 0,
@@ -5316,23 +6601,30 @@
   {
     "schemaVersion": 1,
     "id": "mapmink",
-    "name": "Mapmink",
+    "name": "Bombirdier",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 50,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Shortcut",
-        "cost": ["plain"],
+        "cost": [
+          "plain"
+        ],
         "damage": 0,
         "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
         "effects": [
           {
             "op": "searchDeck",
             "count": 2,
-            "filter": { "kind": "energy", "basicEnergy": true },
+            "filter": {
+              "kind": "energy",
+              "basicEnergy": true
+            },
             "to": "hand"
           }
         ]
@@ -5352,21 +6644,31 @@
   {
     "schemaVersion": 1,
     "id": "milemarkhor",
-    "name": "Milemarkhor",
+    "name": "Tauros",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 90,
-    "types": ["plain"],
+    "types": [
+      "plain"
+    ],
     "attacks": [
       {
         "name": "Keep Going",
-        "cost": ["plain", "plain", "plain"],
+        "cost": [
+          "plain",
+          "plain",
+          "plain"
+        ],
         "damage": 30,
         "damageText": "30+",
         "text": "This attack does 10 more damage for each damage counter on this creature.",
         "effects": [
-          { "op": "damagePerCounter", "amount": 10, "of": "self" }
+          {
+            "op": "damagePerCounter",
+            "amount": 10,
+            "of": "self"
+          }
         ]
       }
     ],
@@ -5384,7 +6686,7 @@
   {
     "schemaVersion": 1,
     "id": "smoke-pellet",
-    "name": "Smoke Pellet",
+    "name": "Pokémon Catcher",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5402,7 +6704,10 @@
       {
         "op": "coinFlip",
         "heads": [
-          { "op": "inflictStatus", "status": "confused" }
+          {
+            "op": "inflictStatus",
+            "status": "confused"
+          }
         ]
       }
     ],
@@ -5414,7 +6719,7 @@
   {
     "schemaVersion": 1,
     "id": "iron-rations",
-    "name": "Iron Rations",
+    "name": "Ultra Ball (ME02.5)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5424,11 +6729,20 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["Heal 20 damage from your Active creature. Draw a card."],
+    "rules": [
+      "Heal 20 damage from your Active creature. Draw a card."
+    ],
     "trainerType": "item",
     "effects": [
-      { "op": "heal", "amount": 20, "target": "active" },
-      { "op": "draw", "count": 1 }
+      {
+        "op": "heal",
+        "amount": 20,
+        "target": "active"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
     ],
     "rarity": "common",
     "setId": "last-bell",
@@ -5438,7 +6752,7 @@
   {
     "schemaVersion": 1,
     "id": "auctioneer-lorne",
-    "name": "Auctioneer Lorne",
+    "name": "Zinnia's Trust",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5453,8 +6767,14 @@
     ],
     "trainerType": "supporter",
     "effects": [
-      { "op": "gust", "chooser": "you" },
-      { "op": "draw", "count": 1 }
+      {
+        "op": "gust",
+        "chooser": "you"
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
     ],
     "rarity": "rare",
     "setId": "last-bell",
@@ -5464,7 +6784,7 @@
   {
     "schemaVersion": 1,
     "id": "evensong-tower",
-    "name": "Evensong Tower",
+    "name": "Dizzying Valley",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5474,14 +6794,19 @@
     "abilities": [],
     "retreat": 0,
     "prizeValue": 1,
-    "rules": ["All Belfry creatures get +20 HP."],
+    "rules": [
+      "All Belfry creatures get +20 HP."
+    ],
     "trainerType": "stadium",
     "effects": [
       {
         "op": "stadium",
         "type": "belfry",
         "modifiers": [
-          { "stat": "maxHp", "amount": 20 }
+          {
+            "stat": "maxHp",
+            "amount": 20
+          }
         ]
       }
     ],
@@ -5493,7 +6818,7 @@
   {
     "schemaVersion": 1,
     "id": "lights-out",
-    "name": "Lights Out",
+    "name": "Forest of Vitality (ME02.5)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5512,7 +6837,10 @@
         "op": "stadium",
         "type": "hollow",
         "modifiers": [
-          { "stat": "damageDealt", "amount": 10 }
+          {
+            "stat": "damageDealt",
+            "amount": 10
+          }
         ]
       }
     ],
@@ -5524,7 +6852,7 @@
   {
     "schemaVersion": 1,
     "id": "lead-boots",
-    "name": "Lead Boots",
+    "name": "Air Balloon",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5542,8 +6870,14 @@
       {
         "op": "tool",
         "modifiers": [
-          { "stat": "damageTaken", "amount": -10 },
-          { "stat": "retreatCost", "amount": 1 }
+          {
+            "stat": "damageTaken",
+            "amount": -10
+          },
+          {
+            "stat": "retreatCost",
+            "amount": 1
+          }
         ]
       }
     ],
@@ -5555,23 +6889,32 @@
   {
     "schemaVersion": 1,
     "id": "vitrifawn",
-    "name": "Vitrifawn",
+    "name": "Litleo (ME01)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 110,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "Clear Step",
-        "cost": ["kiln", "plain"],
+        "cost": [
+          "kiln",
+          "plain"
+        ],
         "damage": 30,
         "text": "",
         "effects": []
       },
       {
         "name": "Prism Kick",
-        "cost": ["kiln", "plain", "plain"],
+        "cost": [
+          "kiln",
+          "plain",
+          "plain"
+        ],
         "damage": 70,
         "text": "",
         "effects": []
@@ -5585,7 +6928,9 @@
     ],
     "trainerType": null,
     "effects": [
-      { "op": "tera_bench_immune" }
+      {
+        "op": "tera_bench_immune"
+      }
     ],
     "rarity": "holo",
     "setId": "first-firing",
@@ -5595,20 +6940,29 @@
   {
     "schemaVersion": 1,
     "id": "kilnarch-unbound",
-    "name": "Kilnarch Unbound",
+    "name": "Mega Charizard X ex",
     "kind": "pokemon",
     "stage": "stage2",
-    "evolvesFrom": "Glazehog",
+    "evolvesFrom": "Ninetales",
     "hp": 230,
-    "types": ["kiln"],
+    "types": [
+      "kiln"
+    ],
     "attacks": [
       {
         "name": "White Heat",
-        "cost": ["kiln", "kiln", "kiln"],
+        "cost": [
+          "kiln",
+          "kiln",
+          "kiln"
+        ],
         "damage": 190,
         "text": "Discard 2 Energy from this creature.",
         "effects": [
-          { "op": "discardEnergy", "count": 2 }
+          {
+            "op": "discardEnergy",
+            "count": 2
+          }
         ]
       }
     ],
@@ -5621,7 +6975,10 @@
     ],
     "trainerType": null,
     "effects": [
-      { "op": "mega_end_turn", "when": "evolve" }
+      {
+        "op": "mega_end_turn",
+        "when": "evolve"
+      }
     ],
     "rarity": "secret",
     "setId": "first-firing",
@@ -5631,7 +6988,7 @@
   {
     "schemaVersion": 1,
     "id": "rag-picker",
-    "name": "Rag Picker",
+    "name": "Poké Pad (ME03)",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5646,8 +7003,14 @@
     ],
     "trainerType": "item",
     "effects": [
-      { "op": "recycle_item", "count": 1 },
-      { "op": "draw", "count": 1 }
+      {
+        "op": "recycle_item",
+        "count": 1
+      },
+      {
+        "op": "draw",
+        "count": 1
+      }
     ],
     "rarity": "uncommon",
     "setId": "first-firing",
@@ -5657,25 +7020,37 @@
   {
     "schemaVersion": 1,
     "id": "thornwright",
-    "name": "Thornwright",
+    "name": "Genesect",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 90,
-    "types": ["orchard"],
+    "types": [
+      "orchard"
+    ],
     "attacks": [
       {
         "name": "Cut Back",
-        "cost": ["orchard", "plain"],
+        "cost": [
+          "orchard",
+          "plain"
+        ],
         "damage": 30,
         "text": "If your opponent's Active creature is an Evolution creature and is Knocked Out this turn, take 1 more Prize card.",
         "effects": [
-          { "op": "prize_take_extra", "count": 1 }
+          {
+            "op": "prize_take_extra",
+            "count": 1
+          }
         ]
       },
       {
         "name": "Hedge Wall",
-        "cost": ["orchard", "plain", "plain"],
+        "cost": [
+          "orchard",
+          "plain",
+          "plain"
+        ],
         "damage": 60,
         "text": "",
         "effects": []
@@ -5695,7 +7070,7 @@
   {
     "schemaVersion": 1,
     "id": "the-keystone",
-    "name": "The Keystone",
+    "name": "Thick Scale",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5710,11 +7085,16 @@
     ],
     "trainerType": "tool",
     "effects": [
-      { "op": "ace_spec" },
+      {
+        "op": "ace_spec"
+      },
       {
         "op": "tool",
         "modifiers": [
-          { "stat": "maxHp", "amount": 50 }
+          {
+            "stat": "maxHp",
+            "amount": 50
+          }
         ]
       }
     ],
@@ -5726,7 +7106,7 @@
   {
     "schemaVersion": 1,
     "id": "surveyors-mark",
-    "name": "Surveyors Mark",
+    "name": "Tremendous Bomb",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5741,7 +7121,11 @@
     ],
     "trainerType": "tool",
     "effects": [
-      { "op": "tool_damage_bonus", "amount": 30, "vs": "grand" }
+      {
+        "op": "tool_damage_bonus",
+        "amount": 30,
+        "vs": "grand"
+      }
     ],
     "rarity": "uncommon",
     "setId": "root-and-rubble",
@@ -5751,21 +7135,30 @@
   {
     "schemaVersion": 1,
     "id": "swarmstitch",
-    "name": "Swarmstitch",
+    "name": "Giratina",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 70,
-    "types": ["loom"],
+    "types": [
+      "loom"
+    ],
     "attacks": [
       {
         "name": "Many Hands",
-        "cost": ["loom", "plain"],
+        "cost": [
+          "loom",
+          "plain"
+        ],
         "damage": 10,
         "damageText": "10+",
         "text": "This attack does 20 more damage for each of your Benched creatures.",
         "effects": [
-          { "op": "damage_per_bench", "amount": 20, "of": "self" }
+          {
+            "op": "damage_per_bench",
+            "amount": 20,
+            "of": "self"
+          }
         ]
       }
     ],
@@ -5783,21 +7176,29 @@
   {
     "schemaVersion": 1,
     "id": "jackpotamus",
-    "name": "Jackpotamus",
+    "name": "Helioptile",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 120,
-    "types": ["dynamo"],
+    "types": [
+      "dynamo"
+    ],
     "attacks": [
       {
         "name": "Let It Ride",
-        "cost": ["dynamo", "plain"],
+        "cost": [
+          "dynamo",
+          "plain"
+        ],
         "damage": 0,
         "damageText": "30x",
         "text": "Flip a coin until you get tails. This attack does 30 damage for each heads.",
         "effects": [
-          { "op": "coin_multi", "amount": 30 }
+          {
+            "op": "coin_multi",
+            "amount": 30
+          }
         ]
       }
     ],
@@ -5815,7 +7216,7 @@
   {
     "schemaVersion": 1,
     "id": "master-fuse",
-    "name": "Master Fuse",
+    "name": "Antique Armor Fossil",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5830,7 +7231,9 @@
     ],
     "trainerType": "item",
     "effects": [
-      { "op": "ace_spec" },
+      {
+        "op": "ace_spec"
+      },
       {
         "op": "attachFromDiscard",
         "count": 3,
@@ -5846,7 +7249,7 @@
   {
     "schemaVersion": 1,
     "id": "last-call",
-    "name": "Last Call",
+    "name": "Gwynn",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5861,8 +7264,15 @@
     ],
     "trainerType": "supporter",
     "effects": [
-      { "op": "hand_reset", "draw": 4, "comebackPrizes": 1 },
-      { "op": "draw", "count": 2 }
+      {
+        "op": "hand_reset",
+        "draw": 4,
+        "comebackPrizes": 1
+      },
+      {
+        "op": "draw",
+        "count": 2
+      }
     ],
     "rarity": "rare",
     "setId": "last-bell",
@@ -5872,7 +7282,7 @@
   {
     "schemaVersion": 1,
     "id": "hush-order",
-    "name": "Hush Order",
+    "name": "Team Rocket's Factory",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -5887,7 +7297,10 @@
     ],
     "trainerType": "stadium",
     "effects": [
-      { "op": "stadium_damage_mod", "amount": -10 }
+      {
+        "op": "stadium_damage_mod",
+        "amount": -10
+      }
     ],
     "rarity": "uncommon",
     "setId": "last-bell",
@@ -5897,21 +7310,31 @@
   {
     "schemaVersion": 1,
     "id": "the-thirteenth-stroke",
-    "name": "The Thirteenth Stroke",
+    "name": "Meowth ex",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
     "hp": 160,
-    "types": ["belfry"],
+    "types": [
+      "belfry"
+    ],
     "attacks": [
       {
         "name": "One Too Many",
-        "cost": ["belfry", "belfry", "plain"],
+        "cost": [
+          "belfry",
+          "belfry",
+          "plain"
+        ],
         "damage": 40,
         "damageText": "40+",
         "text": "This attack does 20 more damage for each Benched creature (both yours and your opponent's).",
         "effects": [
-          { "op": "damage_per_bench", "amount": 20, "of": "both" }
+          {
+            "op": "damage_per_bench",
+            "amount": 20,
+            "of": "both"
+          }
         ]
       }
     ],
@@ -5924,7 +7347,9 @@
     ],
     "trainerType": null,
     "effects": [
-      { "op": "tera_bench_immune" }
+      {
+        "op": "tera_bench_immune"
+      }
     ],
     "rarity": "secret",
     "setId": "last-bell",

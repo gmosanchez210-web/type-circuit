@@ -93,6 +93,8 @@ z .... .... #### ..#. .#.. ####
 < ..# .#. #.. #.. .#. ..#
 _ .... .... .... .... .... ####
 # .#.#. ##### .#.#. .#.#. ##### .#.#.
+é ..#.. ..... .###. ##### #.... .#### ..... .....
+♀ .###. #...# #...# .###. ..#.. .###. ..#.. ..#..
 `, 8);
 
 /** 3x5 capitals for counters and labels. */
@@ -151,13 +153,17 @@ Z ### ..# .#. #.. ###
 = ... ### ... ### ...
 & .#. #.. .## #.# .##
 _ ... ... ... ... ###
+É ..#. ###. #... ##.. ###.
+♀ .#. #.# .#. ### .#.
 `, 5);
 
 export type FontName = 'body' | 'tiny';
 const FONTS = { body: { glyphs: BODY, h: 8, line: 9, space: 3 }, tiny: { glyphs: TINY, h: 5, line: 7, space: 2 } };
 
 const fold = (text: string, font: FontName) => {
-  const plain = text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/×/g, 'x');
+  // A character the font draws itself keeps its shape (é, ♀); everything else loses its accents.
+  const kept = [...text].map((ch) => (FONTS[font].glyphs[ch] ? ch : ch.normalize('NFD').replace(/\p{M}/gu, ''))).join('');
+  const plain = kept.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/×/g, 'x');
   return font === 'tiny' ? plain.toUpperCase() : plain;
 };
 const glyph = (font: FontName, ch: string) => FONTS[font].glyphs[ch] ?? FONTS[font].glyphs['?'];

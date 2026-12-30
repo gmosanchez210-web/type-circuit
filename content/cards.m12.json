@@ -2,7 +2,7 @@
   {
     "schemaVersion": 1,
     "id": "tollwick",
-    "name": "Tollwick",
+    "name": "Entei",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -42,7 +42,7 @@
   {
     "schemaVersion": 1,
     "id": "warm-cloth",
-    "name": "Warm Cloth",
+    "name": "Great Haul Net",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -70,7 +70,7 @@
   {
     "schemaVersion": 1,
     "id": "tatterwing",
-    "name": "Tatterwing",
+    "name": "Team Rocket's Mimikyu",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -108,7 +108,7 @@
   {
     "schemaVersion": 1,
     "id": "second-draught",
-    "name": "Second Draught",
+    "name": "Wondrous Patch",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,

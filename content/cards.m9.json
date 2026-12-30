@@ -2,7 +2,7 @@
   {
     "schemaVersion": 1,
     "id": "cinderlock",
-    "name": "Cinderlock",
+    "name": "Reshiram (ME02)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -40,7 +40,7 @@
   {
     "schemaVersion": 1,
     "id": "sootveil",
-    "name": "Sootveil",
+    "name": "Heatran",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,

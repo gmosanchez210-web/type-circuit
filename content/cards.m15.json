@@ -2,7 +2,7 @@
   {
     "schemaVersion": 1,
     "id": "cinderquill",
-    "name": "Cinderquill",
+    "name": "Ho-Oh",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -40,7 +40,7 @@
   {
     "schemaVersion": 1,
     "id": "harbormoth",
-    "name": "Harbormoth",
+    "name": "Mewtwo",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -78,7 +78,7 @@
   {
     "schemaVersion": 1,
     "id": "slypin",
-    "name": "Slypin",
+    "name": "Seviper",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -116,7 +116,7 @@
   {
     "schemaVersion": 1,
     "id": "tideferry",
-    "name": "Tideferry",
+    "name": "Volcanion (ME03)",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,

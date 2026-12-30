@@ -2,7 +2,7 @@
   {
     "schemaVersion": 1,
     "id": "stokewisp",
-    "name": "Stokewisp",
+    "name": "Salandit",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -40,7 +40,7 @@
   {
     "schemaVersion": 1,
     "id": "emberjack",
-    "name": "Emberjack",
+    "name": "Turtonator",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -90,7 +90,7 @@
   {
     "schemaVersion": 1,
     "id": "chokeflue",
-    "name": "Chokeflue",
+    "name": "Meloetta",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
@@ -128,7 +128,7 @@
   {
     "schemaVersion": 1,
     "id": "gutter-scrape",
-    "name": "Gutter Scrape",
+    "name": "Fighting Gong",
     "kind": "trainer",
     "stage": null,
     "evolvesFrom": null,
@@ -156,7 +156,7 @@
   {
     "schemaVersion": 1,
     "id": "slipfox",
-    "name": "Slipfox",
+    "name": "Charcadet",
     "kind": "pokemon",
     "stage": "basic",
     "evolvesFrom": null,
