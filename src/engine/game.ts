@@ -2,7 +2,7 @@
 import { SCHEMA_VERSION, CREATURE_KIND, type DeckEntry } from '../content/schema.ts';
 import { registry } from './effects/index.ts';
 import { newCreature, say, who } from './fx.ts';
-import { canPay, cardOf, find, inPlay, isAce, isBasic, other, playable, retreatCost, retreatLocked } from './queries.ts';
+import { attackLocked, canPay, cardOf, find, inPlay, isAce, isBasic, other, playable, retreatCost, retreatLocked } from './queries.ts';
 import { flip, shuffle } from './rng.ts';
 import { finish, run, settle, step, trigger } from './steps.ts';
 import type { Action, CardInst, Creature, Ctx, Frame, GameState, PlayerId, PlayerState, Result } from './types.ts';
@@ -181,6 +181,7 @@ export function whyNot(ctx: Ctx, s: GameState, a: Action): string | null {
       if (reviewed(card.id)) return reviewed(card.id);
       if (s.turn === 1 && !ctx.rules.firstTurnAttack) return "You can't attack on the first turn.";
       if (stuck) return `It is ${stuck}.`;
+      if (attackLocked(ctx, s, active, p, attack.name)) return `${attack.name} can't be used this turn.`;
       return canPay(ctx, active, attack.cost) ? null : 'Not enough Energy.';
     }
     case 'endTurn':

@@ -1,0 +1,136 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "tollwick",
+    "name": "Tollwick",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Toll Gate",
+        "cost": [
+          "kiln",
+          "plain"
+        ],
+        "damage": 60,
+        "damageText": "60+",
+        "text": "This attack does 30 more damage for each Prize card your opponent has taken.",
+        "effects": [
+          {
+            "op": "prize_damage",
+            "amount": 30
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "180",
+    "artKey": "art:card:tollwick"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "warm-cloth",
+    "name": "Warm Cloth",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Heal 20 damage from each of your creatures."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "heal_each",
+        "amount": 20
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "181",
+    "artKey": "art:card:warm-cloth"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tatterwing",
+    "name": "Tatterwing",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": [
+      "loom"
+    ],
+    "attacks": [
+      {
+        "name": "Rope Pull",
+        "cost": [
+          "loom"
+        ],
+        "damage": 40,
+        "text": "Discard all Tools from your opponent's Active creature.",
+        "effects": [
+          {
+            "op": "discard_tools",
+            "target": "foeActive"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "182",
+    "artKey": "art:card:tatterwing"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "second-draught",
+    "name": "Second Draught",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Put an Energy card from your discard pile into your hand."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "energy_grab",
+        "count": 1
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "183",
+    "artKey": "art:card:second-draught"
+  }
+]

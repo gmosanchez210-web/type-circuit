@@ -1,0 +1,193 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "stokewisp",
+    "name": "Stokewisp",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Brew Up",
+        "cost": [
+          "kiln"
+        ],
+        "damage": 10,
+        "text": "Draw until you have 6 cards in your hand.",
+        "effects": [
+          {
+            "op": "draw_until",
+            "hand": 6
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "175",
+    "artKey": "art:card:stokewisp"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "emberjack",
+    "name": "Emberjack",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Quick Jab",
+        "cost": [
+          "kiln"
+        ],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Follow Through",
+        "cost": [
+          "kiln",
+          "plain"
+        ],
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If the Defending creature already has damage on it, this attack does 40 more damage.",
+        "effects": [
+          {
+            "op": "damage_if",
+            "amount": 40,
+            "when": "defenderHurt"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "176",
+    "artKey": "art:card:emberjack"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "chokeflue",
+    "name": "Chokeflue",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": [
+      "loom"
+    ],
+    "attacks": [
+      {
+        "name": "Smother Valve",
+        "cost": [
+          "loom"
+        ],
+        "damage": 30,
+        "text": "During your opponent's next turn, attacks used by the Defending creature do 20 less damage.",
+        "effects": [
+          {
+            "op": "damage_reduce_next",
+            "amount": 20
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "177",
+    "artKey": "art:card:chokeflue"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "gutter-scrape",
+    "name": "Gutter Scrape",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Discard the top 4 cards of your opponent's deck."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "mill",
+        "count": 4
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "178",
+    "artKey": "art:card:gutter-scrape"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "slipfox",
+    "name": "Slipfox",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Slink Away",
+        "cost": [
+          "kiln"
+        ],
+        "damage": 0,
+        "text": "Put this creature and all attached cards into your hand.",
+        "effects": [
+          {
+            "op": "return_self"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "common",
+    "setId": "last-bell",
+    "number": "179",
+    "artKey": "art:card:slipfox"
+  }
+]

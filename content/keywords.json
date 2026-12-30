@@ -3,156 +3,328 @@
     "id": "stoke",
     "name": "Stoke",
     "text": "Hits harder for each Energy attached.",
-    "ops": ["damagePerEnergy"]
+    "ops": [
+      "damagePerEnergy"
+    ]
   },
   {
     "id": "grudge",
     "name": "Grudge",
     "text": "Hits harder for each damage counter in play on a creature.",
-    "ops": ["damagePerCounter"]
+    "ops": [
+      "damagePerCounter"
+    ]
   },
   {
     "id": "crowd",
     "name": "Crowd",
     "text": "Hits harder for each Benched creature.",
-    "ops": ["damage_per_bench"]
+    "ops": [
+      "damage_per_bench"
+    ]
   },
   {
     "id": "gamble",
     "name": "Gamble",
     "text": "The result depends on coin flips.",
-    "ops": ["coinFlip", "flipUntilTails", "coin_multi"]
+    "ops": [
+      "coinFlip",
+      "flipUntilTails",
+      "coin_multi"
+    ]
   },
   {
     "id": "whiff",
     "name": "Whiff",
     "text": "The attack can fail completely.",
-    "ops": ["failAttack"]
+    "ops": [
+      "failAttack"
+    ]
   },
   {
     "id": "vent",
     "name": "Vent",
     "text": "Discards attached Energy.",
-    "ops": ["discardEnergy"]
+    "ops": [
+      "discardEnergy"
+    ]
   },
   {
     "id": "mend",
     "name": "Mend",
     "text": "Removes damage or Special Conditions.",
-    "ops": ["heal", "cureStatuses"]
+    "ops": [
+      "heal",
+      "cureStatuses"
+    ]
   },
   {
     "id": "scout",
     "name": "Scout",
     "text": "Draws cards or searches the deck.",
-    "ops": ["draw", "searchDeck"]
+    "ops": [
+      "draw",
+      "searchDeck"
+    ]
   },
   {
     "id": "salvage",
     "name": "Salvage",
     "text": "Attaches Energy from the discard pile.",
-    "ops": ["attachFromDiscard"]
+    "ops": [
+      "attachFromDiscard"
+    ]
   },
   {
     "id": "skip-shot",
     "name": "Skip Shot",
     "text": "Damages the Bench.",
-    "ops": ["benchSnipe"]
+    "ops": [
+      "benchSnipe"
+    ]
   },
   {
     "id": "afflict",
     "name": "Afflict",
     "text": "Causes a Special Condition.",
-    "ops": ["inflictStatus"]
+    "ops": [
+      "inflictStatus"
+    ]
   },
   {
     "id": "anchor",
     "name": "Anchor",
     "text": "Stops the other side from retreating.",
-    "ops": ["retreatLock"]
+    "ops": [
+      "retreatLock"
+    ]
   },
   {
     "id": "bounty",
     "name": "Bounty",
     "text": "Changes how many Prize cards a Knock Out is worth.",
-    "ops": ["prizeValue", "prize_take_extra"]
+    "ops": [
+      "prizeValue",
+      "prize_take_extra"
+    ]
   },
   {
     "id": "brace",
     "name": "Brace",
     "text": "Takes less damage next turn.",
-    "ops": ["shield"]
+    "ops": [
+      "shield"
+    ]
   },
   {
     "id": "sidestep",
     "name": "Sidestep",
     "text": "Switches with a Benched creature.",
-    "ops": ["switchSelf"]
+    "ops": [
+      "switchSelf"
+    ]
   },
   {
     "id": "summons",
     "name": "Summons",
     "text": "Forces a new opposing Active creature.",
-    "ops": ["gust"]
+    "ops": [
+      "gust"
+    ]
   },
   {
     "id": "aura",
     "name": "Aura",
     "text": "Works the whole time it is in play.",
-    "ops": ["passiveAbility", "noWeakness"]
+    "ops": [
+      "passiveAbility",
+      "noWeakness"
+    ]
   },
   {
     "id": "reflex",
     "name": "Reflex",
     "text": "Triggers by itself when something happens.",
-    "ops": ["triggeredAbility"]
+    "ops": [
+      "triggeredAbility"
+    ]
   },
   {
     "id": "routine",
     "name": "Routine",
     "text": "Can be used once each turn.",
-    "ops": ["oncePerTurnAbility"]
+    "ops": [
+      "oncePerTurnAbility"
+    ]
   },
   {
     "id": "grounds",
     "name": "Grounds",
     "text": "A stadium. Changes the rules for both sides.",
-    "ops": ["stadium", "stadium_damage_mod"]
+    "ops": [
+      "stadium",
+      "stadium_damage_mod"
+    ]
   },
   {
     "id": "kit",
     "name": "Kit",
     "text": "A tool. Stays on the creature holding it.",
-    "ops": ["tool", "tool_damage_bonus"]
+    "ops": [
+      "tool",
+      "tool_damage_bonus"
+    ]
   },
   {
     "id": "solo",
     "name": "Solo",
     "text": "Only one Solo card fits in a deck.",
-    "ops": ["ace_spec"]
+    "ops": [
+      "ace_spec"
+    ]
   },
   {
     "id": "glazed",
     "name": "Glazed",
     "text": "Safe from attacks while on the Bench.",
-    "ops": ["tera_bench_immune"]
+    "ops": [
+      "tera_bench_immune"
+    ]
   },
   {
     "id": "unbound",
     "name": "Unbound",
     "text": "Huge, but evolving into it ends your turn.",
-    "ops": ["mega_end_turn"]
+    "ops": [
+      "mega_end_turn"
+    ]
   },
   {
     "id": "rally",
     "name": "Rally",
     "text": "A comeback card for when the opponent is about to win.",
-    "ops": ["hand_reset"]
+    "ops": [
+      "hand_reset"
+    ]
   },
   {
     "id": "recycle",
     "name": "Recycle",
     "text": "Puts a used item back in the deck.",
-    "ops": ["recycle_item"]
+    "ops": [
+      "recycle_item"
+    ]
+  },
+  {
+    "id": "seal-lock",
+    "name": "Seal Lock",
+    "text": "Shuts off one attack for a turn.",
+    "ops": [
+      "attack_lock"
+    ]
+  },
+  {
+    "id": "flue-shot",
+    "name": "Flue Shot",
+    "text": "Damage ignores Weakness, Resistance and defender effects.",
+    "ops": [
+      "pierce"
+    ]
+  },
+  {
+    "id": "top-up",
+    "name": "Top Up",
+    "text": "Draws back up to a fixed hand size.",
+    "ops": [
+      "draw_until"
+    ]
+  },
+  {
+    "id": "payoff",
+    "name": "Payoff",
+    "text": "Extra damage when the board is in the right shape.",
+    "ops": [
+      "damage_if"
+    ]
+  },
+  {
+    "id": "dampen",
+    "name": "Dampen",
+    "text": "The defender hits softer next turn.",
+    "ops": [
+      "damage_reduce_next"
+    ]
+  },
+  {
+    "id": "bury",
+    "name": "Bury",
+    "text": "Mills cards off the top of a deck.",
+    "ops": [
+      "mill"
+    ]
+  },
+  {
+    "id": "slink-back",
+    "name": "Slink Back",
+    "text": "Returns the attacker and its attachments to the hand.",
+    "ops": [
+      "return_self"
+    ]
+  },
+  {
+    "id": "tolls",
+    "name": "Tolls",
+    "text": "Damage grows with the Prize cards the other side has taken.",
+    "ops": [
+      "prize_damage"
+    ]
+  },
+  {
+    "id": "mend-all",
+    "name": "Mend All",
+    "text": "Heals every damaged creature you have.",
+    "ops": [
+      "heal_each"
+    ]
+  },
+  {
+    "id": "strip",
+    "name": "Strip",
+    "text": "Throws Tools away.",
+    "ops": [
+      "discard_tools"
+    ]
+  },
+  {
+    "id": "retrieve",
+    "name": "Retrieve",
+    "text": "Takes Energy back out of the discard pile.",
+    "ops": [
+      "energy_grab"
+    ]
+  },
+  {
+    "id": "shower",
+    "name": "Shower",
+    "text": "Hits every creature on the opposing Bench.",
+    "ops": [
+      "bench_all"
+    ]
+  },
+  {
+    "id": "clear-weather",
+    "name": "Clear Weather",
+    "text": "Discards the Stadium in play.",
+    "ops": [
+      "discard_stadium"
+    ]
+  },
+  {
+    "id": "reshuffle",
+    "name": "Reshuffle",
+    "text": "The opponent shuffles their hand back into their deck.",
+    "ops": [
+      "foe_reset"
+    ]
   }
 ]

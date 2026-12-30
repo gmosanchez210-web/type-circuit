@@ -1,0 +1,96 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "ashfall",
+    "name": "Ashfall",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Cinder Curtain",
+        "cost": [
+          "kiln",
+          "kiln"
+        ],
+        "damage": 0,
+        "text": "This attack does 30 damage to each of your opponent's Benched creatures.",
+        "effects": [
+          {
+            "op": "bench_all",
+            "amount": 30
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "184",
+    "artKey": "art:card:ashfall"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "grounds-sweep",
+    "name": "Grounds Sweep",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Discard a Stadium in play."
+    ],
+    "trainerType": "item",
+    "effects": [
+      {
+        "op": "discard_stadium"
+      }
+    ],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "185",
+    "artKey": "art:card:grounds-sweep"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cold-audit",
+    "name": "Cold Audit",
+    "kind": "trainer",
+    "stage": null,
+    "evolvesFrom": null,
+    "hp": null,
+    "types": [],
+    "attacks": [],
+    "abilities": [],
+    "retreat": 0,
+    "prizeValue": 1,
+    "rules": [
+      "Your opponent shuffles their hand into their deck and draws 4 cards."
+    ],
+    "trainerType": "supporter",
+    "effects": [
+      {
+        "op": "foe_reset",
+        "draw": 4
+      }
+    ],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "186",
+    "artKey": "art:card:cold-audit"
+  }
+]

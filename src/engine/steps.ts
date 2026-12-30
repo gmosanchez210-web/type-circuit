@@ -125,7 +125,7 @@ function runStep(ctx: Ctx, s: GameState, f: Step) {
       const atk = s.attack && find(s, s.attack.uid);
       const def = s.players[other(f.player)].active;
       if (!atk || !def) return;
-      const r = attackDamage(ctx, s, s.attack!.damage, atk, { c: def, p: other(f.player) });
+      const r = attackDamage(ctx, s, s.attack!.damage, atk, { c: def, p: other(f.player) }, !!s.attack!.pierce);
       if (s.attack!.damage <= 0) return;
       def.damage += r.damage;
       const notes = [r.weak && 'weakness', r.resisted && 'resistance'].filter(Boolean).join(', ');

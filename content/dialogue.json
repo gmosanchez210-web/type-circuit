@@ -7,7 +7,9 @@
       "People bring me decks the way they bring me clay. Lumpy. Full of air.",
       "I put them in the fire and we both find out what they are."
     ],
-    "challenge": ["So. Shall we see if yours holds?"],
+    "challenge": [
+      "So. Shall we see if yours holds?"
+    ],
     "win": [
       "Huh. Not a single crack.",
       "Take the Ember Seal. You earned it the slow way.",
@@ -17,7 +19,9 @@
       "There it goes. Hear that? That was air in the clay.",
       "Sweep up, rebuild, come back. The fire is always on."
     ],
-    "rematch": ["Back again? Good. A second firing is where the color comes out."],
+    "rematch": [
+      "Back again? Good. A second firing is where the color comes out."
+    ],
     "rival": {
       "before": [
         "Oh, are you doing the circuit too? I already beat Marl. Took me eight minutes.",
@@ -37,7 +41,9 @@
       "I open one gate at a time. Everyone wants all of them at once.",
       "Patience is not waiting. It is choosing when."
     ],
-    "challenge": ["Set your cards down. Let us see what you rush."],
+    "challenge": [
+      "Set your cards down. Let us see what you rush."
+    ],
     "win": [
       "You waited for it. I saw you wait for it.",
       "The Sluice Seal is yours. Follow the road east to the Old Rows."
@@ -46,7 +52,9 @@
       "You spent everything on the first wave.",
       "The water will still be here tomorrow. So will I."
     ],
-    "rematch": ["Again? Then pick your moment better this time."],
+    "rematch": [
+      "Again? Then pick your moment better this time."
+    ],
     "rival": {
       "before": [
         "She made me wait an HOUR before she would play. An hour!",
@@ -66,7 +74,9 @@
       "That other one came through with a deck like cut flowers. Lovely. No roots.",
       "Things that last take a season. Sometimes two."
     ],
-    "challenge": ["Go on, then. Show me what you planted."],
+    "challenge": [
+      "Go on, then. Show me what you planted."
+    ],
     "win": [
       "Well, look at that. It took.",
       "Here is the Graft Seal. A graft is two things deciding to be one.",
@@ -76,7 +86,9 @@
       "Too soon, that is all. Nothing is wrong with the seed.",
       "Have a sit. Have a plum. Then dig it over and start again."
     ],
-    "rematch": ["Back for another season? The rows have grown in since."],
+    "rematch": [
+      "Back for another season? The rows have grown in since."
+    ],
     "rival": {
       "before": [
         "Before you say anything, I lost ONCE. The shuffle was bad.",
@@ -84,7 +96,8 @@
       ],
       "after": [
         "She let me try again and I won. Barely. I had to change three cards.",
-        "It felt strange, picking them myself. Do not tell anyone."
+        "It felt strange, picking them myself. Do not tell anyone.",
+        "Seal first. Then try the deck I left in this hall - I built it myself. Mostly."
       ]
     }
   },
@@ -96,7 +109,9 @@
       "You are standing where the good stone was. We took it out by hand.",
       "Heavy is not strong. Heavy and level is strong."
     ],
-    "challenge": ["Put it down. We will see if it stands."],
+    "challenge": [
+      "Put it down. We will see if it stands."
+    ],
     "win": [
       "It stood.",
       "Plumb Seal. Means straight up and down. Do not lose it, I only make the one a year."
@@ -105,7 +120,9 @@
       "Fell to the left. They always fall the way they lean.",
       "Find out which way you lean."
     ],
-    "rematch": ["Again. Good. Stone does not mind being asked twice."],
+    "rematch": [
+      "Again. Good. Stone does not mind being asked twice."
+    ],
     "rival": {
       "before": [
         "Do not bother. He just stands there. Nothing gets through.",
@@ -126,7 +143,9 @@
       "Half my cards are a coin flip. People call that luck. I call it a measured risk.",
       "The kid in the corner keeps playing it safe and then snapping. Bad wiring."
     ],
-    "challenge": ["Hands dry? Great. Throw the switch!"],
+    "challenge": [
+      "Hands dry? Great. Throw the switch!"
+    ],
     "win": [
       "Ha! You blew every fuse I have!",
       "Live Seal, all yours. It is only a little bit warm.",
@@ -146,7 +165,8 @@
       ],
       "after": [
         "I watched that one. You took the flip when you had to and not before.",
-        "I do not know when I stopped thinking it was fun."
+        "I do not know when I stopped thinking it was fun.",
+        "Beat his gate and I will show you the deck I soldered together. It is in here."
       ]
     }
   },
@@ -158,7 +178,9 @@
       "Anyone can admire the front of a cloth. I read the back. That is where the knots are.",
       "Your friend had no knots at all. That worried me more."
     ],
-    "challenge": ["May I see your work?"],
+    "challenge": [
+      "May I see your work?"
+    ],
     "win": [
       "Untidy, honest, and it holds. I would not change a stitch.",
       "The Woven Seal. Wear it on the inside."
@@ -167,7 +189,9 @@
       "One loose thread, and you pulled it.",
       "No matter. We unpick, and we go again."
     ],
-    "rematch": ["You have mended something since last time. Show me."],
+    "rematch": [
+      "You have mended something since last time. Show me."
+    ],
     "rival": {
       "before": [
         "She turned my deck over and looked at the BACK of it.",
@@ -187,7 +211,9 @@
       "Nine bells in this tower. I have rung eight. The ninth is for whoever reaches the end.",
       "Two of you, this year. I had better oil the rope."
     ],
-    "challenge": ["Listen closely, now. It all happens on the hour."],
+    "challenge": [
+      "Listen closely, now. It all happens on the hour."
+    ],
     "win": [
       "There. Did you hear it? That was you.",
       "Take the Struck Seal. Only one door left, and she does not keep a lamp lit."
@@ -196,7 +222,9 @@
       "Late. Only by a moment, but late.",
       "The bell comes round again. It always does."
     ],
-    "rematch": ["Ah, the punctual one. I have been practicing."],
+    "rematch": [
+      "Ah, the punctual one. I have been practicing."
+    ],
     "rival": {
       "before": [
         "He naps between turns. It is a trick. Keep your bench full, he hits everything at once.",
@@ -217,7 +245,9 @@
       "I keep it dark so people stop looking at me and look at their cards.",
       "Juno played me a deck nobody else on this earth would build. I have never been so proud to win."
     ],
-    "challenge": ["You came the whole way round. Show me what you carried."],
+    "challenge": [
+      "You came the whole way round. Show me what you carried."
+    ],
     "win": [
       "Oh, well played. Well played.",
       "The Unlit Seal. It has no light of its own. You bring that part.",
@@ -227,7 +257,9 @@
       "Not yet. That is not the same as no.",
       "I said it badly to someone once. So let me say it well: come back."
     ],
-    "rematch": ["The step is still there. So am I. Sit down."],
+    "rematch": [
+      "The step is still there. So am I. Sit down."
+    ],
     "rival": {
       "before": [
         "I lost. Three times. Then we had tea.",
@@ -237,7 +269,8 @@
       "after": [
         "Eight! You actually did it!",
         "Hear that? That is the ninth bell. He is ringing it for you.",
-        "So. My deck, your deck, no seals. Best of forever?"
+        "So. My deck, your deck, no seals. Best of forever?",
+        "It is waiting under her decks, behind the star. My deck. Your deck. No seals."
       ]
     }
   }

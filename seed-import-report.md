@@ -2,8 +2,8 @@
 
 Every seed card, printed in the importer's input format, imported, and compared with its real effects. Regenerate with `npm run audit:seed`.
 
-- Cards: 172. Fully mapped: 135. At least one manual text: 37
-- Texts with effects: 189. Mapped: 152. Manual: 37. Wrong: 0
+- Cards: 186. Fully mapped: 149. At least one manual text: 37
+- Texts with effects: 203. Mapped: 166. Manual: 37. Wrong: 0
 
 These cards all play correctly in the game. "Manual" means the importer would not recognise the same wording on a real card.
 
@@ -38,6 +38,20 @@ These cards all play correctly in the game. "Manual" means the importer would no
 | Sidestep | `switchSelf` | 8 | 0 | Maps |
 | Summons | `gust` | 9 | 0 | Maps |
 | Glazed | `tera_bench_immune` | 2 | 0 | Maps |
+| Seal Lock | `attack_lock` | 1 | 0 | Maps |
+| Flue Shot | `pierce` | 1 | 0 | Maps |
+| Top Up | `draw_until` | 1 | 0 | Maps |
+| Payoff | `damage_if` | 1 | 0 | Maps |
+| Dampen | `damage_reduce_next` | 1 | 0 | Maps |
+| Bury | `mill` | 1 | 0 | Maps |
+| Slink Back | `return_self` | 1 | 0 | Maps |
+| Tolls | `prize_damage` | 1 | 0 | Maps |
+| Mend All | `heal_each` | 1 | 0 | Maps |
+| Strip | `discard_tools` | 1 | 0 | Maps |
+| Retrieve | `energy_grab` | 1 | 0 | Maps |
+| Shower | `bench_all` | 1 | 0 | Maps |
+| Clear Weather | `discard_stadium` | 1 | 0 | Maps |
+| Reshuffle | `foe_reset` | 1 | 0 | Maps |
 
 ## Every manual text
 

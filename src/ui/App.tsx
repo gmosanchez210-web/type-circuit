@@ -5,6 +5,7 @@ import { eco, game, gyms, overworld, shops } from './content.ts';
 import { DeckEditor } from './DeckEditor.tsx';
 import { DuelScreen } from './duel/DuelScreen.tsx';
 import { held, installKeyboard, press, type Key } from './input.ts';
+import { music, trackFor } from './music.ts';
 import { Text } from './kit.tsx';
 import { PackScreen } from './PackScreen.tsx';
 import { ShopScreen } from './shop/ShopScreen.tsx';
@@ -69,6 +70,8 @@ export function App() {
   const counter = useRef(0);
   const scale = useScale();
   useEffect(installKeyboard, []);
+  // One looping track for the whole app: the screen picks it, or silence.
+  useEffect(() => { music(trackFor(screen.name)); }, [screen.name]);
 
   const toast = useCallback<AppApi['toast']>((message, tone = 'info') => {
     const id = ++counter.current;

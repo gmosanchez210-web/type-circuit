@@ -26,11 +26,11 @@
         },
         "art": {
           "type": "string",
-          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
         },
         "sprite": {
           "type": "string",
-          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
         }
       },
       "required": [

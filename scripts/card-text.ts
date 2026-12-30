@@ -29,14 +29,23 @@ export function cardText(chart: TypeChart) {
       case 'benchImmune': return `${cap(who)} take${is} no damage from attacks on the Bench.`;
       case 'noWeakness': return `${cap(who)} ha${plural ? 've' : 's'} no Weakness.`;
       case 'retreatLock': return `${cap(who)} can't retreat.`;
+      case 'attackLock': return `${cap(who)} can't ${m.attack ? `use ${m.attack}` : 'use attacks'}.`;
       case 'prizeValue': return `${cap(who)} ${plural ? 'are' : 'is'} worth ${m.value ?? `${m.delta} more`} Prize cards.`;
     }
   }).join(' ');
 
   function one(e: E, where: Where, base: number): string {
     const more = base > 0 ? 'more ' : '';
+  const CONDITION: Record<string, string> = { defenderHurt: 'the Defending creature already has damage on it', selfHurt: 'this creature already has damage on it', defenderStatused: 'the Defending creature is affected by a Special Condition', defenderGrand: 'the Defending creature is worth 2 or more Prize cards', behindPrizes: 'you have fewer Prize cards remaining than your opponent' };
     const self = where === 'trainer' ? 'your Active creature' : 'this creature';
     switch (e.op) {
+      case 'prize_damage': return `This attack does ${e.amount} ${more}damage for each Prize card ${e.taken === 'self' ? 'you have' : 'your opponent has'} taken.`;
+      case 'heal_each': return `Heal ${e.amount} damage from each of your creatures.`;
+      case 'discard_tools': return `Discard all Tools from ${e.target === 'selfAll' ? 'each of your creatures' : e.target === 'foeAll' ? "each of your opponent's creatures" : FOE}.`;
+      case 'energy_grab': return `Put ${e.count === 1 ? 'an Energy card' : `${e.count} Energy cards`} from your discard pile into your hand.`;
+      case 'bench_all': return `This attack does ${e.amount} ${more}damage to each of your opponent's Benched creatures.`;
+      case 'discard_stadium': return 'Discard a Stadium in play.';
+      case 'foe_reset': return `Your opponent shuffles their hand into their deck and draws ${some(e.draw, 'a card', 'cards')}.`;
       case 'damage': return e.target === 'self' ? `This creature also does ${e.amount} damage to itself.`
         : where === 'attack' ? `This attack does ${e.amount} more damage.` : `Do ${e.amount} damage to ${FOE}.`;
       case 'damagePerEnergy': return `This attack does ${e.amount} ${more}damage for each ${name(e.type)}Energy attached to ${e.of === 'both' ? 'both Active creatures' : e.of === 'defender' ? FOE : 'this creature'}.`;
@@ -80,6 +89,15 @@ export function cardText(chart: TypeChart) {
       case 'prizeValue': return `If ${FOE} is Knocked Out this turn, take ${e.delta} more Prize card${e.delta === 1 ? '' : 's'}.`;
       case 'noWeakness': return where === 'ability' ? 'This creature has no Weakness.' : "During your opponent's next turn, this creature has no Weakness.";
       case 'retreatLock': return where === 'ability' ? `${cap(FOE)} can't retreat.` : "During your opponent's next turn, the Defending creature can't retreat.";
+      case 'attack_lock': return e.target === 'defender'
+        ? `During your opponent's next turn, the Defending creature can't ${e.attack ? `use ${e.attack}` : 'use attacks'}.`
+        : `During your next turn, this creature can't ${e.attack ? `use ${e.attack}` : 'use attacks'}.`;
+      case 'pierce': return `This attack's damage isn't affected by Weakness, Resistance, or any other effects on ${FOE}.`;
+      case 'draw_until': return `Draw until you have ${e.hand} cards in your hand.`;
+      case 'damage_if': return `If ${(CONDITION[e.when as string])}, this attack does ${e.amount} more damage.`;
+      case 'damage_reduce_next': return `During your opponent's next turn, attacks used by the Defending creature do ${e.amount} less damage.`;
+      case 'mill': return `Discard the top ${e.count} card${e.count === 1 ? '' : 's'} of ${e.who === 'self' ? 'your' : "your opponent's"} deck.`;
+      case 'return_self': return 'Put this creature and all attached cards into your hand.';
       case 'shield': return `During your opponent's next turn, ${self} takes ${e.amount} less damage from attacks (after applying Weakness and Resistance).`;
       case 'switchSelf': return `Switch ${where === 'trainer' ? 'your Active creature' : 'this creature'} with 1 of your Benched creatures.`;
       case 'gust': return e.chooser === 'you' ? "Switch in 1 of your opponent's Benched creatures to the Active Spot."

@@ -71,6 +71,10 @@ export const benchImmune = (ctx: Ctx, s: GameState, c: Creature, p: PlayerId) =>
 export const retreatLocked = (ctx: Ctx, s: GameState, c: Creature, p: PlayerId) =>
   has(modifiersFor(ctx, s, c, p), 'retreatLock');
 
+/** True when an attack name is given and matches only the locks on that attack, or any lock otherwise. */
+export const attackLocked = (ctx: Ctx, s: GameState, c: Creature, p: PlayerId, attack?: string) =>
+  modifiersFor(ctx, s, c, p).some((m) => m.stat === 'attackLock' && (!m.attack || !attack || m.attack === attack));
+
 /** Prizes the opponent takes for knocking this out. Always from card data plus modifiers. */
 export function prizeValue(ctx: Ctx, s: GameState, c: Creature, p: PlayerId): number {
   let v = cardOf(ctx, c).prizeValue;
@@ -91,7 +95,7 @@ export function resistanceOf(ctx: Ctx, card: Card) {
 }
 
 export function attackDamage(
-  ctx: Ctx, s: GameState, base: number, atk: { c: Creature; p: PlayerId }, def: { c: Creature; p: PlayerId },
+  ctx: Ctx, s: GameState, base: number, atk: { c: Creature; p: PlayerId }, def: { c: Creature; p: PlayerId }, pierce = false,
 ): { damage: number; weak: boolean; resisted: boolean } {
   if (base <= 0) return { damage: 0, weak: false, resisted: false };
   const types = cardOf(ctx, atk.c).types;
@@ -100,6 +104,8 @@ export function attackDamage(
   const grand = target.prizeValue > 1;
   const atkMods = modifiersFor(ctx, s, atk.c, atk.p).filter((m) => m.stat !== 'damageDealt' || !m.vs || grand);
   let damage = Math.max(0, base + sum(atkMods, 'damageDealt'));
+  // Piercing damage ignores Weakness, Resistance and every modifier on the defender.
+  if (pierce) return { damage, weak: false, resisted: false };
   const w = weaknessOf(ctx, target);
   const r = resistanceOf(ctx, target);
   const weak = !!w && types.includes(w.type) && !has(defMods, 'noWeakness');

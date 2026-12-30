@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../app-context.tsx';
 import { art, dialogue, game, gyms } from '../content.ts';
+import { sfx } from '../sfx.ts';
 import { Dialogue } from './Dialogue.tsx';
 import { TileMap, type Place } from './TileMap.tsx';
 
@@ -17,6 +18,8 @@ export function GymScreen({ gymId, result }: { gymId: string; result?: 'first-wi
   const { rows, spawn, leader, exit } = gym.interior;
   const rival = { x: leader.x - 2, y: leader.y + 1 };
   const won = save.badges.includes(gymId);
+  // A fresh seal gets its fanfare as soon as the hall comes back into view.
+  useEffect(() => { if (result === 'first-win') sfx('seal'); }, [result]);
   // Still in the hall right after your first win; gone when you next come back.
   const [rivalHere] = useState(!won || result === 'first-win');
   const [start] = useState<Place>(() => (result ? { x: leader.x, y: leader.y + 1, facing: 'up' } : { ...spawn, facing: 'up' }));

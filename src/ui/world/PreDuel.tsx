@@ -32,6 +32,8 @@ export function PreDuel({ gymId }: { gymId: string }) {
   const sealed = save.badges.includes(gymId);
   const [deckId, setDeckId] = useState(gym.decks[Math.min(3, beaten + 1) - 1]);
   const deck = leaderDecks.find((d) => d.id === deckId)!;
+  /** Rival decks carry her prefix, so the versus card shows her face instead of the hall's leader. */
+  const foe = deckId.startsWith('juno-') ? { art: game.rival.art, name: game.rival.name, title: 'Rival' } : gym.leader;
   const difficulty = scaledDifficulty(deck.difficulty, save.badges.length, game.bossScaling);
   const pay = eco.rewardFor(true, difficulty, { firstClear: !save.cleared.includes(deckId), streak: save.streak });
   const mine = activeDeck(save);
@@ -67,9 +69,9 @@ export function PreDuel({ gymId }: { gymId: string }) {
         <Text font="tiny" color={problems.length ? '#a32b1c' : undefined}>{`${mine.name}: ${cards.length} of ${game.rules.deckSize}`}</Text>
       </div>
       <div className="corner foe">
-        <div className="face"><img src={art(gym.leader.art)} width={48} height={48} alt="" /></div>
-        <Text>{gym.leader.name}</Text>
-        <Text font="tiny">{gym.leader.title}</Text>
+        <div className="face"><img src={art(foe.art)} width={48} height={48} alt="" /></div>
+        <Text>{foe.name}</Text>
+        <Text font="tiny">{foe.title}</Text>
         <Text font="tiny">{`Deck: ${deck.name}`}</Text>
       </div>
       <div className="vs"><Text>VS</Text></div>

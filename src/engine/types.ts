@@ -11,6 +11,7 @@ export type Modifier =
   | { stat: 'damageDealt'; amount: number; vs?: 'grand' }
   | { stat: 'damageTaken' | 'maxHp' | 'retreatCost'; amount: number }
   | { stat: 'noWeakness' | 'retreatLock' | 'benchImmune' }
+  | { stat: 'attackLock'; attack?: string }
   | { stat: 'prizeValue'; value?: number; delta?: number };
 
 /** Continuous effect and who it applies to, relative to the card that grants it. */
@@ -92,7 +93,7 @@ export interface GameState {
   phase: 'setup' | 'main' | 'over';
   players: [PlayerState, PlayerState];
   stadium: { inst: CardInst; owner: PlayerId } | null;
-  attack: { uid: number; damage: number } | null;
+  attack: { uid: number; damage: number; pierce?: boolean } | null;
   queue: Frame[];
   prompt: Prompt | null;
   winner: PlayerId | 'draw' | null;

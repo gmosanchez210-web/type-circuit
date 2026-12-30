@@ -9,6 +9,8 @@
 .wrap-label { position: absolute; left: 6px; right: 6px; top: 42px; padding: 6px 2px 5px; background: var(--paper); box-shadow: 0 0 0 1px var(--ink); display: flex; flex-direction: column; align-items: center; gap: 4px; transition: opacity 120ms; }
 .wrapper.torn { pointer-events: none; }
 .wrapper.torn i { transform: translate(40px, -90px) rotate(24deg); opacity: 0; } .wrapper.torn b { transform: translateY(140px); } .wrapper.torn .wrap-label { opacity: 0; }
+.wrap-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; box-shadow: inset 0 0 0 1px var(--ink); transition: transform 420ms cubic-bezier(.5, 0, .8, .4), opacity 420ms steps(4); }
+.wrapper.torn .wrap-art { transform: translateY(140px); opacity: 0; }
 
 .slotcol { position: absolute; top: 25px; width: 44px; animation: deal 320ms cubic-bezier(.2, .8, .3, 1) both; }
 @keyframes deal { from { transform: translateY(130px); } }

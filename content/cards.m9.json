@@ -1,0 +1,88 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "cinderlock",
+    "name": "Cinderlock",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Flue Lance",
+        "cost": [
+          "kiln",
+          "plain"
+        ],
+        "damage": 50,
+        "text": "This attack's damage isn't affected by Weakness, Resistance, or any other effects on your opponent's Active creature.",
+        "effects": [
+          {
+            "op": "pierce"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "173",
+    "artKey": "art:card:cinderlock"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "sootveil",
+    "name": "Sootveil",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Smother",
+        "cost": [
+          "kiln"
+        ],
+        "damage": 20,
+        "text": "",
+        "effects": []
+      },
+      {
+        "name": "Gutter Seal",
+        "cost": [
+          "kiln",
+          "kiln"
+        ],
+        "damage": 60,
+        "text": "During your next turn, this creature can't use Smother.",
+        "effects": [
+          {
+            "op": "attack_lock",
+            "attack": "Smother"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "174",
+    "artKey": "art:card:sootveil"
+  }
+]

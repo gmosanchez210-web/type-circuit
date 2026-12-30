@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProper
 import type { Card } from '../../content/schema.ts';
 import type { HitRarity } from '../../economy/index.ts';
 import { useApp, type Screen, type ShopTab } from '../app-context.tsx';
+import { sfx } from '../sfx.ts';
 import { art, cards, ctx, eco, sets, shops } from '../content.ts';
 import { focusFirst, moveFocus } from '../duel/nav.ts';
 import { clip } from '../font.ts';
@@ -51,6 +52,7 @@ export function ShopScreen({ shopId, tab: first = 'packs', focus, next }: { shop
     update((s) => { out = run(s); return out.ok ? { ...s, ...out.state } : s; }, true);
     const done = out as Trade<T> | null;
     if (!done?.ok) { if (done) toast(done.reason); return null; }
+    sfx('coins');
     setLine((n) => (n + 1) % shop.barks.length);
     return done;
   }, [update, toast, shop]);

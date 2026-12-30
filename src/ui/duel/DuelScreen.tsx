@@ -12,6 +12,7 @@ import { useKeys } from '../input.ts';
 import { Button, CardDetail, Cost, INK, Menu, MiniCard, Panel, PAPER, Text } from '../kit.tsx';
 import type { Reward } from '../../economy/index.ts';
 import { activeDeck, expand } from '../save.ts';
+import { sfx } from '../sfx.ts';
 import './duel.css';
 import { momentOf, slotOf, type Moment } from './layout.ts';
 import { focusFirst, moveFocus } from './nav.ts';
@@ -75,6 +76,18 @@ function Duel({ gymId, deckId, initial, replay }: { gymId: string; deckId: strin
   const asked = s.prompt?.player === 0;
   const myTurn = !over && s.phase === 'main' && actor(s) === 0 && !s.prompt;
   const legal = useMemo(() => (myTurn ? legalActions(ctx, s) : []), [s, myTurn]);
+
+  // The action log drives the sound: hits thud, knockouts crash, heals chime, the last line rings the bell.
+  const heard = useRef(s.log.length);
+  useEffect(() => {
+    for (const entry of s.log.slice(heard.current)) {
+      if (entry.tone === 'ko') sfx('ko');
+      else if (entry.tone === 'hit') sfx('hit');
+      else if (entry.tone === 'win') sfx(s.winner === 0 ? 'win' : 'lose');
+      else if (entry.text.includes('heals')) sfx('heal');
+    }
+    heard.current = s.log.length;
+  }, [s.log, s.winner]);
 
   // Dialogs bring their own key handling, so the table must let go of the keys while one is open.
   const modal = !!detail || !!overlay || (asked && !peek) || showResult;

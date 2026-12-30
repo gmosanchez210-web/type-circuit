@@ -10,12 +10,13 @@ import { useKeys } from './input.ts';
 import { BigCard, Button, CardDetail, Menu, Panel, Text, TypeGlyph } from './kit.tsx';
 import { bestOffer, buyPlan, planMissing } from './market.ts';
 import { expand, type Save } from './save.ts';
+import { copyActive, NAME_MAX, renameActive } from './deck-ops.ts';
 
 const SORTS: Sort[] = ['number', 'name', 'hp', 'count'];
 const SHOWS: Show[] = ['owned', 'deck', 'missing'];
 const SHOW_LABEL: Record<Show, string> = { owned: 'Owned', deck: 'In deck', missing: 'Missing' };
 const MAX_DECKS = 3;
-type Sheet = 'type' | 'menu' | 'decks' | 'build' | 'buy' | 'leave' | null;
+type Sheet = 'type' | 'menu' | 'decks' | 'named' | 'build' | 'buy' | 'leave' | null;
 type Drafts = Pick<Save, 'decks' | 'activeDeck'>;
 const keyOf = (d: Drafts) => JSON.stringify([d.activeDeck, d.decks.map((x) => [x.name, expand(x.cards).sort()])]);
 
@@ -75,6 +76,7 @@ export function DeckEditor({ next }: { next: Screen }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [detail, setDetail] = useState(false);
   const [sheet, setSheet] = useState<Sheet>(null);
+  const [draftName, setDraftName] = useState('');
   const rows = useRef<HTMLDivElement>(null);
 
   const { name: deckName, cards: deck } = drafts.decks[drafts.activeDeck];
@@ -138,6 +140,9 @@ export function DeckEditor({ next }: { next: Screen }) {
     toast('Built from your cards. Save it to keep it.');
   };
   const swap = (i: number) => { setDrafts((d) => ({ ...d, activeDeck: i })); setSheet(null); patch({}); };
+  const startRename = () => { setDraftName(deckName); setSheet('named'); };
+  const finishRename = () => { setDrafts((d) => renameActive(d, draftName)); setSheet(null); };
+  const duplicate = () => { setDrafts((d) => copyActive(d, MAX_DECKS)); setSheet(null); patch({ show: 'owned' }); };
 
   useKeys((k) => {
     const items = [...(rows.current?.querySelectorAll<HTMLButtonElement>('.name') ?? [])];
@@ -204,9 +209,20 @@ export function DeckEditor({ next }: { next: Screen }) {
       {sheet === 'decks' && (
         <Over title="Which deck?"><Menu onBack={() => setSheet('menu')} items={[
           ...drafts.decks.map((d, i) => ({ label: `${d.name}${i === drafts.activeDeck ? ' (this one)' : ` (${expand(d.cards).length})`}`, run: () => swap(i) })),
+          { label: 'Rename this deck', run: startRename },
+          { label: 'Copy this deck', run: duplicate, disabled: drafts.decks.length >= MAX_DECKS },
           ...(drafts.decks.length < MAX_DECKS ? [{ label: 'New deck', run: () => { setDrafts((d) => ({ decks: [...d.decks, { name: `Deck ${d.decks.length + 1}`, cards: {} }], activeDeck: d.decks.length })); close(); patch({ show: 'owned' }); } }] : []),
           { label: 'Back', run: () => setSheet('menu') },
         ]} /></Over>
+      )}
+      {sheet === 'named' && (
+        <Over title="Name this deck">
+          <input value={draftName} maxLength={NAME_MAX} onChange={(e) => setDraftName(e.target.value)} aria-label="Deck name" autoFocus style={{ width: '100%', boxSizing: 'border-box', marginBottom: 6 }} />
+          <Menu onBack={() => setSheet('decks')} items={[
+            { label: 'Use this name', run: finishRename },
+            { label: 'Back', run: () => setSheet('decks') },
+          ]} />
+        </Over>
       )}
       {sheet === 'buy' && (
         <Over title="Buy all missing">

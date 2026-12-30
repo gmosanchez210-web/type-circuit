@@ -105,6 +105,15 @@ it('recognises each supported phrase, and output passes engine review', () => {
     ['Flip a coin until you get tails. This attack does 30 damage for each heads.', 'attack', 'flipUntilTails'], ['Flip 3 coins. This attack does 10 damage for each heads.', 'attack', 'coinFlip'],
     ['Flip a coin. If heads, your opponent’s Active Pokémon is now Paralyzed. If tails, this Pokémon is now Confused.', 'attack', 'coinFlip'],
     ["During your opponent's next turn, the Defending Pokémon can't retreat.", 'attack', 'retreatLock'], ["During your opponent's next turn, this Pokémon has no Weakness.", 'attack', 'noWeakness'],
+    ["During your next turn, this Pokémon can't use Flue Lance.", 'attack', 'attack_lock'], ["During your opponent's next turn, the Defending Pokémon can't use attacks.", 'attack', 'attack_lock'],
+    ["During your opponent's next turn, attacks used by the Defending Pokémon do 20 less damage.", 'attack', 'damage_reduce_next'],
+    ["This attack's damage isn't affected by Weakness, Resistance, or any other effects on your opponent's Active Pokémon.", 'attack', 'pierce'],
+    ['Draw until you have 6 cards in your hand.', 'attack', 'draw_until'],
+    ['If the Defending Pokémon already has damage on it, this attack does 30 more damage.', 'attack', 'damage_if'],
+    ["Discard the top 4 cards of your opponent's deck.", 'trainer', 'mill'],
+    ['Put this Pokémon and all attached cards into your hand.', 'attack', 'return_self'],
+    ['You may switch this Pokémon with 2 of your Benched Pokémon.', 'attack', 'switchSelf'],
+    ["This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)", 'attack', 'benchSnipe'],
     ['Attach up to 2 Kiln Energy cards from your discard pile to this Pokémon.', 'attack', 'attachFromDiscard'],
     ['Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck.', 'trainer', 'searchDeck'],
     ['Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.', 'trainer', 'searchDeck'],
@@ -121,6 +130,9 @@ it('recognises each supported phrase, and output passes engine review', () => {
     ['Once during your turn, you may heal 10 damage from 1 of your Pokémon.', 'static', 'oncePerTurnAbility'],
     ['The Pokémon this card is attached to gets +30 HP.', 'tool', 'tool'],
     ["The attacks of the Pokémon this card is attached to do 10 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).", 'tool', 'tool'],
+    ["This attack does 30 damage to each of your opponent's Benched Pokémon.", 'attack', 'bench_all'],
+    ['Discard a Stadium in play.', 'trainer', 'discard_stadium'],
+    ['Your opponent shuffles their hand into their deck and draws 4 cards.', 'trainer', 'foe_reset'],
   ];
   const { card } = one(mon());
   for (const [text, where, op] of cases) {

@@ -15,7 +15,7 @@
         "properties": {
           "art": {
             "type": "string",
-            "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+            "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
           },
           "solid": {
             "type": "boolean"
@@ -80,19 +80,19 @@
       "properties": {
         "down": {
           "type": "string",
-          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
         },
         "up": {
           "type": "string",
-          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
         },
         "left": {
           "type": "string",
-          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
         },
         "right": {
           "type": "string",
-          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+          "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
         }
       },
       "required": [
@@ -136,7 +136,7 @@
     },
     "shutDoor": {
       "type": "string",
-      "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+      "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
     },
     "shops": {
       "type": "array",

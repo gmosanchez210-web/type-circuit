@@ -125,6 +125,37 @@ const RULES = [
   [['tool'], `The attacks of the ${P} this card is attached to do (\\d+) more damage to ${FOE} \\(before applying Weakness and Resistance\\)\\.`, (m) => ({
     effects: [{ op: 'tool', modifiers: [{ stat: 'damageDealt', amount: +m[1] }] }],
   })],
+  // Real-card wording, pass 3.
+  [['attack'], `During your opponent's next turn, (?:the Defending ${P}|that ${P}) can't (?:use attacks|attack)\\.`, () => ({ effects: [{ op: 'attack_lock', target: 'defender' }] })],
+  [['attack'], `During your opponent's next turn, (?:the Defending ${P}|that ${P}) can't use ([^.]+)\\.`, (m) => ({ effects: [{ op: 'attack_lock', target: 'defender', attack: m[1] }] })],
+  [['attack'], `During your next turn, this ${P} can't (?:use attacks|attack)\\.`, () => ({ effects: [{ op: 'attack_lock' }] })],
+  [['attack'], `During your next turn, this ${P} can't use ([^.]+)\\.`, (m) => ({ effects: [{ op: 'attack_lock', attack: m[1] }] })],
+  [['attack'], `This attack's damage isn't affected by Weakness, Resistance, or any other effects on ${FOE}\\.`, () => ({ effects: [{ op: 'pierce' }] })],
+  [ANY, `Draw until you have (\\d+) cards in your hand\\.`, (m) => ({ effects: [{ op: 'draw_until', hand: +m[1] }] })],
+  [['attack'], `If the Defending ${P} already has damage on it, this attack does (\\d+) more damage\\.`, (m) => ({ effects: [{ op: 'damage_if', amount: +m[1], when: 'defenderHurt' }], mode: 'plus', amount: +m[1] })],
+  [['attack'], `If this ${P} already has damage on it, this attack does (\\d+) more damage\\.`, (m) => ({ effects: [{ op: 'damage_if', amount: +m[1], when: 'selfHurt' }], mode: 'plus', amount: +m[1] })],
+  [['attack'], `If the Defending ${P} is affected by a Special Condition, this attack does (\\d+) more damage\\.`, (m) => ({ effects: [{ op: 'damage_if', amount: +m[1], when: 'defenderStatused' }], mode: 'plus', amount: +m[1] })],
+  [['attack'], `If the Defending ${P} is worth 2 or more Prize cards, this attack does (\\d+) more damage\\.`, (m) => ({ effects: [{ op: 'damage_if', amount: +m[1], when: 'defenderGrand' }], mode: 'plus', amount: +m[1] })],
+  [['attack'], `If you have fewer Prize cards remaining than your opponent, this attack does (\\d+) more damage\\.`, (m) => ({ effects: [{ op: 'damage_if', amount: +m[1], when: 'behindPrizes' }], mode: 'plus', amount: +m[1] })],
+  [['attack'], `During your opponent's next turn, attacks used by the Defending ${P} do (\\d+) less damage(?: \\(before applying Weakness and Resistance\\))?\\.`, (m) => ({ effects: [{ op: 'damage_reduce_next', amount: +m[1] }] })],
+  [ANY, `Discard the top (\\d+) cards? of your opponent's deck\\.`, (m) => ({ effects: [{ op: 'mill', count: +m[1] }] })],
+  [ANY, `Put this ${P} and all attached cards into your hand\\.`, () => ({ effects: [{ op: 'return_self' }] })],
+  [['attack'], `You may switch this ${P} with (?:\\d+|an?|one) of your Benched ${P}\\.`, () => ({ effects: [{ op: 'switchSelf' }] })],
+  [['attack'], `This attack (also )?does (\\d+) damage to (\\d+|one) of your opponent's Benched ${P}\\. \\(Don't apply Weakness and Resistance for Benched ${P}\\.\\)`, (m) => ({ effects: [{ op: 'benchSnipe', amount: +m[2], count: m[3] === 'one' ? 1 : +m[3] }], mode: m[1] ? undefined : 'instead' })],
+  // Real-card wording, pass 4.
+  [['attack'], `This attack does (\\d+) more damage for each Prize card your opponent has taken\\.`, (m) => ({
+    effects: [{ op: 'prize_damage', amount: +m[1] }], mode: 'plus', amount: +m[1],
+  })],
+  [ANY, `Heal (\\d+) damage from each of your (?:${P}|creatures)\\.`, (m) => ({ effects: [{ op: 'heal_each', amount: +m[1] }] })],
+  [['attack', 'trainer', 'ability'], `Discard all (?:${P} )?Tools from (?:${FOE}|your opponent's Active creature)\\.`, () => ({ effects: [{ op: 'discard_tools', target: 'foeActive' }] })],
+  [['attack', 'trainer', 'ability'], `Discard all (?:${P} )?Tools from each of your opponent's (?:${P}|creatures)\\.`, () => ({ effects: [{ op: 'discard_tools', target: 'foeAll' }] })],
+  [ANY, `Put (?:a|an|(\\d+)) Energy cards? from your discard pile into your hand\\.`, (m) => ({ effects: [{ op: 'energy_grab', count: m[1] ? +m[1] : 1 }] })],
+  // Real-card wording, pass 5.
+  [['attack'], `This attack (also )?does (\\d+) damage to each of your opponent's Benched ${P}\\.`, (m) => ({
+    effects: [{ op: 'bench_all', amount: +m[2] }], mode: m[1] ? undefined : 'instead',
+  })],
+  [['attack', 'trainer', 'static', 'ability'], `Discard (?:a|the) Stadium in play\\.`, () => ({ effects: [{ op: 'discard_stadium' }] })],
+  [['attack', 'trainer', 'static', 'ability'], `Your opponent shuffles their hand into their deck and draws ${N} cards?\\.`, (m) => ({ effects: [{ op: 'foe_reset', draw: num(m[1]) }] })],
 ].map(([where, pattern, build]) => ({ where, re: new RegExp(`^${pattern}(?: |$)`), build }));
 
 /** Maps a whole text, or returns null. `type` turns a source type name into a known type id or null. */

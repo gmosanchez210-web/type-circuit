@@ -9,10 +9,21 @@
       "art": "art:leader:1",
       "sprite": "art:tile:14"
     },
-    "badge": { "name": "Ember Seal", "color": "#d8562f" },
+    "badge": {
+      "name": "Ember Seal",
+      "color": "#d8562f"
+    },
     "requires": [],
-    "decks": ["marl-1", "marl-2", "marl-3"],
-    "challenges": ["marl-c1", "marl-c2"],
+    "decks": [
+      "marl-1",
+      "marl-2",
+      "marl-3"
+    ],
+    "challenges": [
+      "marl-c1",
+      "marl-c2",
+      "marl-c3"
+    ],
     "dialogue": "marl",
     "setId": "first-firing",
     "interior": {
@@ -28,9 +39,18 @@
         "WFFFFFCCCFFFFFW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   },
   {
@@ -43,10 +63,22 @@
       "art": "art:leader:2",
       "sprite": "art:tile:15"
     },
-    "badge": { "name": "Sluice Seal", "color": "#2e8c8f" },
-    "requires": ["firing-floor"],
-    "decks": ["isolde-1", "isolde-2", "isolde-3"],
-    "challenges": ["isolde-c1"],
+    "badge": {
+      "name": "Sluice Seal",
+      "color": "#2e8c8f"
+    },
+    "requires": [
+      "firing-floor"
+    ],
+    "decks": [
+      "isolde-1",
+      "isolde-2",
+      "isolde-3"
+    ],
+    "challenges": [
+      "isolde-c1",
+      "isolde-c2"
+    ],
     "dialogue": "isolde",
     "setId": "first-firing",
     "interior": {
@@ -62,9 +94,18 @@
         "WFFFFFCCCFFFFFW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   },
   {
@@ -77,10 +118,22 @@
       "art": "art:leader:3",
       "sprite": "art:tile:24"
     },
-    "badge": { "name": "Graft Seal", "color": "#7fa63d" },
-    "requires": ["sluice-hall"],
-    "decks": ["hettie-1", "hettie-2", "hettie-3"],
-    "challenges": ["hettie-c1"],
+    "badge": {
+      "name": "Graft Seal",
+      "color": "#7fa63d"
+    },
+    "requires": [
+      "sluice-hall"
+    ],
+    "decks": [
+      "hettie-1",
+      "hettie-2",
+      "hettie-3"
+    ],
+    "challenges": [
+      "hettie-c1",
+      "juno-1"
+    ],
     "dialogue": "hettie",
     "setId": "root-and-rubble",
     "interior": {
@@ -96,9 +149,18 @@
         "WOFFFFCCCFFFFOW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   },
   {
@@ -111,10 +173,22 @@
       "art": "art:leader:4",
       "sprite": "art:tile:25"
     },
-    "badge": { "name": "Plumb Seal", "color": "#75869a" },
-    "requires": ["the-old-rows"],
-    "decks": ["dov-1", "dov-2", "dov-3"],
-    "challenges": ["dov-c1", "dov-c2"],
+    "badge": {
+      "name": "Plumb Seal",
+      "color": "#75869a"
+    },
+    "requires": [
+      "the-old-rows"
+    ],
+    "decks": [
+      "dov-1",
+      "dov-2",
+      "dov-3"
+    ],
+    "challenges": [
+      "dov-c1",
+      "dov-c2"
+    ],
     "dialogue": "dov",
     "setId": "root-and-rubble",
     "interior": {
@@ -130,9 +204,18 @@
         "WFFFFFCCCFFFFFW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   },
   {
@@ -145,10 +228,22 @@
       "art": "art:leader:5",
       "sprite": "art:tile:26"
     },
-    "badge": { "name": "Live Seal", "color": "#e6b422" },
-    "requires": ["the-cut"],
-    "decks": ["pell-1", "pell-2", "pell-3"],
-    "challenges": ["pell-c1"],
+    "badge": {
+      "name": "Live Seal",
+      "color": "#e6b422"
+    },
+    "requires": [
+      "the-cut"
+    ],
+    "decks": [
+      "pell-1",
+      "pell-2",
+      "pell-3"
+    ],
+    "challenges": [
+      "pell-c1",
+      "juno-2"
+    ],
     "dialogue": "pell",
     "setId": "live-wire",
     "interior": {
@@ -164,9 +259,18 @@
         "WFFFFFCCCFFFFFW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   },
   {
@@ -179,10 +283,21 @@
       "art": "art:leader:6",
       "sprite": "art:tile:27"
     },
-    "badge": { "name": "Woven Seal", "color": "#9a68c4" },
-    "requires": ["the-powerhouse"],
-    "decks": ["noor-1", "noor-2", "noor-3"],
-    "challenges": ["noor-c1"],
+    "badge": {
+      "name": "Woven Seal",
+      "color": "#9a68c4"
+    },
+    "requires": [
+      "the-powerhouse"
+    ],
+    "decks": [
+      "noor-1",
+      "noor-2",
+      "noor-3"
+    ],
+    "challenges": [
+      "noor-c1"
+    ],
     "dialogue": "noor",
     "setId": "live-wire",
     "interior": {
@@ -198,9 +313,18 @@
         "WMFFFFCCCFFFFMW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   },
   {
@@ -213,10 +337,21 @@
       "art": "art:leader:7",
       "sprite": "art:tile:28"
     },
-    "badge": { "name": "Struck Seal", "color": "#d07a92" },
-    "requires": ["warp-and-weft"],
-    "decks": ["cornelius-1", "cornelius-2", "cornelius-3"],
-    "challenges": ["cornelius-c1"],
+    "badge": {
+      "name": "Struck Seal",
+      "color": "#d07a92"
+    },
+    "requires": [
+      "warp-and-weft"
+    ],
+    "decks": [
+      "cornelius-1",
+      "cornelius-2",
+      "cornelius-3"
+    ],
+    "challenges": [
+      "cornelius-c1"
+    ],
     "dialogue": "cornelius",
     "setId": "last-bell",
     "interior": {
@@ -232,9 +367,18 @@
         "WFFFFFCCCFFFFFW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   },
   {
@@ -247,10 +391,22 @@
       "art": "art:leader:8",
       "sprite": "art:tile:29"
     },
-    "badge": { "name": "Unlit Seal", "color": "#5a66b8" },
-    "requires": ["the-ninth-bell"],
-    "decks": ["ansa-1", "ansa-2", "ansa-3"],
-    "challenges": ["ansa-c1"],
+    "badge": {
+      "name": "Unlit Seal",
+      "color": "#5a66b8"
+    },
+    "requires": [
+      "the-ninth-bell"
+    ],
+    "decks": [
+      "ansa-1",
+      "ansa-2",
+      "ansa-3"
+    ],
+    "challenges": [
+      "ansa-c1",
+      "juno-3"
+    ],
     "dialogue": "ansa",
     "setId": "last-bell",
     "interior": {
@@ -266,9 +422,18 @@
         "WFFFFFCCCFFFFFW",
         "WWWWWWWXWWWWWWW"
       ],
-      "spawn": { "x": 7, "y": 8 },
-      "leader": { "x": 7, "y": 2 },
-      "exit": { "x": 7, "y": 9 }
+      "spawn": {
+        "x": 7,
+        "y": 8
+      },
+      "leader": {
+        "x": 7,
+        "y": 2
+      },
+      "exit": {
+        "x": 7,
+        "y": 9
+      }
     }
   }
 ]

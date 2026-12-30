@@ -39,10 +39,10 @@ Ratios: card 63:88 (full card; the frame draws on top, so keep the top and botto
 The manifest is bundled at build time, so nothing is fetched at runtime. Dev hot-reloads it; a deployed site needs a rebuild.
 `artUrl` on imported cards only records the source. The game never loads it.
 
-### Placeholder slots still to fill (189)
+### Placeholder slots still to fill (203)
 Leaders: `art:leader:1` to `art:leader:8`. Rival: `art:leader:9`. Shopkeepers: `art:leader:10` to `art:leader:17`
 
-Cards: one `art:card:<id>` for each of the 172 ids in `content/cards.json`. List them with `node -p "require('./content/cards.json').map(c=>c.artKey).join('\n')"`.
+Cards: one `art:card:<id>` for each of the 186 ids in the `content/cards*.json` files. List them with `node -p "require('./content/cards.json').map(c=>c.artKey).join('\n')"`.
 
 Already mapped to generated SVG: `art:splash:title` and `art:tile:1` to `art:tile:37`.
 
@@ -86,11 +86,25 @@ Already mapped to generated SVG: `art:splash:title` and `art:tile:1` to `art:til
 | `stadium_damage_mod` | Grounds | Implemented | 1 | **no** |
 | `tera_bench_immune` | Glazed | Implemented | 2 | yes |
 | `tool_damage_bonus` | Kit | Implemented | 1 | maps to `tool` without a condition. "Worth 2 or more" is manual |
+| `attack_lock` | Seal Lock | Implemented | 1 | yes |
+| `pierce` | Flue Shot | Implemented | 1 | yes |
+| `draw_until` | Top Up | Implemented | 1 | yes |
+| `damage_if` | Payoff | Implemented | 1 | yes |
+| `damage_reduce_next` | Dampen | Implemented | 1 | yes |
+| `mill` | Bury | Implemented | 1 | yes |
+| `return_self` | Slink Back | Implemented | 1 | yes |
+| `prize_damage` | Tolls | Implemented | 1 | yes |
+| `heal_each` | Mend All | Implemented | 1 | yes |
+| `discard_tools` | Strip | Implemented | 1 | yes |
+| `energy_grab` | Retrieve | Implemented | 1 | yes |
+| `bench_all` | Shower | Implemented | 1 | yes |
+| `discard_stadium` | Clear Weather | Implemented | 1 | yes |
+| `foe_reset` | Reshuffle | Implemented | 1 | yes |
 | `manual` | | **Blocks play** | 0 | Anything not recognised |
 
 A card with `manual`, an unknown op, bad params, or text without effect data cannot be played. The attempt shows a "needs review" toast and adds a log line saying why. `damage` has no keyword because it is plain damage.
 
-Measured with `npm run audit:seed`, which prints every seed card in the importer's input format, imports it and compares the effects. Results are in `seed-import-report.md`: 152 of 189 texts map, 37 fall to manual, none map wrongly. Fully manual keywords: Grounds, Reflex, Bounty, Unbound, Rally, Recycle.
+Measured with `npm run audit:seed`, which prints every seed card in the importer's input format, imports it and compares the effects. Results are in `seed-import-report.md`: 166 of 203 texts map, 37 fall to manual, none map wrongly. Fully manual keywords: Grounds, Reflex, Bounty, Unbound, Rally, Recycle.
 
 ## Importing cards
 ```
@@ -185,8 +199,20 @@ Win rate of a normal-level AI playing the unmodified starter deck, 40 duels each
 | 8 | 38% | 25% | 18% |
 
 ## Next steps
-1. TODO(M9): Art for 172 cards, 8 leaders, the rival and 8 shopkeepers, added through the manifest. Generated portraits do not match the map sprites.
+1. TODO(M9): Art for 186 seed cards (leaders, rival and shopkeepers are done: art:leader:1..17). Generated portraits do not match the map sprites.
 2. TODO(M9): Teach the importer the manual phrases, starting with stadiums and "when you play this to evolve" triggers. The second needs an optional ("you may") prompt in the engine first.
 3. TODO(M9): Duels against the rival. She has a story but no deck.
 4. TODO(M9): Sound, starting with the pack tear, the hit reveal and coins.
-5. TODO(M9): Rename and copy saved decks.
+5. TODO(M9): Rename and copy saved decks. (Done in M12.)
+
+## M9-M13: ops waves 3-5, rival duels, sound, music, portraits, splash + packs
+
+- Ops (pass 3, M9/M10): attack_lock, pierce, draw_until, damage_if, damage_reduce_next, mill, return_self. Seed cards in content/cards.m9.json (Cinderlock, Sootveil) and content/cards.m10.json (Stokewisp, Emberjack, Chokeflue, Gutter Scrape, Slipfox). Challenge deck marl-c3 "Gutter Draft" on the Firing Floor.
+- Ops (pass 4, M12): prize_damage, heal_each, discard_tools, energy_grab. Seed cards in content/cards.m12.json (Tollwick, Warm Cloth, Tatterwing, Second Draught).
+- Ops (pass 5, M13): bench_all, discard_stadium, foe_reset. Seed cards in content/cards.m13.json (Ashfall, Grounds Sweep, Cold Audit). Challenge deck isolde-c2 "Slack Water" on Sluice Hall.
+- Importer: passes 3-5 add 21 wording rules (named/all attack locks, pierce, top-ups, damage conditions, dampen, mill, recall, bench-all, discard a Stadium, opponent hand shuffle, "switch with 2 of", "one of your Benched"). Registry is 49 ops; seed set is 186 cards; audit reads 166 of 203 texts mapped, 37 manual, 0 wrong.
+- Rival duels: juno-1 Practice Partner (easy), juno-2 Live Circuit (normal), juno-3 Final Spark (hard) are challenge decks on The Old Rows, The Powerhouse and The Unlit Hall, open once that hall seal is held. PreDuel shows the rival portrait for deck ids starting with her prefix.
+- Deck editor: Rename this deck and Copy this deck (pure helpers in src/ui/deck-ops.ts, tested). Copy stops at the three-deck cap.
+- Sound: 12 cues in public/audio/sfx-<cue>.mp3 played through src/ui/sfx.ts; mute switch in the Save screen. Music: public/audio/music-world.mp3 and music-duel.mp3 looped by src/ui/music.ts (title and save are silent).
+- Art: art:leader:1..9 (leaders + rival) and art:leader:10..17 (shopkeepers) now point at generated portraits; art:splash:title -> art/splash.png; art:pack:<packId> -> art/packs/<packId>.png (new artKey family, schema regenerated).
+- TODO(M14): the rival has no door of her own; more pass-6 wording (optional "you may" prompts, prevent-all-from-basic); music for shop/boss; 186 card-placeholder slots remain.

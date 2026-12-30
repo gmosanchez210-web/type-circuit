@@ -4,10 +4,12 @@ import { game, gyms } from './content.ts';
 import { Menu, Panel, Text } from './kit.tsx';
 import { loadSave, SAVE_KEY } from './save.ts';
 import { Money } from './shop/parts.tsx';
+import { setSound, sfx, soundOn } from './sfx.ts';
 
 export function SaveScreen({ next }: { next: Screen }) {
   const { save, update, go, toast, resume } = useApp();
   const [stored, setStored] = useState(loadSave);
+  const [, redraw] = useState(0);
   const [erase, setErase] = useState(false);
   const total = Object.values(save.collection).reduce((n, c) => n + c.count, 0);
   const sum = (s: typeof save) => `${s.badges.length} of ${gyms.length} seals, ${s.wins} won, ${s.losses} lost`;
@@ -29,9 +31,10 @@ export function SaveScreen({ next }: { next: Screen }) {
             { label: 'Erase the stored save', run: () => { try { localStorage.removeItem(SAVE_KEY); } catch { /* storage is blocked */ } setStored(loadSave()); setErase(false); toast('Stored save erased.'); } },
           ]} />
           : <Menu key="main" onBack={() => go(next)} items={[
-            { label: 'Save', run: () => { update((s) => s, true); const now = loadSave(); setStored(now); if (now.kind === 'ok') toast('Saved.'); } },
+            { label: 'Save', run: () => { update((s) => s, true); sfx('save'); const now = loadSave(); setStored(now); if (now.kind === 'ok') toast('Saved.'); } },
             { label: 'Load stored save', run: () => { resume(); }, disabled: stored.kind !== 'ok' },
             { label: 'Erase stored save', run: () => setErase(true), disabled: stored.kind === 'empty' },
+            { label: `Sound: ${soundOn() ? 'on' : 'off'}`, run: () => { setSound(!soundOn()); redraw((n) => n + 1); } },
             { label: 'Back', run: () => go(next) },
           ]} />}
       </Panel>

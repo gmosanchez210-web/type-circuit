@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useApp, type OpenedPack, type Screen } from './app-context.tsx';
 import { Coins } from './Coins.tsx';
-import { ctx, eco } from './content.ts';
+import { art, ctx, eco } from './content.ts';
+import { packSound, sfx } from './sfx.ts';
 import { focusFirst, moveFocus } from './duel/nav.ts';
 import { held, useKeys } from './input.ts';
 import { BigCard, Button, CardBack, CardDetail, INK, MiniCard, PAPER, Text } from './kit.tsx';
@@ -62,6 +63,8 @@ function OnePack({ pack, shopId, count, last, onNext, onSkipAll }: { pack: Opene
 
   useEffect(() => {
     const after: Partial<Record<Spot, [Spot, number]>> = { charge: ['turn', CHARGE_MS], turn: ['rest', TURN_MS], rest: ['ready', REST_MS] };
+    const cue = packSound(spot);
+    if (cue) sfx(cue);
     const plan = after[spot];
     if (!plan) return;
     const t = setTimeout(() => setSpot(plan[0]), plan[1]);
@@ -96,6 +99,8 @@ function OnePack({ pack, shopId, count, last, onNext, onSkipAll }: { pack: Opene
     if (k === 'a') { if (root.current?.contains(document.activeElement)) (document.activeElement as HTMLElement).click(); else onNext(); }
     else if (k !== 'b') moveFocus(root.current, k);
   }, !detail);
+  useEffect(() => { if (torn) sfx('pack-tear'); }, [torn]);
+  useEffect(() => { if (n > 0 && n < cards.length) sfx('card-flip'); }, [n]);
   useEffect(() => { if (done && !detail) focusFirst(root.current, '.onward'); }, [done]);
 
   const sell = (i: number) => {
@@ -119,7 +124,7 @@ function OnePack({ pack, shopId, count, last, onNext, onSkipAll }: { pack: Opene
       </span>
 
       <div className={`wrapper ${torn ? 'torn' : ''}`} aria-hidden={torn}>
-        <i /><b />
+        <i /><b /><img className="wrap-art" src={art(`art:pack:${def.id}`)} alt="" />
         <div className="wrap-label"><Text color={INK} align="center" width={58}>{def.name}</Text><Text font="tiny" color={def.dark}>{`${cards.length} cards`}</Text></div>
       </div>
 

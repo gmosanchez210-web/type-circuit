@@ -35,6 +35,20 @@ import recycleItem from './recycle_item.ts';
 import stadiumDamageMod from './stadium_damage_mod.ts';
 import teraBenchImmune from './tera_bench_immune.ts';
 import toolDamageBonus from './tool_damage_bonus.ts';
+import benchAll from './bench_all.ts';
+import discardStadium from './discard_stadium.ts';
+import foeReset from './foe_reset.ts';
+import prizeDamage from './prize_damage.ts';
+import healEach from './heal_each.ts';
+import discardTools from './discard_tools.ts';
+import energyGrab from './energy_grab.ts';
+import attackLock from './attack_lock.ts';
+import pierce from './pierce.ts';
+import drawUntil from './draw_until.ts';
+import damageIf from './damage_if.ts';
+import damageReduceNext from './damage_reduce_next.ts';
+import mill from './mill.ts';
+import returnSelf from './return_self.ts';
 
 export const registry: Record<string, EffectDef> = Object.fromEntries([
   attachFromDiscard, benchSnipe, coinFlip, cureStatuses, damage, damagePerEnergy, discardEnergy, draw,
@@ -43,4 +57,7 @@ export const registry: Record<string, EffectDef> = Object.fromEntries([
   damagePerCounter, failAttack, gust, shield, switchSelf,
   aceSpec, coinMulti, damagePerBench, handReset, megaEndTurn,
   prizeTakeExtra, recycleItem, stadiumDamageMod, teraBenchImmune, toolDamageBonus,
+  attackLock, pierce, drawUntil, damageIf, damageReduceNext, mill, returnSelf,
+  prizeDamage, healEach, discardTools, energyGrab,
+  benchAll, discardStadium, foeReset,
 ].map((d) => [d.name, d as EffectDef]));

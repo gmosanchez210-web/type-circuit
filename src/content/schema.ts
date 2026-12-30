@@ -10,7 +10,7 @@ export const SCHEMA_VERSION = 1;
 export const CREATURE_KIND = 'pokemon' as const;
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9_.-]*$/i, 'use letters, digits, dot, dash or underscore');
-const artKey = z.string().regex(/^art:(card:[a-z0-9][a-z0-9_.-]*|leader:\d+|tile:\d+|splash:title)$/i);
+const artKey = z.string().regex(/^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\d+|tile:\d+|splash:title)$/i);
 const color = z.string().regex(/^#[0-9a-f]{6}$/i);
 
 /** Params stay loose here; the engine registry validates them per op (src/engine/review.ts). */

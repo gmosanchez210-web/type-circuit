@@ -5,24 +5,78 @@
     "tier": 1,
     "difficulty": "easy",
     "cards": [
-      { "card": "crocklet", "count": 3 },
-      { "card": "glazehog", "count": 2 },
-      { "card": "wickit", "count": 3 },
-      { "card": "taperwolf", "count": 2 },
-      { "card": "brickmole", "count": 3 },
-      { "card": "masonback", "count": 2 },
-      { "card": "grogling", "count": 3 },
-      { "card": "saggerhorn", "count": 1 },
-      { "card": "flintern", "count": 2 },
-      { "card": "pugmill-pup", "count": 3 },
-      { "card": "quartermaster-odile", "count": 2 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "loose-change", "count": 2 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "kiln-energy", "count": 21 }
+      {
+        "card": "crocklet",
+        "count": 3
+      },
+      {
+        "card": "glazehog",
+        "count": 2
+      },
+      {
+        "card": "wickit",
+        "count": 3
+      },
+      {
+        "card": "taperwolf",
+        "count": 2
+      },
+      {
+        "card": "brickmole",
+        "count": 3
+      },
+      {
+        "card": "masonback",
+        "count": 2
+      },
+      {
+        "card": "grogling",
+        "count": 3
+      },
+      {
+        "card": "saggerhorn",
+        "count": 1
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "pugmill-pup",
+        "count": 3
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "loose-change",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "kiln-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -31,26 +85,86 @@
     "tier": 2,
     "difficulty": "normal",
     "cards": [
-      { "card": "crocklet", "count": 4 },
-      { "card": "glazehog", "count": 3 },
-      { "card": "kilnarch", "count": 1 },
-      { "card": "wickit", "count": 4 },
-      { "card": "taperwolf", "count": 3 },
-      { "card": "brickmole", "count": 2 },
-      { "card": "masonback", "count": 1 },
-      { "card": "grogling", "count": 2 },
-      { "card": "saggerhorn", "count": 1 },
-      { "card": "flintern", "count": 2 },
-      { "card": "smeltoad", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "slag-yard", "count": 2 },
-      { "card": "ash-scoop", "count": 1 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "kiln-energy", "count": 18 }
+      {
+        "card": "crocklet",
+        "count": 4
+      },
+      {
+        "card": "glazehog",
+        "count": 3
+      },
+      {
+        "card": "kilnarch",
+        "count": 1
+      },
+      {
+        "card": "wickit",
+        "count": 4
+      },
+      {
+        "card": "taperwolf",
+        "count": 3
+      },
+      {
+        "card": "brickmole",
+        "count": 2
+      },
+      {
+        "card": "masonback",
+        "count": 1
+      },
+      {
+        "card": "grogling",
+        "count": 2
+      },
+      {
+        "card": "saggerhorn",
+        "count": 1
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "smeltoad",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "slag-yard",
+        "count": 2
+      },
+      {
+        "card": "ash-scoop",
+        "count": 1
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "kiln-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -59,22 +173,70 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "crocklet", "count": 4 },
-      { "card": "glazehog", "count": 3 },
-      { "card": "kilnarch", "count": 3 },
-      { "card": "wickit", "count": 4 },
-      { "card": "taperwolf", "count": 4 },
-      { "card": "flintern", "count": 2 },
-      { "card": "bellowyrm", "count": 2 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "slag-yard", "count": 3 },
-      { "card": "ash-scoop", "count": 2 },
-      { "card": "whetted-clasp", "count": 3 },
-      { "card": "crook-and-line", "count": 1 },
-      { "card": "kiln-energy", "count": 17 }
+      {
+        "card": "crocklet",
+        "count": 4
+      },
+      {
+        "card": "glazehog",
+        "count": 3
+      },
+      {
+        "card": "kilnarch",
+        "count": 3
+      },
+      {
+        "card": "wickit",
+        "count": 4
+      },
+      {
+        "card": "taperwolf",
+        "count": 4
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "bellowyrm",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "slag-yard",
+        "count": 3
+      },
+      {
+        "card": "ash-scoop",
+        "count": 2
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 3
+      },
+      {
+        "card": "crook-and-line",
+        "count": 1
+      },
+      {
+        "card": "kiln-energy",
+        "count": 17
+      }
     ]
   },
   {
@@ -83,24 +245,78 @@
     "tier": 1,
     "difficulty": "easy",
     "cards": [
-      { "card": "puddlink", "count": 3 },
-      { "card": "reedlynx", "count": 2 },
-      { "card": "dewbit", "count": 3 },
-      { "card": "fogstag", "count": 2 },
-      { "card": "siltcrab", "count": 3 },
-      { "card": "bogbastion", "count": 1 },
-      { "card": "sedgling", "count": 3 },
-      { "card": "sedgewarden", "count": 2 },
-      { "card": "heronet", "count": 2 },
-      { "card": "skimlet", "count": 3 },
-      { "card": "quartermaster-odile", "count": 2 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "route-map", "count": 2 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "tarn-energy", "count": 21 }
+      {
+        "card": "puddlink",
+        "count": 3
+      },
+      {
+        "card": "reedlynx",
+        "count": 2
+      },
+      {
+        "card": "dewbit",
+        "count": 3
+      },
+      {
+        "card": "fogstag",
+        "count": 2
+      },
+      {
+        "card": "siltcrab",
+        "count": 3
+      },
+      {
+        "card": "bogbastion",
+        "count": 1
+      },
+      {
+        "card": "sedgling",
+        "count": 3
+      },
+      {
+        "card": "sedgewarden",
+        "count": 2
+      },
+      {
+        "card": "heronet",
+        "count": 2
+      },
+      {
+        "card": "skimlet",
+        "count": 3
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "route-map",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "tarn-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -109,24 +325,78 @@
     "tier": 2,
     "difficulty": "normal",
     "cards": [
-      { "card": "puddlink", "count": 4 },
-      { "card": "reedlynx", "count": 3 },
-      { "card": "marshmonarch", "count": 1 },
-      { "card": "dewbit", "count": 4 },
-      { "card": "fogstag", "count": 3 },
-      { "card": "siltcrab", "count": 3 },
-      { "card": "bogbastion", "count": 2 },
-      { "card": "sedgling", "count": 2 },
-      { "card": "sedgewarden", "count": 1 },
-      { "card": "heronet", "count": 2 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "route-map", "count": 2 },
-      { "card": "ballast-vest", "count": 1 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "tarn-energy", "count": 18 }
+      {
+        "card": "puddlink",
+        "count": 4
+      },
+      {
+        "card": "reedlynx",
+        "count": 3
+      },
+      {
+        "card": "marshmonarch",
+        "count": 1
+      },
+      {
+        "card": "dewbit",
+        "count": 4
+      },
+      {
+        "card": "fogstag",
+        "count": 3
+      },
+      {
+        "card": "siltcrab",
+        "count": 3
+      },
+      {
+        "card": "bogbastion",
+        "count": 2
+      },
+      {
+        "card": "sedgling",
+        "count": 2
+      },
+      {
+        "card": "sedgewarden",
+        "count": 1
+      },
+      {
+        "card": "heronet",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "route-map",
+        "count": 2
+      },
+      {
+        "card": "ballast-vest",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "tarn-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -135,23 +405,74 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "puddlink", "count": 4 },
-      { "card": "reedlynx", "count": 3 },
-      { "card": "marshmonarch", "count": 3 },
-      { "card": "dewbit", "count": 4 },
-      { "card": "fogstag", "count": 4 },
-      { "card": "siltcrab", "count": 3 },
-      { "card": "bogbastion", "count": 2 },
-      { "card": "loch-baron", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "still-basin", "count": 1 },
-      { "card": "ballast-vest", "count": 3 },
-      { "card": "crook-and-line", "count": 1 },
-      { "card": "field-poultice", "count": 1 },
-      { "card": "tarn-energy", "count": 18 }
+      {
+        "card": "puddlink",
+        "count": 4
+      },
+      {
+        "card": "reedlynx",
+        "count": 3
+      },
+      {
+        "card": "marshmonarch",
+        "count": 3
+      },
+      {
+        "card": "dewbit",
+        "count": 4
+      },
+      {
+        "card": "fogstag",
+        "count": 4
+      },
+      {
+        "card": "siltcrab",
+        "count": 3
+      },
+      {
+        "card": "bogbastion",
+        "count": 2
+      },
+      {
+        "card": "loch-baron",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "still-basin",
+        "count": 1
+      },
+      {
+        "card": "ballast-vest",
+        "count": 3
+      },
+      {
+        "card": "crook-and-line",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 1
+      },
+      {
+        "card": "tarn-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -160,25 +481,82 @@
     "tier": 1,
     "difficulty": "easy",
     "cards": [
-      { "card": "pipkin", "count": 3 },
-      { "card": "graftail", "count": 1 },
-      { "card": "windfell", "count": 3 },
-      { "card": "ciderhorn", "count": 2 },
-      { "card": "barkling", "count": 3 },
-      { "card": "barkbarrow", "count": 1 },
-      { "card": "nettlekit", "count": 2 },
-      { "card": "nettlemane", "count": 1 },
-      { "card": "pollenpost", "count": 1 },
-      { "card": "trellisnake", "count": 3 },
-      { "card": "compostrich", "count": 2 },
-      { "card": "wickerbee", "count": 3 },
-      { "card": "quartermaster-odile", "count": 3 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "orchard-energy", "count": 21 }
+      {
+        "card": "pipkin",
+        "count": 3
+      },
+      {
+        "card": "graftail",
+        "count": 1
+      },
+      {
+        "card": "windfell",
+        "count": 3
+      },
+      {
+        "card": "ciderhorn",
+        "count": 2
+      },
+      {
+        "card": "barkling",
+        "count": 3
+      },
+      {
+        "card": "barkbarrow",
+        "count": 1
+      },
+      {
+        "card": "nettlekit",
+        "count": 2
+      },
+      {
+        "card": "nettlemane",
+        "count": 1
+      },
+      {
+        "card": "pollenpost",
+        "count": 1
+      },
+      {
+        "card": "trellisnake",
+        "count": 3
+      },
+      {
+        "card": "compostrich",
+        "count": 2
+      },
+      {
+        "card": "wickerbee",
+        "count": 3
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "orchard-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -187,24 +565,78 @@
     "tier": 2,
     "difficulty": "normal",
     "cards": [
-      { "card": "pipkin", "count": 4 },
-      { "card": "graftail", "count": 3 },
-      { "card": "boughmother", "count": 2 },
-      { "card": "windfell", "count": 2 },
-      { "card": "ciderhorn", "count": 1 },
-      { "card": "barkling", "count": 3 },
-      { "card": "barkbarrow", "count": 2 },
-      { "card": "nettlekit", "count": 4 },
-      { "card": "nettlemane", "count": 3 },
-      { "card": "pollenpost", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "windbreak", "count": 2 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "orchard-energy", "count": 18 }
+      {
+        "card": "pipkin",
+        "count": 4
+      },
+      {
+        "card": "graftail",
+        "count": 3
+      },
+      {
+        "card": "boughmother",
+        "count": 2
+      },
+      {
+        "card": "windfell",
+        "count": 2
+      },
+      {
+        "card": "ciderhorn",
+        "count": 1
+      },
+      {
+        "card": "barkling",
+        "count": 3
+      },
+      {
+        "card": "barkbarrow",
+        "count": 2
+      },
+      {
+        "card": "nettlekit",
+        "count": 4
+      },
+      {
+        "card": "nettlemane",
+        "count": 3
+      },
+      {
+        "card": "pollenpost",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "windbreak",
+        "count": 2
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "orchard-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -213,22 +645,70 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "pipkin", "count": 4 },
-      { "card": "graftail", "count": 3 },
-      { "card": "boughmother", "count": 3 },
-      { "card": "barkling", "count": 3 },
-      { "card": "barkbarrow", "count": 3 },
-      { "card": "nettlekit", "count": 4 },
-      { "card": "nettlemane", "count": 3 },
-      { "card": "old-rootstock", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "windbreak", "count": 3 },
-      { "card": "ballast-vest", "count": 2 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "crook-and-line", "count": 1 },
-      { "card": "orchard-energy", "count": 18 }
+      {
+        "card": "pipkin",
+        "count": 4
+      },
+      {
+        "card": "graftail",
+        "count": 3
+      },
+      {
+        "card": "boughmother",
+        "count": 3
+      },
+      {
+        "card": "barkling",
+        "count": 3
+      },
+      {
+        "card": "barkbarrow",
+        "count": 3
+      },
+      {
+        "card": "nettlekit",
+        "count": 4
+      },
+      {
+        "card": "nettlemane",
+        "count": 3
+      },
+      {
+        "card": "old-rootstock",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "windbreak",
+        "count": 3
+      },
+      {
+        "card": "ballast-vest",
+        "count": 2
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "crook-and-line",
+        "count": 1
+      },
+      {
+        "card": "orchard-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -237,23 +717,74 @@
     "tier": 1,
     "difficulty": "normal",
     "cards": [
-      { "card": "pebblet", "count": 4 },
-      { "card": "cairnhound", "count": 3 },
-      { "card": "slabbit", "count": 3 },
-      { "card": "slatehare", "count": 2 },
-      { "card": "gritgrub", "count": 3 },
-      { "card": "drillgrub", "count": 2 },
-      { "card": "chiselbeak", "count": 3 },
-      { "card": "masonjay", "count": 2 },
-      { "card": "gravelgator", "count": 1 },
-      { "card": "lintelope", "count": 1 },
-      { "card": "quartermaster-odile", "count": 2 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "quarry-energy", "count": 21 }
+      {
+        "card": "pebblet",
+        "count": 4
+      },
+      {
+        "card": "cairnhound",
+        "count": 3
+      },
+      {
+        "card": "slabbit",
+        "count": 3
+      },
+      {
+        "card": "slatehare",
+        "count": 2
+      },
+      {
+        "card": "gritgrub",
+        "count": 3
+      },
+      {
+        "card": "drillgrub",
+        "count": 2
+      },
+      {
+        "card": "chiselbeak",
+        "count": 3
+      },
+      {
+        "card": "masonjay",
+        "count": 2
+      },
+      {
+        "card": "gravelgator",
+        "count": 1
+      },
+      {
+        "card": "lintelope",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "quarry-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -262,24 +793,78 @@
     "tier": 2,
     "difficulty": "normal",
     "cards": [
-      { "card": "pebblet", "count": 4 },
-      { "card": "cairnhound", "count": 3 },
-      { "card": "tormammoth", "count": 1 },
-      { "card": "slabbit", "count": 3 },
-      { "card": "slatehare", "count": 2 },
-      { "card": "gritgrub", "count": 3 },
-      { "card": "drillgrub", "count": 2 },
-      { "card": "chiselbeak", "count": 3 },
-      { "card": "masonjay", "count": 2 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "cut-face", "count": 2 },
-      { "card": "sandbag-wall", "count": 1 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "quarry-energy", "count": 18 }
+      {
+        "card": "pebblet",
+        "count": 4
+      },
+      {
+        "card": "cairnhound",
+        "count": 3
+      },
+      {
+        "card": "tormammoth",
+        "count": 1
+      },
+      {
+        "card": "slabbit",
+        "count": 3
+      },
+      {
+        "card": "slatehare",
+        "count": 2
+      },
+      {
+        "card": "gritgrub",
+        "count": 3
+      },
+      {
+        "card": "drillgrub",
+        "count": 2
+      },
+      {
+        "card": "chiselbeak",
+        "count": 3
+      },
+      {
+        "card": "masonjay",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "cut-face",
+        "count": 2
+      },
+      {
+        "card": "sandbag-wall",
+        "count": 1
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "quarry-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -288,23 +873,74 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "pebblet", "count": 4 },
-      { "card": "cairnhound", "count": 3 },
-      { "card": "tormammoth", "count": 3 },
-      { "card": "slabbit", "count": 3 },
-      { "card": "slatehare", "count": 2 },
-      { "card": "chiselbeak", "count": 4 },
-      { "card": "masonjay", "count": 3 },
-      { "card": "the-overburden", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "cut-face", "count": 3 },
-      { "card": "lead-boots", "count": 2 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "route-map", "count": 1 },
-      { "card": "field-poultice", "count": 1 },
-      { "card": "quarry-energy", "count": 18 }
+      {
+        "card": "pebblet",
+        "count": 4
+      },
+      {
+        "card": "cairnhound",
+        "count": 3
+      },
+      {
+        "card": "tormammoth",
+        "count": 3
+      },
+      {
+        "card": "slabbit",
+        "count": 3
+      },
+      {
+        "card": "slatehare",
+        "count": 2
+      },
+      {
+        "card": "chiselbeak",
+        "count": 4
+      },
+      {
+        "card": "masonjay",
+        "count": 3
+      },
+      {
+        "card": "the-overburden",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "cut-face",
+        "count": 3
+      },
+      {
+        "card": "lead-boots",
+        "count": 2
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "route-map",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 1
+      },
+      {
+        "card": "quarry-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -313,24 +949,78 @@
     "tier": 1,
     "difficulty": "normal",
     "cards": [
-      { "card": "fuselet", "count": 3 },
-      { "card": "ampheron", "count": 2 },
-      { "card": "staticub", "count": 3 },
-      { "card": "surgebear", "count": 2 },
-      { "card": "ratchick", "count": 3 },
-      { "card": "ratchetah", "count": 2 },
-      { "card": "wattle", "count": 3 },
-      { "card": "kilowattle", "count": 2 },
-      { "card": "coilybara", "count": 2 },
-      { "card": "ohmster", "count": 2 },
-      { "card": "blinkbat", "count": 2 },
-      { "card": "quartermaster-odile", "count": 2 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "dynamo-energy", "count": 21 }
+      {
+        "card": "fuselet",
+        "count": 3
+      },
+      {
+        "card": "ampheron",
+        "count": 2
+      },
+      {
+        "card": "staticub",
+        "count": 3
+      },
+      {
+        "card": "surgebear",
+        "count": 2
+      },
+      {
+        "card": "ratchick",
+        "count": 3
+      },
+      {
+        "card": "ratchetah",
+        "count": 2
+      },
+      {
+        "card": "wattle",
+        "count": 3
+      },
+      {
+        "card": "kilowattle",
+        "count": 2
+      },
+      {
+        "card": "coilybara",
+        "count": 2
+      },
+      {
+        "card": "ohmster",
+        "count": 2
+      },
+      {
+        "card": "blinkbat",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "dynamo-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -339,25 +1029,82 @@
     "tier": 2,
     "difficulty": "normal",
     "cards": [
-      { "card": "fuselet", "count": 4 },
-      { "card": "ampheron", "count": 3 },
-      { "card": "galvanox", "count": 2 },
-      { "card": "staticub", "count": 2 },
-      { "card": "surgebear", "count": 1 },
-      { "card": "ratchick", "count": 4 },
-      { "card": "ratchetah", "count": 3 },
-      { "card": "wattle", "count": 2 },
-      { "card": "kilowattle", "count": 1 },
-      { "card": "coilybara", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "live-rail", "count": 2 },
-      { "card": "route-map", "count": 2 },
-      { "card": "ash-scoop", "count": 1 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "dynamo-energy", "count": 18 }
+      {
+        "card": "fuselet",
+        "count": 4
+      },
+      {
+        "card": "ampheron",
+        "count": 3
+      },
+      {
+        "card": "galvanox",
+        "count": 2
+      },
+      {
+        "card": "staticub",
+        "count": 2
+      },
+      {
+        "card": "surgebear",
+        "count": 1
+      },
+      {
+        "card": "ratchick",
+        "count": 4
+      },
+      {
+        "card": "ratchetah",
+        "count": 3
+      },
+      {
+        "card": "wattle",
+        "count": 2
+      },
+      {
+        "card": "kilowattle",
+        "count": 1
+      },
+      {
+        "card": "coilybara",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "live-rail",
+        "count": 2
+      },
+      {
+        "card": "route-map",
+        "count": 2
+      },
+      {
+        "card": "ash-scoop",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "dynamo-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -366,22 +1113,70 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "fuselet", "count": 4 },
-      { "card": "ampheron", "count": 3 },
-      { "card": "galvanox", "count": 3 },
-      { "card": "ratchick", "count": 4 },
-      { "card": "ratchetah", "count": 4 },
-      { "card": "wattle", "count": 3 },
-      { "card": "kilowattle", "count": 2 },
-      { "card": "main-breaker", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "live-rail", "count": 3 },
-      { "card": "whetted-clasp", "count": 3 },
-      { "card": "crook-and-line", "count": 1 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "dynamo-energy", "count": 17 }
+      {
+        "card": "fuselet",
+        "count": 4
+      },
+      {
+        "card": "ampheron",
+        "count": 3
+      },
+      {
+        "card": "galvanox",
+        "count": 3
+      },
+      {
+        "card": "ratchick",
+        "count": 4
+      },
+      {
+        "card": "ratchetah",
+        "count": 4
+      },
+      {
+        "card": "wattle",
+        "count": 3
+      },
+      {
+        "card": "kilowattle",
+        "count": 2
+      },
+      {
+        "card": "main-breaker",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "live-rail",
+        "count": 3
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 3
+      },
+      {
+        "card": "crook-and-line",
+        "count": 1
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "dynamo-energy",
+        "count": 17
+      }
     ]
   },
   {
@@ -390,23 +1185,74 @@
     "tier": 1,
     "difficulty": "normal",
     "cards": [
-      { "card": "bobbinch", "count": 3 },
-      { "card": "shuttlewing", "count": 2 },
-      { "card": "threadpole", "count": 3 },
-      { "card": "weftoad", "count": 2 },
-      { "card": "tuftlet", "count": 3 },
-      { "card": "pileram", "count": 2 },
-      { "card": "pinpup", "count": 3 },
-      { "card": "tailorhound", "count": 2 },
-      { "card": "mothball", "count": 2 },
-      { "card": "selvedger", "count": 2 },
-      { "card": "quartermaster-odile", "count": 3 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 2 },
-      { "card": "loom-energy", "count": 21 }
+      {
+        "card": "bobbinch",
+        "count": 3
+      },
+      {
+        "card": "shuttlewing",
+        "count": 2
+      },
+      {
+        "card": "threadpole",
+        "count": 3
+      },
+      {
+        "card": "weftoad",
+        "count": 2
+      },
+      {
+        "card": "tuftlet",
+        "count": 3
+      },
+      {
+        "card": "pileram",
+        "count": 2
+      },
+      {
+        "card": "pinpup",
+        "count": 3
+      },
+      {
+        "card": "tailorhound",
+        "count": 2
+      },
+      {
+        "card": "mothball",
+        "count": 2
+      },
+      {
+        "card": "selvedger",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 2
+      },
+      {
+        "card": "loom-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -415,25 +1261,82 @@
     "tier": 2,
     "difficulty": "hard",
     "cards": [
-      { "card": "bobbinch", "count": 4 },
-      { "card": "shuttlewing", "count": 3 },
-      { "card": "tapestriarch", "count": 1 },
-      { "card": "threadpole", "count": 2 },
-      { "card": "weftoad", "count": 1 },
-      { "card": "tuftlet", "count": 3 },
-      { "card": "pileram", "count": 2 },
-      { "card": "pinpup", "count": 4 },
-      { "card": "tailorhound", "count": 3 },
-      { "card": "knotter", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "rope-bridge", "count": 1 },
-      { "card": "still-basin", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "loom-energy", "count": 18 }
+      {
+        "card": "bobbinch",
+        "count": 4
+      },
+      {
+        "card": "shuttlewing",
+        "count": 3
+      },
+      {
+        "card": "tapestriarch",
+        "count": 1
+      },
+      {
+        "card": "threadpole",
+        "count": 2
+      },
+      {
+        "card": "weftoad",
+        "count": 1
+      },
+      {
+        "card": "tuftlet",
+        "count": 3
+      },
+      {
+        "card": "pileram",
+        "count": 2
+      },
+      {
+        "card": "pinpup",
+        "count": 4
+      },
+      {
+        "card": "tailorhound",
+        "count": 3
+      },
+      {
+        "card": "knotter",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "rope-bridge",
+        "count": 1
+      },
+      {
+        "card": "still-basin",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "loom-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -442,22 +1345,70 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "bobbinch", "count": 4 },
-      { "card": "shuttlewing", "count": 3 },
-      { "card": "tapestriarch", "count": 3 },
-      { "card": "tuftlet", "count": 4 },
-      { "card": "pileram", "count": 3 },
-      { "card": "pinpup", "count": 4 },
-      { "card": "tailorhound", "count": 3 },
-      { "card": "the-long-weaver", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "whetted-clasp", "count": 3 },
-      { "card": "crook-and-line", "count": 2 },
-      { "card": "still-basin", "count": 1 },
-      { "card": "scout-petra", "count": 1 },
-      { "card": "loom-energy", "count": 18 }
+      {
+        "card": "bobbinch",
+        "count": 4
+      },
+      {
+        "card": "shuttlewing",
+        "count": 3
+      },
+      {
+        "card": "tapestriarch",
+        "count": 3
+      },
+      {
+        "card": "tuftlet",
+        "count": 4
+      },
+      {
+        "card": "pileram",
+        "count": 3
+      },
+      {
+        "card": "pinpup",
+        "count": 4
+      },
+      {
+        "card": "tailorhound",
+        "count": 3
+      },
+      {
+        "card": "the-long-weaver",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 3
+      },
+      {
+        "card": "crook-and-line",
+        "count": 2
+      },
+      {
+        "card": "still-basin",
+        "count": 1
+      },
+      {
+        "card": "scout-petra",
+        "count": 1
+      },
+      {
+        "card": "loom-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -466,24 +1417,78 @@
     "tier": 1,
     "difficulty": "hard",
     "cards": [
-      { "card": "pealkin", "count": 3 },
-      { "card": "carillion", "count": 2 },
-      { "card": "campanarch", "count": 1 },
-      { "card": "clapperjack", "count": 3 },
-      { "card": "tollhound", "count": 2 },
-      { "card": "steepling", "count": 3 },
-      { "card": "spirehawk", "count": 2 },
-      { "card": "lambell", "count": 3 },
-      { "card": "bellwether", "count": 2 },
-      { "card": "dongoose", "count": 2 },
-      { "card": "ropetail", "count": 2 },
-      { "card": "quartermaster-odile", "count": 3 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "belfry-energy", "count": 21 }
+      {
+        "card": "pealkin",
+        "count": 3
+      },
+      {
+        "card": "carillion",
+        "count": 2
+      },
+      {
+        "card": "campanarch",
+        "count": 1
+      },
+      {
+        "card": "clapperjack",
+        "count": 3
+      },
+      {
+        "card": "tollhound",
+        "count": 2
+      },
+      {
+        "card": "steepling",
+        "count": 3
+      },
+      {
+        "card": "spirehawk",
+        "count": 2
+      },
+      {
+        "card": "lambell",
+        "count": 3
+      },
+      {
+        "card": "bellwether",
+        "count": 2
+      },
+      {
+        "card": "dongoose",
+        "count": 2
+      },
+      {
+        "card": "ropetail",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "belfry-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -492,25 +1497,82 @@
     "tier": 2,
     "difficulty": "hard",
     "cards": [
-      { "card": "pealkin", "count": 4 },
-      { "card": "carillion", "count": 3 },
-      { "card": "campanarch", "count": 2 },
-      { "card": "clapperjack", "count": 3 },
-      { "card": "tollhound", "count": 2 },
-      { "card": "steepling", "count": 1 },
-      { "card": "spirehawk", "count": 1 },
-      { "card": "lambell", "count": 3 },
-      { "card": "bellwether", "count": 2 },
-      { "card": "curfewl", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "evensong-tower", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 1 },
-      { "card": "belfry-energy", "count": 18 }
+      {
+        "card": "pealkin",
+        "count": 4
+      },
+      {
+        "card": "carillion",
+        "count": 3
+      },
+      {
+        "card": "campanarch",
+        "count": 2
+      },
+      {
+        "card": "clapperjack",
+        "count": 3
+      },
+      {
+        "card": "tollhound",
+        "count": 2
+      },
+      {
+        "card": "steepling",
+        "count": 1
+      },
+      {
+        "card": "spirehawk",
+        "count": 1
+      },
+      {
+        "card": "lambell",
+        "count": 3
+      },
+      {
+        "card": "bellwether",
+        "count": 2
+      },
+      {
+        "card": "curfewl",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "evensong-tower",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 1
+      },
+      {
+        "card": "belfry-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -519,23 +1581,74 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "pealkin", "count": 4 },
-      { "card": "carillion", "count": 4 },
-      { "card": "campanarch", "count": 3 },
-      { "card": "clapperjack", "count": 3 },
-      { "card": "tollhound", "count": 3 },
-      { "card": "lambell", "count": 3 },
-      { "card": "bellwether", "count": 2 },
-      { "card": "old-midnight", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "evensong-tower", "count": 3 },
-      { "card": "whetted-clasp", "count": 3 },
-      { "card": "auctioneer-lorne", "count": 1 },
-      { "card": "scout-petra", "count": 1 },
-      { "card": "field-poultice", "count": 1 },
-      { "card": "belfry-energy", "count": 18 }
+      {
+        "card": "pealkin",
+        "count": 4
+      },
+      {
+        "card": "carillion",
+        "count": 4
+      },
+      {
+        "card": "campanarch",
+        "count": 3
+      },
+      {
+        "card": "clapperjack",
+        "count": 3
+      },
+      {
+        "card": "tollhound",
+        "count": 3
+      },
+      {
+        "card": "lambell",
+        "count": 3
+      },
+      {
+        "card": "bellwether",
+        "count": 2
+      },
+      {
+        "card": "old-midnight",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "evensong-tower",
+        "count": 3
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 3
+      },
+      {
+        "card": "auctioneer-lorne",
+        "count": 1
+      },
+      {
+        "card": "scout-petra",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 1
+      },
+      {
+        "card": "belfry-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -544,24 +1657,78 @@
     "tier": 1,
     "difficulty": "hard",
     "cards": [
-      { "card": "gloamkit", "count": 3 },
-      { "card": "vesperine", "count": 2 },
-      { "card": "nocturnarch", "count": 1 },
-      { "card": "cobwick", "count": 3 },
-      { "card": "cobwraith", "count": 2 },
-      { "card": "hushmouse", "count": 3 },
-      { "card": "hushowl", "count": 2 },
-      { "card": "burrowisp", "count": 3 },
-      { "card": "barrowight", "count": 2 },
-      { "card": "umbrat", "count": 2 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "field-poultice", "count": 2 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "lights-out", "count": 1 },
-      { "card": "satchelope", "count": 3 },
-      { "card": "packmoth", "count": 3 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "hollow-energy", "count": 21 }
+      {
+        "card": "gloamkit",
+        "count": 3
+      },
+      {
+        "card": "vesperine",
+        "count": 2
+      },
+      {
+        "card": "nocturnarch",
+        "count": 1
+      },
+      {
+        "card": "cobwick",
+        "count": 3
+      },
+      {
+        "card": "cobwraith",
+        "count": 2
+      },
+      {
+        "card": "hushmouse",
+        "count": 3
+      },
+      {
+        "card": "hushowl",
+        "count": 2
+      },
+      {
+        "card": "burrowisp",
+        "count": 3
+      },
+      {
+        "card": "barrowight",
+        "count": 2
+      },
+      {
+        "card": "umbrat",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "lights-out",
+        "count": 1
+      },
+      {
+        "card": "satchelope",
+        "count": 3
+      },
+      {
+        "card": "packmoth",
+        "count": 3
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "hollow-energy",
+        "count": 21
+      }
     ]
   },
   {
@@ -570,24 +1737,78 @@
     "tier": 2,
     "difficulty": "hard",
     "cards": [
-      { "card": "gloamkit", "count": 4 },
-      { "card": "vesperine", "count": 3 },
-      { "card": "nocturnarch", "count": 2 },
-      { "card": "cobwick", "count": 4 },
-      { "card": "cobwraith", "count": 3 },
-      { "card": "hushmouse", "count": 3 },
-      { "card": "hushowl", "count": 2 },
-      { "card": "burrowisp", "count": 2 },
-      { "card": "barrowight", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "lights-out", "count": 2 },
-      { "card": "whetted-clasp", "count": 1 },
-      { "card": "crook-and-line", "count": 1 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "hollow-energy", "count": 18 }
+      {
+        "card": "gloamkit",
+        "count": 4
+      },
+      {
+        "card": "vesperine",
+        "count": 3
+      },
+      {
+        "card": "nocturnarch",
+        "count": 2
+      },
+      {
+        "card": "cobwick",
+        "count": 4
+      },
+      {
+        "card": "cobwraith",
+        "count": 3
+      },
+      {
+        "card": "hushmouse",
+        "count": 3
+      },
+      {
+        "card": "hushowl",
+        "count": 2
+      },
+      {
+        "card": "burrowisp",
+        "count": 2
+      },
+      {
+        "card": "barrowight",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "lights-out",
+        "count": 2
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 1
+      },
+      {
+        "card": "crook-and-line",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "hollow-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -596,21 +1817,66 @@
     "tier": 3,
     "difficulty": "hard",
     "cards": [
-      { "card": "gloamkit", "count": 4 },
-      { "card": "vesperine", "count": 4 },
-      { "card": "nocturnarch", "count": 3 },
-      { "card": "cobwick", "count": 4 },
-      { "card": "cobwraith", "count": 3 },
-      { "card": "hushmouse", "count": 3 },
-      { "card": "hushowl", "count": 2 },
-      { "card": "the-unlit-king", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "lights-out", "count": 3 },
-      { "card": "whetted-clasp", "count": 3 },
-      { "card": "auctioneer-lorne", "count": 2 },
-      { "card": "hollow-energy", "count": 18 }
+      {
+        "card": "gloamkit",
+        "count": 4
+      },
+      {
+        "card": "vesperine",
+        "count": 4
+      },
+      {
+        "card": "nocturnarch",
+        "count": 3
+      },
+      {
+        "card": "cobwick",
+        "count": 4
+      },
+      {
+        "card": "cobwraith",
+        "count": 3
+      },
+      {
+        "card": "hushmouse",
+        "count": 3
+      },
+      {
+        "card": "hushowl",
+        "count": 2
+      },
+      {
+        "card": "the-unlit-king",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "lights-out",
+        "count": 3
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 3
+      },
+      {
+        "card": "auctioneer-lorne",
+        "count": 2
+      },
+      {
+        "card": "hollow-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -619,22 +1885,70 @@
     "tier": 0,
     "difficulty": "normal",
     "cards": [
-      { "card": "crocklet", "count": 4 },
-      { "card": "glazehog", "count": 3 },
-      { "card": "kilnarch", "count": 2 },
-      { "card": "wickit", "count": 3 },
-      { "card": "taperwolf", "count": 3 },
-      { "card": "flintern", "count": 2 },
-      { "card": "vitrifawn", "count": 4 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "slag-yard", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "kiln-energy", "count": 18 }
+      {
+        "card": "crocklet",
+        "count": 4
+      },
+      {
+        "card": "glazehog",
+        "count": 3
+      },
+      {
+        "card": "kilnarch",
+        "count": 2
+      },
+      {
+        "card": "wickit",
+        "count": 3
+      },
+      {
+        "card": "taperwolf",
+        "count": 3
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "vitrifawn",
+        "count": 4
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "slag-yard",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "kiln-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -643,22 +1957,70 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "crocklet", "count": 4 },
-      { "card": "glazehog", "count": 4 },
-      { "card": "kilnarch", "count": 1 },
-      { "card": "wickit", "count": 3 },
-      { "card": "taperwolf", "count": 3 },
-      { "card": "kilnarch-unbound", "count": 3 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 4 },
-      { "card": "seek-whistle", "count": 2 },
-      { "card": "slag-yard", "count": 2 },
-      { "card": "ash-scoop", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "kiln-energy", "count": 18 }
+      {
+        "card": "crocklet",
+        "count": 4
+      },
+      {
+        "card": "glazehog",
+        "count": 4
+      },
+      {
+        "card": "kilnarch",
+        "count": 1
+      },
+      {
+        "card": "wickit",
+        "count": 3
+      },
+      {
+        "card": "taperwolf",
+        "count": 3
+      },
+      {
+        "card": "kilnarch-unbound",
+        "count": 3
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 4
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "slag-yard",
+        "count": 2
+      },
+      {
+        "card": "ash-scoop",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "kiln-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -667,22 +2029,70 @@
     "tier": 0,
     "difficulty": "normal",
     "cards": [
-      { "card": "puddlink", "count": 4 },
-      { "card": "reedlynx", "count": 3 },
-      { "card": "marshmonarch", "count": 2 },
-      { "card": "dewbit", "count": 4 },
-      { "card": "fogstag", "count": 3 },
-      { "card": "siltcrab", "count": 2 },
-      { "card": "bogbastion", "count": 1 },
-      { "card": "rag-picker", "count": 4 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "route-map", "count": 2 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "tarn-energy", "count": 18 }
+      {
+        "card": "puddlink",
+        "count": 4
+      },
+      {
+        "card": "reedlynx",
+        "count": 3
+      },
+      {
+        "card": "marshmonarch",
+        "count": 2
+      },
+      {
+        "card": "dewbit",
+        "count": 4
+      },
+      {
+        "card": "fogstag",
+        "count": 3
+      },
+      {
+        "card": "siltcrab",
+        "count": 2
+      },
+      {
+        "card": "bogbastion",
+        "count": 1
+      },
+      {
+        "card": "rag-picker",
+        "count": 4
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "route-map",
+        "count": 2
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "tarn-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -691,22 +2101,70 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "pipkin", "count": 4 },
-      { "card": "graftail", "count": 3 },
-      { "card": "boughmother", "count": 2 },
-      { "card": "nettlekit", "count": 4 },
-      { "card": "nettlemane", "count": 3 },
-      { "card": "thornwright", "count": 4 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "crook-and-line", "count": 2 },
-      { "card": "windbreak", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 1 },
-      { "card": "orchard-energy", "count": 18 }
+      {
+        "card": "pipkin",
+        "count": 4
+      },
+      {
+        "card": "graftail",
+        "count": 3
+      },
+      {
+        "card": "boughmother",
+        "count": 2
+      },
+      {
+        "card": "nettlekit",
+        "count": 4
+      },
+      {
+        "card": "nettlemane",
+        "count": 3
+      },
+      {
+        "card": "thornwright",
+        "count": 4
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "crook-and-line",
+        "count": 2
+      },
+      {
+        "card": "windbreak",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 1
+      },
+      {
+        "card": "orchard-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -715,23 +2173,74 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "pebblet", "count": 4 },
-      { "card": "cairnhound", "count": 3 },
-      { "card": "tormammoth", "count": 3 },
-      { "card": "chiselbeak", "count": 3 },
-      { "card": "masonjay", "count": 2 },
-      { "card": "the-overburden", "count": 1 },
-      { "card": "the-keystone", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "cut-face", "count": 3 },
-      { "card": "lead-boots", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "quarry-energy", "count": 18 }
+      {
+        "card": "pebblet",
+        "count": 4
+      },
+      {
+        "card": "cairnhound",
+        "count": 3
+      },
+      {
+        "card": "tormammoth",
+        "count": 3
+      },
+      {
+        "card": "chiselbeak",
+        "count": 3
+      },
+      {
+        "card": "masonjay",
+        "count": 2
+      },
+      {
+        "card": "the-overburden",
+        "count": 1
+      },
+      {
+        "card": "the-keystone",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "cut-face",
+        "count": 3
+      },
+      {
+        "card": "lead-boots",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "quarry-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -740,22 +2249,70 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "pebblet", "count": 4 },
-      { "card": "cairnhound", "count": 3 },
-      { "card": "tormammoth", "count": 2 },
-      { "card": "gritgrub", "count": 3 },
-      { "card": "drillgrub", "count": 2 },
-      { "card": "chiselbeak", "count": 3 },
-      { "card": "masonjay", "count": 2 },
-      { "card": "surveyors-mark", "count": 4 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "cut-face", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 2 },
-      { "card": "quarry-energy", "count": 18 }
+      {
+        "card": "pebblet",
+        "count": 4
+      },
+      {
+        "card": "cairnhound",
+        "count": 3
+      },
+      {
+        "card": "tormammoth",
+        "count": 2
+      },
+      {
+        "card": "gritgrub",
+        "count": 3
+      },
+      {
+        "card": "drillgrub",
+        "count": 2
+      },
+      {
+        "card": "chiselbeak",
+        "count": 3
+      },
+      {
+        "card": "masonjay",
+        "count": 2
+      },
+      {
+        "card": "surveyors-mark",
+        "count": 4
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "cut-face",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 2
+      },
+      {
+        "card": "quarry-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -764,22 +2321,70 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "fuselet", "count": 4 },
-      { "card": "ampheron", "count": 3 },
-      { "card": "galvanox", "count": 2 },
-      { "card": "ratchick", "count": 4 },
-      { "card": "ratchetah", "count": 3 },
-      { "card": "jackpotamus", "count": 4 },
-      { "card": "master-fuse", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "live-rail", "count": 3 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 1 },
-      { "card": "dynamo-energy", "count": 18 }
+      {
+        "card": "fuselet",
+        "count": 4
+      },
+      {
+        "card": "ampheron",
+        "count": 3
+      },
+      {
+        "card": "galvanox",
+        "count": 2
+      },
+      {
+        "card": "ratchick",
+        "count": 4
+      },
+      {
+        "card": "ratchetah",
+        "count": 3
+      },
+      {
+        "card": "jackpotamus",
+        "count": 4
+      },
+      {
+        "card": "master-fuse",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "live-rail",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 1
+      },
+      {
+        "card": "dynamo-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -788,21 +2393,66 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "bobbinch", "count": 4 },
-      { "card": "shuttlewing", "count": 3 },
-      { "card": "tapestriarch", "count": 2 },
-      { "card": "pinpup", "count": 4 },
-      { "card": "tailorhound", "count": 3 },
-      { "card": "swarmstitch", "count": 4 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 4 },
-      { "card": "whetted-clasp", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 2 },
-      { "card": "loom-energy", "count": 18 }
+      {
+        "card": "bobbinch",
+        "count": 4
+      },
+      {
+        "card": "shuttlewing",
+        "count": 3
+      },
+      {
+        "card": "tapestriarch",
+        "count": 2
+      },
+      {
+        "card": "pinpup",
+        "count": 4
+      },
+      {
+        "card": "tailorhound",
+        "count": 3
+      },
+      {
+        "card": "swarmstitch",
+        "count": 4
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 4
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 2
+      },
+      {
+        "card": "loom-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -811,23 +2461,74 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "pealkin", "count": 4 },
-      { "card": "carillion", "count": 3 },
-      { "card": "campanarch", "count": 3 },
-      { "card": "lambell", "count": 3 },
-      { "card": "bellwether", "count": 2 },
-      { "card": "curfewl", "count": 2 },
-      { "card": "hush-order", "count": 4 },
-      { "card": "the-thirteenth-stroke", "count": 1 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 2 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "ballast-vest", "count": 2 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 3 },
-      { "card": "foreman-greta", "count": 1 },
-      { "card": "belfry-energy", "count": 18 }
+      {
+        "card": "pealkin",
+        "count": 4
+      },
+      {
+        "card": "carillion",
+        "count": 3
+      },
+      {
+        "card": "campanarch",
+        "count": 3
+      },
+      {
+        "card": "lambell",
+        "count": 3
+      },
+      {
+        "card": "bellwether",
+        "count": 2
+      },
+      {
+        "card": "curfewl",
+        "count": 2
+      },
+      {
+        "card": "hush-order",
+        "count": 4
+      },
+      {
+        "card": "the-thirteenth-stroke",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "ballast-vest",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 1
+      },
+      {
+        "card": "belfry-energy",
+        "count": 18
+      }
     ]
   },
   {
@@ -836,22 +2537,470 @@
     "tier": 0,
     "difficulty": "hard",
     "cards": [
-      { "card": "gloamkit", "count": 4 },
-      { "card": "vesperine", "count": 4 },
-      { "card": "nocturnarch", "count": 3 },
-      { "card": "cobwick", "count": 4 },
-      { "card": "cobwraith", "count": 3 },
-      { "card": "the-unlit-king", "count": 1 },
-      { "card": "last-call", "count": 3 },
-      { "card": "quartermaster-odile", "count": 4 },
-      { "card": "courier-tam", "count": 3 },
-      { "card": "seek-whistle", "count": 3 },
-      { "card": "lights-out", "count": 3 },
-      { "card": "whetted-clasp", "count": 1 },
-      { "card": "field-poultice", "count": 3 },
-      { "card": "medic-bram", "count": 2 },
-      { "card": "iron-rations", "count": 1 },
-      { "card": "hollow-energy", "count": 18 }
+      {
+        "card": "gloamkit",
+        "count": 4
+      },
+      {
+        "card": "vesperine",
+        "count": 4
+      },
+      {
+        "card": "nocturnarch",
+        "count": 3
+      },
+      {
+        "card": "cobwick",
+        "count": 4
+      },
+      {
+        "card": "cobwraith",
+        "count": 3
+      },
+      {
+        "card": "the-unlit-king",
+        "count": 1
+      },
+      {
+        "card": "last-call",
+        "count": 3
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "lights-out",
+        "count": 3
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 1
+      },
+      {
+        "card": "hollow-energy",
+        "count": 18
+      }
+    ]
+  },
+  {
+    "id": "marl-c3",
+    "name": "Gutter Draft",
+    "tier": 0,
+    "difficulty": "normal",
+    "cards": [
+      {
+        "card": "cinderlock",
+        "count": 4
+      },
+      {
+        "card": "sootveil",
+        "count": 4
+      },
+      {
+        "card": "crocklet",
+        "count": 3
+      },
+      {
+        "card": "glazehog",
+        "count": 2
+      },
+      {
+        "card": "kilnarch",
+        "count": 1
+      },
+      {
+        "card": "wickit",
+        "count": 2
+      },
+      {
+        "card": "taperwolf",
+        "count": 2
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "vitrifawn",
+        "count": 3
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 3
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "slag-yard",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 3
+      },
+      {
+        "card": "foreman-greta",
+        "count": 1
+      },
+      {
+        "card": "kiln-energy",
+        "count": 18
+      }
+    ]
+  },
+  {
+    "id": "juno-1",
+    "name": "Practice Partner",
+    "tier": 0,
+    "difficulty": "easy",
+    "cards": [
+      {
+        "card": "crocklet",
+        "count": 3
+      },
+      {
+        "card": "wickit",
+        "count": 3
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "pugmill-pup",
+        "count": 2
+      },
+      {
+        "card": "glazehog",
+        "count": 2
+      },
+      {
+        "card": "fuselet",
+        "count": 2
+      },
+      {
+        "card": "ratchick",
+        "count": 2
+      },
+      {
+        "card": "staticub",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 2
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 2
+      },
+      {
+        "card": "satchelope",
+        "count": 2
+      },
+      {
+        "card": "packmoth",
+        "count": 2
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "kiln-energy",
+        "count": 15
+      },
+      {
+        "card": "dynamo-energy",
+        "count": 15
+      }
+    ]
+  },
+  {
+    "id": "juno-2",
+    "name": "Live Circuit",
+    "tier": 0,
+    "difficulty": "normal",
+    "cards": [
+      {
+        "card": "crocklet",
+        "count": 3
+      },
+      {
+        "card": "wickit",
+        "count": 3
+      },
+      {
+        "card": "taperwolf",
+        "count": 2
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "glazehog",
+        "count": 2
+      },
+      {
+        "card": "kilnarch",
+        "count": 1
+      },
+      {
+        "card": "fuselet",
+        "count": 3
+      },
+      {
+        "card": "ratchick",
+        "count": 3
+      },
+      {
+        "card": "ampheron",
+        "count": 2
+      },
+      {
+        "card": "ratchetah",
+        "count": 2
+      },
+      {
+        "card": "wattle",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 3
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 2
+      },
+      {
+        "card": "live-rail",
+        "count": 1
+      },
+      {
+        "card": "slag-yard",
+        "count": 1
+      },
+      {
+        "card": "kiln-energy",
+        "count": 12
+      },
+      {
+        "card": "dynamo-energy",
+        "count": 12
+      }
+    ]
+  },
+  {
+    "id": "juno-3",
+    "name": "Final Spark",
+    "tier": 0,
+    "difficulty": "hard",
+    "cards": [
+      {
+        "card": "crocklet",
+        "count": 4
+      },
+      {
+        "card": "wickit",
+        "count": 4
+      },
+      {
+        "card": "taperwolf",
+        "count": 3
+      },
+      {
+        "card": "kilnarch",
+        "count": 2
+      },
+      {
+        "card": "bellowyrm",
+        "count": 1
+      },
+      {
+        "card": "fuselet",
+        "count": 4
+      },
+      {
+        "card": "ratchick",
+        "count": 4
+      },
+      {
+        "card": "ratchetah",
+        "count": 3
+      },
+      {
+        "card": "ampheron",
+        "count": 2
+      },
+      {
+        "card": "galvanox",
+        "count": 1
+      },
+      {
+        "card": "kilowattle",
+        "count": 1
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 4
+      },
+      {
+        "card": "courier-tam",
+        "count": 3
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "whetted-clasp",
+        "count": 2
+      },
+      {
+        "card": "main-breaker",
+        "count": 1
+      },
+      {
+        "card": "live-rail",
+        "count": 1
+      },
+      {
+        "card": "field-poultice",
+        "count": 1
+      },
+      {
+        "card": "kiln-energy",
+        "count": 8
+      },
+      {
+        "card": "dynamo-energy",
+        "count": 8
+      }
+    ]
+  },
+  {
+    "id": "isolde-c2",
+    "name": "Slack Water",
+    "tier": 0,
+    "difficulty": "normal",
+    "cards": [
+      {
+        "card": "ashfall",
+        "count": 4
+      },
+      {
+        "card": "cinderlock",
+        "count": 3
+      },
+      {
+        "card": "sootveil",
+        "count": 3
+      },
+      {
+        "card": "crocklet",
+        "count": 4
+      },
+      {
+        "card": "glazehog",
+        "count": 2
+      },
+      {
+        "card": "wickit",
+        "count": 3
+      },
+      {
+        "card": "taperwolf",
+        "count": 2
+      },
+      {
+        "card": "flintern",
+        "count": 2
+      },
+      {
+        "card": "vitrifawn",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 3
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "grounds-sweep",
+        "count": 3
+      },
+      {
+        "card": "cold-audit",
+        "count": 2
+      },
+      {
+        "card": "slag-yard",
+        "count": 1
+      },
+      {
+        "card": "kiln-energy",
+        "count": 18
+      }
     ]
   }
 ]
