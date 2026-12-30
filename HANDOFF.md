@@ -199,7 +199,7 @@ Win rate of a normal-level AI playing the unmodified starter deck, 40 duels each
 | 8 | 38% | 25% | 18% |
 
 ## Next steps
-1. TODO(M9): Art for 186 seed cards (leaders, rival and shopkeepers are done: art:leader:1..17). Generated portraits do not match the map sprites.
+1. TODO(M9): Art for 186 seed cards (done in M14: real Mega Evolution scans via `npm run art:cards`; leaders, rival and shopkeepers are art:leader:1..17). Portraits do not match the map sprites.
 2. TODO(M9): Teach the importer the manual phrases, starting with stadiums and "when you play this to evolve" triggers. The second needs an optional ("you may") prompt in the engine first.
 3. TODO(M9): Duels against the rival. She has a story but no deck.
 4. TODO(M9): Sound, starting with the pack tear, the hit reveal and coins.
@@ -216,3 +216,12 @@ Win rate of a normal-level AI playing the unmodified starter deck, 40 duels each
 - Sound: 12 cues in public/audio/sfx-<cue>.mp3 played through src/ui/sfx.ts; mute switch in the Save screen. Music: public/audio/music-world.mp3 and music-duel.mp3 looped by src/ui/music.ts (title and save are silent).
 - Art: art:leader:1..9 (leaders + rival) and art:leader:10..17 (shopkeepers) now point at generated portraits; art:splash:title -> art/splash.png; art:pack:<packId> -> art/packs/<packId>.png (new artKey family, schema regenerated).
 - TODO(M14): the rival has no door of her own; more pass-6 wording (optional "you may" prompts, prevent-all-from-basic); music for shop/boss; 186 card-placeholder slots remain.
+
+## M14: real card art for the whole seed set (no generated images)
+
+- New pipeline: `scripts/import-tcg-art.ts` (pure: matching, crop math, PNG decode/resample/encode) + `scripts/import-tcg-art-scan.ts` (`npm run art:cards`). It reads every `content/cards*.json`, pulls the current Mega Evolution block from TCGdex (me01, me02, me02.5, me03, me04, me05, me06, 30th, mee, mep), and gives each of the 186 seed cards its own real card: same type + stage for creatures, same trainer type for trainers, the eight themed Energies for energy.
+- Each scan (600x825) is cropped to the 63:88 face — the illustration window for regular cards, the full face for full-art rarities — area-resampled to 189x264 and written to `public/art/cards/<id>.png`. `public/art/card-art.json` records the match (tcgId, name, setId, art path); `public/art/manifest.json` carries `art:card:<id>` for all 186.
+- No generated image is used for a card face any more; the random CC0-style fallback in `src/art/placeholder.ts` stays as the safety net for imported cards that have no art yet.
+- Tests: `scripts/import-tcg-art.test.ts` (matching rules, determinism, no reuse, crop stays on the scan and keeps 63:88, PNG round trip, and that the committed map + files + manifest agree for all 186).
+- To re-run: `npm run art:cards` (scans cache in the OS temp folder, so a second run is offline).
+

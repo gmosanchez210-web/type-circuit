@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "schema": "tsx scripts/gen-schema.ts",
     "art": "tsx scripts/gen-art.ts",
+    "art:cards": "tsx scripts/import-tcg-art-scan.ts",
     "validate:content": "tsx scripts/validate-content.ts",
     "audit:seed": "tsx scripts/import-tcg-audit.ts",
     "import": "node scripts/import-tcg.mjs",

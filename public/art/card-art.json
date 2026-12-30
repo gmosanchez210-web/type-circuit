@@ -1,0 +1,1118 @@
+{
+  "crocklet": {
+    "tcgId": "me06-022",
+    "name": "Torkoal",
+    "setId": "me06",
+    "art": "art/cards/crocklet.png"
+  },
+  "glazehog": {
+    "tcgId": "me01-020",
+    "name": "Ninetales",
+    "setId": "me01",
+    "art": "art/cards/glazehog.png"
+  },
+  "kilnarch": {
+    "tcgId": "me03-091",
+    "name": "Talonflame",
+    "setId": "me03",
+    "art": "art/cards/kilnarch.png"
+  },
+  "wickit": {
+    "tcgId": "me02.5-029",
+    "name": "Tepig",
+    "setId": "me02.5",
+    "art": "art/cards/wickit.png"
+  },
+  "taperwolf": {
+    "tcgId": "me02-016",
+    "name": "Darmanitan",
+    "setId": "me02",
+    "art": "art/cards/taperwolf.png"
+  },
+  "brickmole": {
+    "tcgId": "30th-013",
+    "name": "Victini",
+    "setId": "30th",
+    "art": "art/cards/brickmole.png"
+  },
+  "masonback": {
+    "tcgId": "me06-019",
+    "name": "Arcanine",
+    "setId": "me06",
+    "art": "art/cards/masonback.png"
+  },
+  "flintern": {
+    "tcgId": "me06-020",
+    "name": "Magmar",
+    "setId": "me06",
+    "art": "art/cards/flintern.png"
+  },
+  "smeltoad": {
+    "tcgId": "me01-025",
+    "name": "Volcanion",
+    "setId": "me01",
+    "art": "art/cards/smeltoad.png"
+  },
+  "bellowyrm": {
+    "tcgId": "me06-119",
+    "name": "Heat Rotom ex",
+    "setId": "me06",
+    "art": "art/cards/bellowyrm.png"
+  },
+  "puddlink": {
+    "tcgId": "30th-022",
+    "name": "Wishiwashi",
+    "setId": "30th",
+    "art": "art/cards/puddlink.png"
+  },
+  "reedlynx": {
+    "tcgId": "me05-014",
+    "name": "Seaking",
+    "setId": "me05",
+    "art": "art/cards/reedlynx.png"
+  },
+  "marshmonarch": {
+    "tcgId": "me01-142",
+    "name": "Inteleon",
+    "setId": "me01",
+    "art": "art/cards/marshmonarch.png"
+  },
+  "dewbit": {
+    "tcgId": "30th-017",
+    "name": "Lapras",
+    "setId": "30th",
+    "art": "art/cards/dewbit.png"
+  },
+  "fogstag": {
+    "tcgId": "me01-038",
+    "name": "Clawitzer",
+    "setId": "me01",
+    "art": "art/cards/fogstag.png"
+  },
+  "siltcrab": {
+    "tcgId": "me05-015",
+    "name": "Wailmer",
+    "setId": "me05",
+    "art": "art/cards/siltcrab.png"
+  },
+  "bogbastion": {
+    "tcgId": "me03-019",
+    "name": "Dewgong",
+    "setId": "me03",
+    "art": "art/cards/bogbastion.png"
+  },
+  "heronet": {
+    "tcgId": "me02.5-054",
+    "name": "Glastrier",
+    "setId": "me02.5",
+    "art": "art/cards/heronet.png"
+  },
+  "newtide": {
+    "tcgId": "me04-018",
+    "name": "Delibird",
+    "setId": "me04",
+    "art": "art/cards/newtide.png"
+  },
+  "loch-baron": {
+    "tcgId": "me06-120",
+    "name": "Wishiwashi ex",
+    "setId": "me06",
+    "art": "art/cards/loch-baron.png"
+  },
+  "packmoth": {
+    "tcgId": "me02-081",
+    "name": "Zigzagoon",
+    "setId": "me02",
+    "art": "art/cards/packmoth.png"
+  },
+  "satchelope": {
+    "tcgId": "me04-072",
+    "name": "Minccino",
+    "setId": "me04",
+    "art": "art/cards/satchelope.png"
+  },
+  "caravantler": {
+    "tcgId": "me02-077",
+    "name": "Wigglytuff",
+    "setId": "me02",
+    "art": "art/cards/caravantler.png"
+  },
+  "gearling": {
+    "tcgId": "30th-121",
+    "name": "Lugia",
+    "setId": "30th",
+    "art": "art/cards/gearling.png"
+  },
+  "field-poultice": {
+    "tcgId": "me02.5-198",
+    "name": "Poké Pad",
+    "setId": "me02.5",
+    "art": "art/cards/field-poultice.png"
+  },
+  "bitter-tonic": {
+    "tcgId": "30th-128",
+    "name": "Ultra Ball",
+    "setId": "30th",
+    "art": "art/cards/bitter-tonic.png"
+  },
+  "seek-whistle": {
+    "tcgId": "me03-068",
+    "name": "Antique Jaw Fossil",
+    "setId": "me03",
+    "art": "art/cards/seek-whistle.png"
+  },
+  "route-map": {
+    "tcgId": "me03-083",
+    "name": "Potion",
+    "setId": "me03",
+    "art": "art/cards/route-map.png"
+  },
+  "ash-scoop": {
+    "tcgId": "me01-118",
+    "name": "Iron Defender",
+    "setId": "me01",
+    "art": "art/cards/ash-scoop.png"
+  },
+  "loose-change": {
+    "tcgId": "me01-130",
+    "name": "Switch",
+    "setId": "me01",
+    "art": "art/cards/loose-change.png"
+  },
+  "quartermaster-odile": {
+    "tcgId": "me06-092",
+    "name": "Emcee's Hype",
+    "setId": "me06",
+    "art": "art/cards/quartermaster-odile.png"
+  },
+  "courier-tam": {
+    "tcgId": "me04-081",
+    "name": "Roxie's Performance",
+    "setId": "me04",
+    "art": "art/cards/courier-tam.png"
+  },
+  "medic-bram": {
+    "tcgId": "me02-087",
+    "name": "Dawn",
+    "setId": "me02",
+    "art": "art/cards/medic-bram.png"
+  },
+  "bookkeeper-vance": {
+    "tcgId": "me02.5-200",
+    "name": "Surfer",
+    "setId": "me02.5",
+    "art": "art/cards/bookkeeper-vance.png"
+  },
+  "slag-yard": {
+    "tcgId": "me04-080",
+    "name": "Prism Tower",
+    "setId": "me04",
+    "art": "art/cards/slag-yard.png"
+  },
+  "still-basin": {
+    "tcgId": "me02.5-210",
+    "name": "Team Rocket's Watchtower",
+    "setId": "me02.5",
+    "art": "art/cards/still-basin.png"
+  },
+  "ballast-vest": {
+    "tcgId": "me03-070",
+    "name": "Core Memory",
+    "setId": "me03",
+    "art": "art/cards/ballast-vest.png"
+  },
+  "whetted-clasp": {
+    "tcgId": "me02.5-206",
+    "name": "Team Rocket's Hypnotizer",
+    "setId": "me02.5",
+    "art": "art/cards/whetted-clasp.png"
+  },
+  "kiln-energy": {
+    "tcgId": "me04-086",
+    "name": "Nitro Fire Energy",
+    "setId": "me04",
+    "art": "art/cards/kiln-energy.png"
+  },
+  "tarn-energy": {
+    "tcgId": "me04-084",
+    "name": "Bubbly Water Energy",
+    "setId": "me04",
+    "art": "art/cards/tarn-energy.png"
+  },
+  "grogling": {
+    "tcgId": "me04-014",
+    "name": "Litleo",
+    "setId": "me04",
+    "art": "art/cards/grogling.png"
+  },
+  "saggerhorn": {
+    "tcgId": "me06-021",
+    "name": "Magmortar",
+    "setId": "me06",
+    "art": "art/cards/saggerhorn.png"
+  },
+  "pugmill-pup": {
+    "tcgId": "me02.5-032",
+    "name": "N's Darumaka",
+    "setId": "me02.5",
+    "art": "art/cards/pugmill-pup.png"
+  },
+  "crazewing": {
+    "tcgId": "me01-031",
+    "name": "Chi-Yu",
+    "setId": "me01",
+    "art": "art/cards/crazewing.png"
+  },
+  "sedgling": {
+    "tcgId": "me05-018",
+    "name": "Popplio",
+    "setId": "me05",
+    "art": "art/cards/sedgling.png"
+  },
+  "sedgewarden": {
+    "tcgId": "me06-028",
+    "name": "Jellicent",
+    "setId": "me06",
+    "art": "art/cards/sedgewarden.png"
+  },
+  "skimlet": {
+    "tcgId": "me03-020",
+    "name": "Staryu",
+    "setId": "me03",
+    "art": "art/cards/skimlet.png"
+  },
+  "murkmallow": {
+    "tcgId": "me05-017",
+    "name": "Relicanth",
+    "setId": "me05",
+    "art": "art/cards/murkmallow.png"
+  },
+  "pipkin": {
+    "tcgId": "me05-001",
+    "name": "Tropius",
+    "setId": "me05",
+    "art": "art/cards/pipkin.png"
+  },
+  "graftail": {
+    "tcgId": "me05-006",
+    "name": "Sinistcha",
+    "setId": "me05",
+    "art": "art/cards/graftail.png"
+  },
+  "boughmother": {
+    "tcgId": "me02.5-219",
+    "name": "Beautifly",
+    "setId": "me02.5",
+    "art": "art/cards/boughmother.png"
+  },
+  "windfell": {
+    "tcgId": "me04-004",
+    "name": "Carnivine",
+    "setId": "me04",
+    "art": "art/cards/windfell.png"
+  },
+  "ciderhorn": {
+    "tcgId": "me02-010",
+    "name": "Lokix",
+    "setId": "me02",
+    "art": "art/cards/ciderhorn.png"
+  },
+  "barkling": {
+    "tcgId": "me05-005",
+    "name": "Poltchageist",
+    "setId": "me05",
+    "art": "art/cards/barkling.png"
+  },
+  "barkbarrow": {
+    "tcgId": "me06-005",
+    "name": "Cacturne",
+    "setId": "me06",
+    "art": "art/cards/barkbarrow.png"
+  },
+  "nettlekit": {
+    "tcgId": "me03-007",
+    "name": "Scatterbug",
+    "setId": "me03",
+    "art": "art/cards/nettlekit.png"
+  },
+  "nettlemane": {
+    "tcgId": "me02.5-019",
+    "name": "Team Rocket's Spidops",
+    "setId": "me02.5",
+    "art": "art/cards/nettlemane.png"
+  },
+  "pollenpost": {
+    "tcgId": "me06-008",
+    "name": "Shaymin",
+    "setId": "me06",
+    "art": "art/cards/pollenpost.png"
+  },
+  "trellisnake": {
+    "tcgId": "30th-001",
+    "name": "Exeggcute",
+    "setId": "30th",
+    "art": "art/cards/trellisnake.png"
+  },
+  "compostrich": {
+    "tcgId": "me03-003",
+    "name": "Shaymin",
+    "setId": "me03",
+    "art": "art/cards/compostrich.png"
+  },
+  "wickerbee": {
+    "tcgId": "me05-002",
+    "name": "Grubbin",
+    "setId": "me05",
+    "art": "art/cards/wickerbee.png"
+  },
+  "old-rootstock": {
+    "tcgId": "me02-108",
+    "name": "Mega Heracross ex",
+    "setId": "me02",
+    "art": "art/cards/old-rootstock.png"
+  },
+  "pebblet": {
+    "tcgId": "me05-042",
+    "name": "Mankey",
+    "setId": "me05",
+    "art": "art/cards/pebblet.png"
+  },
+  "cairnhound": {
+    "tcgId": "me04-047",
+    "name": "Claydol",
+    "setId": "me04",
+    "art": "art/cards/cairnhound.png"
+  },
+  "tormammoth": {
+    "tcgId": "me01-147",
+    "name": "Garganacl",
+    "setId": "me01",
+    "art": "art/cards/tormammoth.png"
+  },
+  "slabbit": {
+    "tcgId": "me03-042",
+    "name": "Binacle",
+    "setId": "me03",
+    "art": "art/cards/slabbit.png"
+  },
+  "slatehare": {
+    "tcgId": "me02-050",
+    "name": "Gliscor",
+    "setId": "me02",
+    "art": "art/cards/slatehare.png"
+  },
+  "gritgrub": {
+    "tcgId": "me02-051",
+    "name": "Trapinch",
+    "setId": "me02",
+    "art": "art/cards/gritgrub.png"
+  },
+  "drillgrub": {
+    "tcgId": "me06-052",
+    "name": "Steelix",
+    "setId": "me06",
+    "art": "art/cards/drillgrub.png"
+  },
+  "chiselbeak": {
+    "tcgId": "me01-068",
+    "name": "Sandshrew",
+    "setId": "me01",
+    "art": "art/cards/chiselbeak.png"
+  },
+  "masonjay": {
+    "tcgId": "me01-073",
+    "name": "Hariyama",
+    "setId": "me01",
+    "art": "art/cards/masonjay.png"
+  },
+  "rubblepup": {
+    "tcgId": "me03-046",
+    "name": "Hawlucha",
+    "setId": "me03",
+    "art": "art/cards/rubblepup.png"
+  },
+  "gravelgator": {
+    "tcgId": "me02.5-106",
+    "name": "Solrock",
+    "setId": "me02.5",
+    "art": "art/cards/gravelgator.png"
+  },
+  "shalefish": {
+    "tcgId": "me06-054",
+    "name": "Landorus",
+    "setId": "me06",
+    "art": "art/cards/shalefish.png"
+  },
+  "lintelope": {
+    "tcgId": "me01-078",
+    "name": "Croagunk",
+    "setId": "me01",
+    "art": "art/cards/lintelope.png"
+  },
+  "the-overburden": {
+    "tcgId": "me02.5-252",
+    "name": "Stunfisk ex",
+    "setId": "me02.5",
+    "art": "art/cards/the-overburden.png"
+  },
+  "orchard-energy": {
+    "tcgId": "me03-086",
+    "name": "Growing Grass Energy",
+    "setId": "me03",
+    "art": "art/cards/orchard-energy.png"
+  },
+  "quarry-energy": {
+    "tcgId": "me03-087",
+    "name": "Rocky Fighting Energy",
+    "setId": "me03",
+    "art": "art/cards/quarry-energy.png"
+  },
+  "parcelot": {
+    "tcgId": "30th-117",
+    "name": "Eevee",
+    "setId": "30th",
+    "art": "art/cards/parcelot.png"
+  },
+  "freightiger": {
+    "tcgId": "me03-065",
+    "name": "Diggersby",
+    "setId": "me03",
+    "art": "art/cards/freightiger.png"
+  },
+  "rope-bridge": {
+    "tcgId": "me02.5-189",
+    "name": "Glass Trumpet",
+    "setId": "me02.5",
+    "art": "art/cards/rope-bridge.png"
+  },
+  "crook-and-line": {
+    "tcgId": "me05-075",
+    "name": "Dark Bell",
+    "setId": "me05",
+    "art": "art/cards/crook-and-line.png"
+  },
+  "foreman-greta": {
+    "tcgId": "me02.5-208",
+    "name": "Team Rocket's Proton",
+    "setId": "me02.5",
+    "art": "art/cards/foreman-greta.png"
+  },
+  "windbreak": {
+    "tcgId": "me01-117",
+    "name": "Forest of Vitality",
+    "setId": "me01",
+    "art": "art/cards/windbreak.png"
+  },
+  "cut-face": {
+    "tcgId": "me01-127",
+    "name": "Risky Ruins",
+    "setId": "me01",
+    "art": "art/cards/cut-face.png"
+  },
+  "fuselet": {
+    "tcgId": "me06-037",
+    "name": "Pawmi",
+    "setId": "me06",
+    "art": "art/cards/fuselet.png"
+  },
+  "ampheron": {
+    "tcgId": "me02.5-064",
+    "name": "Heliolisk",
+    "setId": "me02.5",
+    "art": "art/cards/ampheron.png"
+  },
+  "galvanox": {
+    "tcgId": "me02.5-230",
+    "name": "Vikavolt",
+    "setId": "me02.5",
+    "art": "art/cards/galvanox.png"
+  },
+  "staticub": {
+    "tcgId": "me02.5-055",
+    "name": "Pikachu",
+    "setId": "me02.5",
+    "art": "art/cards/staticub.png"
+  },
+  "surgebear": {
+    "tcgId": "me02.5-072",
+    "name": "Iono's Kilowattrel",
+    "setId": "me02.5",
+    "art": "art/cards/surgebear.png"
+  },
+  "ratchick": {
+    "tcgId": "me06-036",
+    "name": "Pincurchin",
+    "setId": "me06",
+    "art": "art/cards/ratchick.png"
+  },
+  "ratchetah": {
+    "tcgId": "me02.5-060",
+    "name": "Eelektrik",
+    "setId": "me02.5",
+    "art": "art/cards/ratchetah.png"
+  },
+  "wattle": {
+    "tcgId": "30th-058",
+    "name": "Toxel",
+    "setId": "30th",
+    "art": "art/cards/wattle.png"
+  },
+  "kilowattle": {
+    "tcgId": "me01-050",
+    "name": "Mega Manectric ex",
+    "setId": "me01",
+    "art": "art/cards/kilowattle.png"
+  },
+  "coilybara": {
+    "tcgId": "me06-035",
+    "name": "Thundurus",
+    "setId": "me06",
+    "art": "art/cards/coilybara.png"
+  },
+  "breakerfly": {
+    "tcgId": "me06-042",
+    "name": "Miraidon",
+    "setId": "me06",
+    "art": "art/cards/breakerfly.png"
+  },
+  "ohmster": {
+    "tcgId": "me02-032",
+    "name": "Pawmi",
+    "setId": "me02",
+    "art": "art/cards/ohmster.png"
+  },
+  "blinkbat": {
+    "tcgId": "me02.5-062",
+    "name": "Stunfisk",
+    "setId": "me02.5",
+    "art": "art/cards/blinkbat.png"
+  },
+  "main-breaker": {
+    "tcgId": "me05-098",
+    "name": "Mega Zeraora ex",
+    "setId": "me05",
+    "art": "art/cards/main-breaker.png"
+  },
+  "bobbinch": {
+    "tcgId": "me06-046",
+    "name": "Golett",
+    "setId": "me06",
+    "art": "art/cards/bobbinch.png"
+  },
+  "shuttlewing": {
+    "tcgId": "me01-055",
+    "name": "Kadabra",
+    "setId": "me01",
+    "art": "art/cards/shuttlewing.png"
+  },
+  "tapestriarch": {
+    "tcgId": "me02.5-235",
+    "name": "Togekiss",
+    "setId": "me02.5",
+    "art": "art/cards/tapestriarch.png"
+  },
+  "threadpole": {
+    "tcgId": "me05-029",
+    "name": "Slowpoke",
+    "setId": "me05",
+    "art": "art/cards/threadpole.png"
+  },
+  "weftoad": {
+    "tcgId": "me04-037",
+    "name": "Meowstic",
+    "setId": "me04",
+    "art": "art/cards/weftoad.png"
+  },
+  "tuftlet": {
+    "tcgId": "30th-081",
+    "name": "Gimmighoul",
+    "setId": "30th",
+    "art": "art/cards/tuftlet.png"
+  },
+  "pileram": {
+    "tcgId": "me02.5-086",
+    "name": "Mismagius",
+    "setId": "me02.5",
+    "art": "art/cards/pileram.png"
+  },
+  "pinpup": {
+    "tcgId": "me02-037",
+    "name": "Snubbull",
+    "setId": "me02",
+    "art": "art/cards/pinpup.png"
+  },
+  "tailorhound": {
+    "tcgId": "me02.5-078",
+    "name": "Team Rocket's Exeggutor",
+    "setId": "me02.5",
+    "art": "art/cards/tailorhound.png"
+  },
+  "mothball": {
+    "tcgId": "me04-038",
+    "name": "Phantump",
+    "setId": "me04",
+    "art": "art/cards/mothball.png"
+  },
+  "selvedger": {
+    "tcgId": "me01-062",
+    "name": "Spoink",
+    "setId": "me01",
+    "art": "art/cards/selvedger.png"
+  },
+  "knotter": {
+    "tcgId": "me06-048",
+    "name": "Enamorus",
+    "setId": "me06",
+    "art": "art/cards/knotter.png"
+  },
+  "silkwyrm": {
+    "tcgId": "me05-039",
+    "name": "Dhelmise",
+    "setId": "me05",
+    "art": "art/cards/silkwyrm.png"
+  },
+  "the-long-weaver": {
+    "tcgId": "me06-122",
+    "name": "Mega Golurk ex",
+    "setId": "me06",
+    "art": "art/cards/the-long-weaver.png"
+  },
+  "dynamo-energy": {
+    "tcgId": "me05-084",
+    "name": "Voltaic Lightning Energy",
+    "setId": "me05",
+    "art": "art/cards/dynamo-energy.png"
+  },
+  "loom-energy": {
+    "tcgId": "me03-088",
+    "name": "Telepathic Psychic Energy",
+    "setId": "me03",
+    "art": "art/cards/loom-energy.png"
+  },
+  "signpossum": {
+    "tcgId": "30th-120",
+    "name": "Igglybuff",
+    "setId": "30th",
+    "art": "art/cards/signpossum.png"
+  },
+  "stampsnail": {
+    "tcgId": "30th-114",
+    "name": "Kangaskhan",
+    "setId": "30th",
+    "art": "art/cards/stampsnail.png"
+  },
+  "toolbox-ticket": {
+    "tcgId": "me03-080",
+    "name": "Poké Ball",
+    "setId": "me03",
+    "art": "art/cards/toolbox-ticket.png"
+  },
+  "sandbag-wall": {
+    "tcgId": "30th-127",
+    "name": "Switch",
+    "setId": "30th",
+    "art": "art/cards/sandbag-wall.png"
+  },
+  "scout-petra": {
+    "tcgId": "me05-077",
+    "name": "Gladion's Final Battle",
+    "setId": "me05",
+    "art": "art/cards/scout-petra.png"
+  },
+  "live-rail": {
+    "tcgId": "me02-085",
+    "name": "Battle Cage",
+    "setId": "me02",
+    "art": "art/cards/live-rail.png"
+  },
+  "quick-laces": {
+    "tcgId": "me02.5-186",
+    "name": "Counter Gain",
+    "setId": "me02.5",
+    "art": "art/cards/quick-laces.png"
+  },
+  "pealkin": {
+    "tcgId": "me01-111",
+    "name": "Stufful",
+    "setId": "me01",
+    "art": "art/cards/pealkin.png"
+  },
+  "carillion": {
+    "tcgId": "me02.5-174",
+    "name": "Larry's Braviary",
+    "setId": "me02.5",
+    "art": "art/cards/carillion.png"
+  },
+  "campanarch": {
+    "tcgId": "me02.5-249",
+    "name": "Larry's Staraptor",
+    "setId": "me02.5",
+    "art": "art/cards/campanarch.png"
+  },
+  "clapperjack": {
+    "tcgId": "me05-069",
+    "name": "Type: Null",
+    "setId": "me05",
+    "art": "art/cards/clapperjack.png"
+  },
+  "tollhound": {
+    "tcgId": "me03-061",
+    "name": "Raticate",
+    "setId": "me03",
+    "art": "art/cards/tollhound.png"
+  },
+  "steepling": {
+    "tcgId": "me05-066",
+    "name": "Pikipek",
+    "setId": "me05",
+    "art": "art/cards/steepling.png"
+  },
+  "spirehawk": {
+    "tcgId": "me02.5-169",
+    "name": "Larry's Staravia",
+    "setId": "me02.5",
+    "art": "art/cards/spirehawk.png"
+  },
+  "lambell": {
+    "tcgId": "me02.5-165",
+    "name": "Skitty",
+    "setId": "me02.5",
+    "art": "art/cards/lambell.png"
+  },
+  "bellwether": {
+    "tcgId": "me02-079",
+    "name": "Ambipom",
+    "setId": "me02",
+    "art": "art/cards/bellwether.png"
+  },
+  "dongoose": {
+    "tcgId": "me03-060",
+    "name": "Rattata",
+    "setId": "me03",
+    "art": "art/cards/dongoose.png"
+  },
+  "echolot": {
+    "tcgId": "me06-079",
+    "name": "Delibird",
+    "setId": "me06",
+    "art": "art/cards/echolot.png"
+  },
+  "ropetail": {
+    "tcgId": "30th-113",
+    "name": "Meowth",
+    "setId": "30th",
+    "art": "art/cards/ropetail.png"
+  },
+  "curfewl": {
+    "tcgId": "me02.5-177",
+    "name": "Hop's Cramorant",
+    "setId": "me02.5",
+    "art": "art/cards/curfewl.png"
+  },
+  "old-midnight": {
+    "tcgId": "me02.5-253",
+    "name": "Mega Audino ex",
+    "setId": "me02.5",
+    "art": "art/cards/old-midnight.png"
+  },
+  "gloamkit": {
+    "tcgId": "me02.5-136",
+    "name": "N's Zorua",
+    "setId": "me02.5",
+    "art": "art/cards/gloamkit.png"
+  },
+  "vesperine": {
+    "tcgId": "me02.5-140",
+    "name": "Pangoro",
+    "setId": "me02.5",
+    "art": "art/cards/vesperine.png"
+  },
+  "nocturnarch": {
+    "tcgId": "me04-093",
+    "name": "Crobat",
+    "setId": "me04",
+    "art": "art/cards/nocturnarch.png"
+  },
+  "cobwick": {
+    "tcgId": "me06-068",
+    "name": "Inkay",
+    "setId": "me06",
+    "art": "art/cards/cobwick.png"
+  },
+  "cobwraith": {
+    "tcgId": "me02-058",
+    "name": "Honchkrow",
+    "setId": "me02",
+    "art": "art/cards/cobwraith.png"
+  },
+  "hushmouse": {
+    "tcgId": "me03-048",
+    "name": "Gastly",
+    "setId": "me03",
+    "art": "art/cards/hushmouse.png"
+  },
+  "hushowl": {
+    "tcgId": "me02-068",
+    "name": "Toxtricity",
+    "setId": "me02",
+    "art": "art/cards/hushowl.png"
+  },
+  "burrowisp": {
+    "tcgId": "30th-089",
+    "name": "Alolan Meowth",
+    "setId": "30th",
+    "art": "art/cards/burrowisp.png"
+  },
+  "barrowight": {
+    "tcgId": "me02.5-127",
+    "name": "Team Rocket's Honchkrow",
+    "setId": "me02.5",
+    "art": "art/cards/barrowight.png"
+  },
+  "cellarkeep": {
+    "tcgId": "me06-055",
+    "name": "Nidoran♀",
+    "setId": "me06",
+    "art": "art/cards/cellarkeep.png"
+  },
+  "umbrat": {
+    "tcgId": "me05-057",
+    "name": "Maschiff",
+    "setId": "me05",
+    "art": "art/cards/umbrat.png"
+  },
+  "lanternjaw": {
+    "tcgId": "me02.5-133",
+    "name": "Cynthia's Spiritomb",
+    "setId": "me02.5",
+    "art": "art/cards/lanternjaw.png"
+  },
+  "snufferfly": {
+    "tcgId": "30th-100",
+    "name": "Yveltal",
+    "setId": "30th",
+    "art": "art/cards/snufferfly.png"
+  },
+  "the-unlit-king": {
+    "tcgId": "me06-123",
+    "name": "Mega Malamar ex",
+    "setId": "me06",
+    "art": "art/cards/the-unlit-king.png"
+  },
+  "belfry-energy": {
+    "tcgId": "me04-085",
+    "name": "Magnetic Metal Energy",
+    "setId": "me04",
+    "art": "art/cards/belfry-energy.png"
+  },
+  "hollow-energy": {
+    "tcgId": "me05-083",
+    "name": "Shadowy Darkness Energy",
+    "setId": "me05",
+    "art": "art/cards/hollow-energy.png"
+  },
+  "mapmink": {
+    "tcgId": "me05-071",
+    "name": "Bombirdier",
+    "setId": "me05",
+    "art": "art/cards/mapmink.png"
+  },
+  "milemarkhor": {
+    "tcgId": "me04-069",
+    "name": "Tauros",
+    "setId": "me04",
+    "art": "art/cards/milemarkhor.png"
+  },
+  "smoke-pellet": {
+    "tcgId": "me03-082",
+    "name": "Pokémon Catcher",
+    "setId": "me03",
+    "art": "art/cards/smoke-pellet.png"
+  },
+  "iron-rations": {
+    "tcgId": "me02.5-213",
+    "name": "Ultra Ball",
+    "setId": "me02.5",
+    "art": "art/cards/iron-rations.png"
+  },
+  "auctioneer-lorne": {
+    "tcgId": "me06-103",
+    "name": "Zinnia's Trust",
+    "setId": "me06",
+    "art": "art/cards/auctioneer-lorne.png"
+  },
+  "evensong-tower": {
+    "tcgId": "me02-088",
+    "name": "Dizzying Valley",
+    "setId": "me02",
+    "art": "art/cards/evensong-tower.png"
+  },
+  "lights-out": {
+    "tcgId": "me02.5-188",
+    "name": "Forest of Vitality",
+    "setId": "me02.5",
+    "art": "art/cards/lights-out.png"
+  },
+  "lead-boots": {
+    "tcgId": "me02.5-181",
+    "name": "Air Balloon",
+    "setId": "me02.5",
+    "art": "art/cards/lead-boots.png"
+  },
+  "vitrifawn": {
+    "tcgId": "me01-139",
+    "name": "Litleo",
+    "setId": "me01",
+    "art": "art/cards/vitrifawn.png"
+  },
+  "kilnarch-unbound": {
+    "tcgId": "me02-125",
+    "name": "Mega Charizard X ex",
+    "setId": "me02",
+    "art": "art/cards/kilnarch-unbound.png"
+  },
+  "rag-picker": {
+    "tcgId": "me03-081",
+    "name": "Poké Pad",
+    "setId": "me03",
+    "art": "art/cards/rag-picker.png"
+  },
+  "thornwright": {
+    "tcgId": "me02-008",
+    "name": "Genesect",
+    "setId": "me02",
+    "art": "art/cards/thornwright.png"
+  },
+  "the-keystone": {
+    "tcgId": "me02.5-211",
+    "name": "Thick Scale",
+    "setId": "me02.5",
+    "art": "art/cards/the-keystone.png"
+  },
+  "surveyors-mark": {
+    "tcgId": "me05-082",
+    "name": "Tremendous Bomb",
+    "setId": "me05",
+    "art": "art/cards/surveyors-mark.png"
+  },
+  "swarmstitch": {
+    "tcgId": "me06-045",
+    "name": "Giratina",
+    "setId": "me06",
+    "art": "art/cards/swarmstitch.png"
+  },
+  "jackpotamus": {
+    "tcgId": "me01-143",
+    "name": "Helioptile",
+    "setId": "me01",
+    "art": "art/cards/jackpotamus.png"
+  },
+  "master-fuse": {
+    "tcgId": "me05-072",
+    "name": "Antique Armor Fossil",
+    "setId": "me05",
+    "art": "art/cards/master-fuse.png"
+  },
+  "last-call": {
+    "tcgId": "me05-109",
+    "name": "Gwynn",
+    "setId": "me05",
+    "art": "art/cards/last-call.png"
+  },
+  "hush-order": {
+    "tcgId": "me02.5-203",
+    "name": "Team Rocket's Factory",
+    "setId": "me02.5",
+    "art": "art/cards/hush-order.png"
+  },
+  "the-thirteenth-stroke": {
+    "tcgId": "me03-121",
+    "name": "Meowth ex",
+    "setId": "me03",
+    "art": "art/cards/the-thirteenth-stroke.png"
+  },
+  "stokewisp": {
+    "tcgId": "me03-015",
+    "name": "Salandit",
+    "setId": "me03",
+    "art": "art/cards/stokewisp.png"
+  },
+  "emberjack": {
+    "tcgId": "me03-017",
+    "name": "Turtonator",
+    "setId": "me03",
+    "art": "art/cards/emberjack.png"
+  },
+  "chokeflue": {
+    "tcgId": "me02-040",
+    "name": "Meloetta",
+    "setId": "me02",
+    "art": "art/cards/chokeflue.png"
+  },
+  "gutter-scrape": {
+    "tcgId": "me01-116",
+    "name": "Fighting Gong",
+    "setId": "me01",
+    "art": "art/cards/gutter-scrape.png"
+  },
+  "slipfox": {
+    "tcgId": "me05-011",
+    "name": "Charcadet",
+    "setId": "me05",
+    "art": "art/cards/slipfox.png"
+  },
+  "tollwick": {
+    "tcgId": "me02.5-025",
+    "name": "Entei",
+    "setId": "me02.5",
+    "art": "art/cards/tollwick.png"
+  },
+  "warm-cloth": {
+    "tcgId": "me04-078",
+    "name": "Great Haul Net",
+    "setId": "me04",
+    "art": "art/cards/warm-cloth.png"
+  },
+  "tatterwing": {
+    "tcgId": "me02.5-097",
+    "name": "Team Rocket's Mimikyu",
+    "setId": "me02.5",
+    "art": "art/cards/tatterwing.png"
+  },
+  "second-draught": {
+    "tcgId": "me02-094",
+    "name": "Wondrous Patch",
+    "setId": "me02",
+    "art": "art/cards/second-draught.png"
+  },
+  "ashfall": {
+    "tcgId": "30th-014",
+    "name": "Reshiram",
+    "setId": "30th",
+    "art": "art/cards/ashfall.png"
+  },
+  "grounds-sweep": {
+    "tcgId": "me04-083",
+    "name": "Transformation Tome",
+    "setId": "me04",
+    "art": "art/cards/grounds-sweep.png"
+  },
+  "cold-audit": {
+    "tcgId": "me02-090",
+    "name": "Grimsley's Move",
+    "setId": "me02",
+    "art": "art/cards/cold-audit.png"
+  },
+  "cinderlock": {
+    "tcgId": "me02-017",
+    "name": "Reshiram",
+    "setId": "me02",
+    "art": "art/cards/cinderlock.png"
+  },
+  "sootveil": {
+    "tcgId": "me05-007",
+    "name": "Heatran",
+    "setId": "me05",
+    "art": "art/cards/sootveil.png"
+  }
+}
