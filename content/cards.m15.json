@@ -1,0 +1,154 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "cinderquill",
+    "name": "Cinderquill",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": [
+      "kiln"
+    ],
+    "attacks": [
+      {
+        "name": "Flue Needle",
+        "cost": [
+          "kiln"
+        ],
+        "damage": 50,
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active creature.",
+        "effects": [
+          {
+            "op": "pierce",
+            "scope": "effects"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "187",
+    "artKey": "art:card:cinderquill"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "harbormoth",
+    "name": "Harbormoth",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 90,
+    "types": [
+      "loom"
+    ],
+    "attacks": [
+      {
+        "name": "Still Veil",
+        "cost": [
+          "loom"
+        ],
+        "damage": 30,
+        "text": "During your opponent's next turn, prevent all damage done to this creature by attacks from Basic creatures.",
+        "effects": [
+          {
+            "op": "prevent",
+            "from": "basic"
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "rare",
+    "setId": "last-bell",
+    "number": "188",
+    "artKey": "art:card:harbormoth"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "slypin",
+    "name": "Slypin",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 70,
+    "types": [
+      "hollow"
+    ],
+    "attacks": [
+      {
+        "name": "Light Fingers",
+        "cost": [
+          "hollow"
+        ],
+        "damage": 20,
+        "text": "Discard a random card from your opponent's hand.",
+        "effects": [
+          {
+            "op": "foe_discard",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "189",
+    "artKey": "art:card:slypin"
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tideferry",
+    "name": "Tideferry",
+    "kind": "pokemon",
+    "stage": "basic",
+    "evolvesFrom": null,
+    "hp": 80,
+    "types": [
+      "tarn"
+    ],
+    "attacks": [
+      {
+        "name": "Ferry Load",
+        "cost": [
+          "tarn"
+        ],
+        "damage": 40,
+        "text": "Move an Energy from this creature to 1 of your Benched creatures.",
+        "effects": [
+          {
+            "op": "energy_move",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "abilities": [],
+    "retreat": 1,
+    "prizeValue": 1,
+    "rules": [],
+    "trainerType": null,
+    "effects": [],
+    "rarity": "uncommon",
+    "setId": "last-bell",
+    "number": "190",
+    "artKey": "art:card:tideferry"
+  }
+]

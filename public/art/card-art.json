@@ -1114,5 +1114,29 @@
     "name": "Heatran",
     "setId": "me05",
     "art": "art/cards/sootveil.png"
+  },
+  "harbormoth": {
+    "tcgId": "30th-063",
+    "name": "Mewtwo",
+    "setId": "30th",
+    "art": "art/cards/harbormoth.png"
+  },
+  "cinderquill": {
+    "tcgId": "me04-010",
+    "name": "Ho-Oh",
+    "setId": "me04",
+    "art": "art/cards/cinderquill.png"
+  },
+  "tideferry": {
+    "tcgId": "me03-025",
+    "name": "Volcanion",
+    "setId": "me03",
+    "art": "art/cards/tideferry.png"
+  },
+  "slypin": {
+    "tcgId": "me02-062",
+    "name": "Seviper",
+    "setId": "me02",
+    "art": "art/cards/slypin.png"
   }
 }

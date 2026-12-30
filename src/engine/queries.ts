@@ -95,24 +95,27 @@ export function resistanceOf(ctx: Ctx, card: Card) {
 }
 
 export function attackDamage(
-  ctx: Ctx, s: GameState, base: number, atk: { c: Creature; p: PlayerId }, def: { c: Creature; p: PlayerId }, pierce = false,
+  ctx: Ctx, s: GameState, base: number, atk: { c: Creature; p: PlayerId }, def: { c: Creature; p: PlayerId }, pierce: boolean | 'effects' | 'resist' | 'wr' = false,
 ): { damage: number; weak: boolean; resisted: boolean } {
   if (base <= 0) return { damage: 0, weak: false, resisted: false };
   const types = cardOf(ctx, atk.c).types;
   const target = cardOf(ctx, def.c);
   const defMods = modifiersFor(ctx, s, def.c, def.p);
+  if (has(defMods, 'shieldAll') || (has(defMods, 'blockBasic') && cardOf(ctx, atk.c).stage === 'basic')) {
+    return { damage: 0, weak: false, resisted: false };
+  }
   const grand = target.prizeValue > 1;
   const atkMods = modifiersFor(ctx, s, atk.c, atk.p).filter((m) => m.stat !== 'damageDealt' || !m.vs || grand);
   let damage = Math.max(0, base + sum(atkMods, 'damageDealt'));
-  // Piercing damage ignores Weakness, Resistance and every modifier on the defender.
-  if (pierce) return { damage, weak: false, resisted: false };
+  // Piercing damage steps past what its scope names: true = all of it.
+  const all = pierce === true;
   const w = weaknessOf(ctx, target);
   const r = resistanceOf(ctx, target);
-  const weak = !!w && types.includes(w.type) && !has(defMods, 'noWeakness');
-  const resisted = !!r && types.includes(r.type);
+  const weak = !all && pierce !== 'wr' && !!w && types.includes(w.type) && !has(defMods, 'noWeakness');
+  const resisted = !all && pierce !== 'wr' && pierce !== 'resist' && !!r && types.includes(r.type);
   if (weak) damage *= w.multiplier;
   if (resisted) damage -= r.amount;
-  damage += sum(defMods, 'damageTaken');
+  if (!all && pierce !== 'effects') damage += sum(defMods, 'damageTaken');
   return { damage: Math.max(0, damage), weak, resisted };
 }
 

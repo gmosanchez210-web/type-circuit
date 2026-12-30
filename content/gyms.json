@@ -77,7 +77,8 @@
     ],
     "challenges": [
       "isolde-c1",
-      "isolde-c2"
+      "isolde-c2",
+      "isolde-c3"
     ],
     "dialogue": "isolde",
     "setId": "first-firing",

@@ -138,7 +138,7 @@ const RULES = [
   [['attack'], `If the Defending ${P} is worth 2 or more Prize cards, this attack does (\\d+) more damage\\.`, (m) => ({ effects: [{ op: 'damage_if', amount: +m[1], when: 'defenderGrand' }], mode: 'plus', amount: +m[1] })],
   [['attack'], `If you have fewer Prize cards remaining than your opponent, this attack does (\\d+) more damage\\.`, (m) => ({ effects: [{ op: 'damage_if', amount: +m[1], when: 'behindPrizes' }], mode: 'plus', amount: +m[1] })],
   [['attack'], `During your opponent's next turn, attacks used by the Defending ${P} do (\\d+) less damage(?: \\(before applying Weakness and Resistance\\))?\\.`, (m) => ({ effects: [{ op: 'damage_reduce_next', amount: +m[1] }] })],
-  [ANY, `Discard the top (\\d+) cards? of your opponent's deck\\.`, (m) => ({ effects: [{ op: 'mill', count: +m[1] }] })],
+  [ANY, `Discard the top (?:card|(\\d+) cards?) of your opponent's deck\\.`, (m) => ({ effects: [{ op: 'mill', count: m[1] ? +m[1] : 1 }] })],
   [ANY, `Put this ${P} and all attached cards into your hand\\.`, () => ({ effects: [{ op: 'return_self' }] })],
   [['attack'], `You may switch this ${P} with (?:\\d+|an?|one) of your Benched ${P}\\.`, () => ({ effects: [{ op: 'switchSelf' }] })],
   [['attack'], `This attack (also )?does (\\d+) damage to (\\d+|one) of your opponent's Benched ${P}\\. \\(Don't apply Weakness and Resistance for Benched ${P}\\.\\)`, (m) => ({ effects: [{ op: 'benchSnipe', amount: +m[2], count: m[3] === 'one' ? 1 : +m[3] }], mode: m[1] ? undefined : 'instead' })],
@@ -156,6 +156,32 @@ const RULES = [
   })],
   [['attack', 'trainer', 'static', 'ability'], `Discard (?:a|the) Stadium in play\\.`, () => ({ effects: [{ op: 'discard_stadium' }] })],
   [['attack', 'trainer', 'static', 'ability'], `Your opponent shuffles their hand into their deck and draws ${N} cards?\\.`, (m) => ({ effects: [{ op: 'foe_reset', draw: num(m[1]) }] })],
+  // Real-card wording, pass 6.
+  [['attack'], `This attack's damage isn't affected by any effects on ${FOE}\\.`, () => ({ effects: [{ op: 'pierce', scope: 'effects' }] })],
+  [['attack'], `This attack's damage isn't affected by Resistance\\.`, () => ({ effects: [{ op: 'pierce', scope: 'resist' }] })],
+  [['attack'], `This attack's damage isn't affected by Weakness or Resistance\\.`, () => ({ effects: [{ op: 'pierce', scope: 'wr' }] })],
+  [['attack'], `During your opponent's next turn, prevent all damage done to this ${P} by attacks from Basic ${P}\\.`, () => ({ effects: [{ op: 'prevent', from: 'basic' }] })],
+  [['attack'], `During your opponent's next turn, prevent all damage(?: from and effects of attacks)? done to this ${P}(?: by attacks)?\\.`, () => ({ effects: [{ op: 'prevent' }] })],
+  [ANY, `You may draw cards until you have (\\d+) cards in your hand\\.`, (m) => ({ effects: [{ op: 'draw_until', hand: +m[1] }] })],
+  [['attack', 'trainer', 'ability', 'static'], `Discard a random card from your opponent's hand\\.`, () => ({ effects: [{ op: 'foe_discard', count: 1 }] })],
+  [['attack'], `Move an Energy from this ${P} to 1 of your Benched ${P}\\.`, () => ({ effects: [{ op: 'energy_move', count: 1 }] })],
+  [['attack', 'trainer', 'ability', 'static'], `Shuffle your hand into your deck\\. Then, draw ${N} cards?\\.`, (m) => ({ effects: [{ op: 'hand_reset', draw: num(m[1]) }] })],
+  [['static'], `When you play this ${P} from your hand to evolve 1 of your ${P}, (?:during your turn, )?(?:you may )?draw ${N} cards?\\.`, (m) => ({ effects: [{ op: 'triggeredAbility', on: 'evolve', effects: [{ op: 'draw', count: num(m[1]) }] }] })],
+  [['static'], `Once during your turn, when you play this ${P} from your hand to evolve 1 of your ${P}, you may use this Ability\\. Draw ${N} cards?\\.`, (m) => ({ effects: [{ op: 'triggeredAbility', on: 'evolve', effects: [{ op: 'draw', count: num(m[1]) }] }] })],
+  [['attack'], `Before doing damage, discard all(?: ${P})? Tools from ${FOE}\\.`, () => ({ effects: [{ op: 'discard_tools', target: 'foeActive' }] })],
+  [['attack'], `This attack's damage isn't affected by Weakness or Resistance, or by any effects on ${FOE}\\.`, () => ({ effects: [{ op: 'pierce' }] })],
+  [ANY, `Search your deck for (?:a|an) (Basic )?(Pokémon|Item|Supporter|Tool|Stadium|Energy) card, reveal it, and put it into your hand\\.${SHUFFLE}`, (m) => ({
+    effects: [{
+      op: 'searchDeck', count: 1, to: 'hand',
+      filter: /^Pok/.test(m[2]) ? { kind: 'pokemon', ...(m[1] ? { stage: 'basic' } : {}) }
+        : m[2] === 'Energy' ? { kind: 'energy', basicEnergy: true }
+          : { trainerType: { Item: 'item', Supporter: 'supporter', Stadium: 'stadium', Tool: 'tool' }[m[2]] },
+    }],
+  })],
+  [['static'], `Once during your turn, you may use this Ability\\. (.+)`, (m, type) => {
+    const inner = mapText(capital(m[1]), 'ability', type);
+    return inner && { effects: [{ op: 'oncePerTurnAbility', effects: inner.effects }] };
+  }],
 ].map(([where, pattern, build]) => ({ where, re: new RegExp(`^${pattern}(?: |$)`), build }));
 
 /** Maps a whole text, or returns null. `type` turns a source type name into a known type id or null. */
@@ -184,6 +210,7 @@ const BOILERPLATE = [
   /^You may play (?:any number of Item cards|only (?:1|one) Supporter card) during your turn(?: \(before your attack\))?\.$/,
   new RegExp(`^Attach a ${P} Tool to (?:1|one) of your ${P} that doesn't already have a ${P} Tool attached\\.$`),
   /^You may play only (?:1|one) Stadium card during your turn\. Put it next to the Active Spot, and discard it if another Stadium comes into play\. A Stadium with the same name can't be played\.$/,
+  /^You may attach any number of Pok[eé]mon Tools to your Pok[eé]mon during your turn\. You may attach only (?:1|one) Pok[eé]mon Tool to each Pok[eé]mon, and it stays attached\.$/,
 ];
 const STAGES = { Basic: 'basic', 'Stage 1': 'stage1', 'Stage 2': 'stage2' };
 const TRAINERS = { Item: 'item', Supporter: 'supporter', Stadium: 'stadium', Tool: 'tool', 'Pokémon Tool': 'tool' };
@@ -266,15 +293,21 @@ export function importCard(src, { knownTypes, typeMap = {} }) {
   if (kind === 'pokemon') {
     let prizeRule = false;
     rules.forEach((r, i) => {
+      if (BOILERPLATE.some((b) => b.test(tidy(r)))) return;
       if (BENCH_RULE.test(tidy(r))) { cardFx.push({ op: 'tera_bench_immune' }); return; }
       const m = tidy(r).match(PRIZE_RULE);
-      if (m && !prizeRule) { prizeRule = true; card.prizeValue = num(m[1]); } else cardFx.push(flag(r, `rules[${i}]`));
+      // A Mega Evolution ex prints two prize rules; the later one (3 cards) is the one that applies.
+      if (m) { prizeRule = true; card.prizeValue = num(m[1]); return; }
+      cardFx.push(flag(r, `rules[${i}]`));
     });
     const stages = subtypes.filter((s) => STAGES[s]);
     const extra = subtypes.filter((s) => !STAGES[s]);
     if (stages.length === 1) card.stage = STAGES[stages[0]];
     // One extra label is fine when the card's own printed prize rule says what it means.
-    if (stages.length !== 1 || extra.length > (prizeRule ? 1 : 0)) cardFx.push(flag(`Subtypes: ${subtypes.join(', ') || 'none'}`, 'subtypes'));
+    // Mega Evolution and Tera print their tags on the card face, so ex/MEGA/Tera are fine with a prize rule.
+    const extrasOk = extra.length <= 2 && extra.every((s) => ['ex', 'MEGA', 'Tera'].includes(s))
+      && (!extra.some((s) => s === 'ex' || s === 'MEGA') || prizeRule);
+    if (stages.length !== 1 || !(extra.length <= (prizeRule ? 1 : 0) || extrasOk)) cardFx.push(flag(`Subtypes: ${subtypes.join(', ') || 'none'}`, 'subtypes'));
     if (card.stage && card.stage !== 'basic' && !card.evolvesFrom) cardFx.push(flag('Evolution without evolvesFrom', 'evolvesFrom'));
     if (card.stage === 'basic' && card.evolvesFrom) cardFx.push(flag(`Basic that evolves from ${card.evolvesFrom}`, 'evolvesFrom'));
     if (/^[1-9]\d*$/.test(tidy(src.hp))) card.hp = Number(src.hp); else cardFx.push(flag(`HP: ${src.hp ?? 'missing'}`, 'hp'));

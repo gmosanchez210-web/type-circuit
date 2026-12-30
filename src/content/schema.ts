@@ -147,7 +147,12 @@ export const RulesSchema = z.strictObject({
 
 export const GameSchema = z.strictObject({
   title: z.string(), tagline: z.string(), playerName: z.string(),
-  rival: z.strictObject({ name: z.string(), art: artKey, sprite: artKey }),
+  rival: z.strictObject({
+    name: z.string(), art: artKey, sprite: artKey,
+    /** Her own door on the overworld, and the decks she keeps behind it, weakest first. */
+    door: Point,
+    decks: z.array(z.strictObject({ deck: slug, seals: z.number().int().min(0) })).min(1),
+  }),
   rules: RulesSchema,
   /** Leaders play at least this well once you hold this many seals. Ascending. */
   bossScaling: z.array(z.strictObject({ seals: z.number().int().min(0), min: z.enum(['easy', 'normal', 'hard']) })).min(1),

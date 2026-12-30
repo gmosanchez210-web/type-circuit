@@ -49,6 +49,9 @@ import damageIf from './damage_if.ts';
 import damageReduceNext from './damage_reduce_next.ts';
 import mill from './mill.ts';
 import returnSelf from './return_self.ts';
+import prevent from './prevent.ts';
+import foeDiscard from './foe_discard.ts';
+import energyMove from './energy_move.ts';
 
 export const registry: Record<string, EffectDef> = Object.fromEntries([
   attachFromDiscard, benchSnipe, coinFlip, cureStatuses, damage, damagePerEnergy, discardEnergy, draw,
@@ -60,4 +63,5 @@ export const registry: Record<string, EffectDef> = Object.fromEntries([
   attackLock, pierce, drawUntil, damageIf, damageReduceNext, mill, returnSelf,
   prizeDamage, healEach, discardTools, energyGrab,
   benchAll, discardStadium, foeReset,
+  prevent, foeDiscard, energyMove,
 ].map((d) => [d.name, d as EffectDef]));

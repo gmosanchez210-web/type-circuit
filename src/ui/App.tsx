@@ -14,6 +14,7 @@ import { loadSave, SAVE_VERSION, writeSave, type Save } from './save.ts';
 import { GymScreen } from './world/GymScreen.tsx';
 import { Overworld } from './world/Overworld.tsx';
 import { PreDuel } from './world/PreDuel.tsx';
+import { RivalGate } from './world/RivalGate.tsx';
 import { Title } from './world/Title.tsx';
 
 function freshSave(): Save {
@@ -70,8 +71,9 @@ export function App() {
   const counter = useRef(0);
   const scale = useScale();
   useEffect(installKeyboard, []);
-  // One looping track for the whole app: the screen picks it, or silence.
-  useEffect(() => { music(trackFor(screen.name)); }, [screen.name]);
+  // One looping track for the whole app: the screen picks it, or silence. Rival duels take the shop loop.
+  const boss = screen.name === 'duel' && screen.deckId.startsWith('juno-');
+  useEffect(() => { music(trackFor(screen.name, boss)); }, [screen.name, boss]);
 
   const toast = useCallback<AppApi['toast']>((message, tone = 'info') => {
     const id = ++counter.current;
@@ -104,6 +106,7 @@ export function App() {
       case 'gym': return <GymScreen key={screen.gymId} gymId={screen.gymId} result={screen.result} />;
       case 'preduel': return <PreDuel gymId={screen.gymId} />;
       case 'duel': return <DuelScreen key={screen.seed} gymId={screen.gymId} deckId={screen.deckId} seed={screen.seed} />;
+      case 'rival': return <RivalGate />;
       case 'pack': return <PackScreen packs={screen.packs} shopId={screen.shopId} next={screen.next} />;
       case 'shop': return <ShopScreen shopId={screen.shopId} tab={screen.tab} focus={screen.focus} next={screen.next} />;
       case 'collection': return <CollectionScreen next={screen.next} />;

@@ -326,5 +326,29 @@
     "ops": [
       "foe_reset"
     ]
+  },
+  {
+    "id": "ward",
+    "name": "Ward",
+    "text": "Prevent all damage from Basic attackers for a turn.",
+    "ops": [
+      "prevent"
+    ]
+  },
+  {
+    "id": "pilfer",
+    "name": "Pilfer",
+    "text": "Throws a random card out of the opposing hand.",
+    "ops": [
+      "foe_discard"
+    ]
+  },
+  {
+    "id": "ferry",
+    "name": "Ferry",
+    "text": "Moves Energy to a benched ally.",
+    "ops": [
+      "energy_move"
+    ]
   }
 ]

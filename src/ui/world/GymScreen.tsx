@@ -3,6 +3,7 @@ import { useApp } from '../app-context.tsx';
 import { art, dialogue, game, gyms } from '../content.ts';
 import { sfx } from '../sfx.ts';
 import { Dialogue } from './Dialogue.tsx';
+import { MapFace } from './MapFace.tsx';
 import { TileMap, type Place } from './TileMap.tsx';
 
 /** Leaders who have already introduced themselves this session. */
@@ -56,8 +57,9 @@ export function GymScreen({ gymId, result }: { gymId: string; result?: 'first-wi
         onMenu={() => {}}
         onStep={(at) => { if (at.x === exit.x && at.y === exit.y) go({ name: 'overworld' }); }}
       >
-        <img src={art(gym.leader.sprite)} width={16} height={16} alt={gym.leader.name} style={{ left: leader.x * 16, top: leader.y * 16 }} />
-        {rivalHere && <img src={art(game.rival.sprite)} width={16} height={16} alt={game.rival.name} style={{ left: rival.x * 16, top: rival.y * 16 }} />}
+        {/* Map sprites are the VS portraits cropped to the head, so a face never changes between map and card. */}
+        <MapFace face={gym.leader.art} label={gym.leader.name} x={leader.x} y={leader.y} />
+        {rivalHere && <MapFace face={game.rival.art} label={game.rival.name} x={rival.x} y={rival.y} />}
       </TileMap>
       {talk && part && (
         <Dialogue key={`${talk.at}${part.lines[0]}`} lines={part.lines} speaker={part.by === 'rival' ? game.rival.name : script.speaker}

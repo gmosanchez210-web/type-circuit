@@ -1,11 +1,12 @@
 import { Fragment, useCallback, useState } from 'react';
 import { useApp } from '../app-context.tsx';
-import { art, game, gyms, overworld } from '../content.ts';
+import { art, game, gyms, overworld, shops } from '../content.ts';
 import { Menu, Panel, Text } from '../kit.tsx';
 import { useKeys } from '../input.ts';
 import { Money } from '../shop/parts.tsx';
 import { Dialogue } from './Dialogue.tsx';
 import { Seal, Tiers } from './Seal.tsx';
+import { MapFace } from './MapFace.tsx';
 import { TileMap, type Place } from './TileMap.tsx';
 
 /** Games already welcomed, by seed, so leaving and coming back does not repeat it. */
@@ -29,8 +30,10 @@ export function Overworld() {
   const isOpen = (x: number, y: number) => gymAt(x, y)?.requires.every((id) => save.badges.includes(id)) ?? false;
 
   const shopAt = (x: number, y: number) => overworld.shops.find((s) => s.x === x && s.y === y);
+  const doorOfRival = (x: number, y: number) => x === game.rival.door.x && y === game.rival.door.y;
 
   const look = (x: number, y: number) => {
+    if (doorOfRival(x, y)) return go({ name: 'rival' });
     const stall = shopAt(x, y);
     if (stall) return go({ name: 'shop', shopId: stall.shop, next: { name: 'overworld' } });
     const door = doorAt(x, y);
@@ -46,12 +49,13 @@ export function Overworld() {
         label={game.title} rows={overworld.rows} start={start} active={mode.is === 'walk'}
         solid={(x, y) => !!doorAt(x, y) && !isOpen(x, y)}
         onInteract={look}
-        onBump={(x, y) => { if (doorAt(x, y) || shopAt(x, y)) look(x, y); }}
+        onBump={(x, y) => { if (doorAt(x, y) || shopAt(x, y) || doorOfRival(x, y)) look(x, y); }}
         onMenu={() => setMode({ is: 'menu' })}
         onStep={(at) => {
           const gym = gymAt(at.x, at.y);
           // Remember the spot outside, so leaving the gym steps out of its door.
           update((s) => ({ ...s, pos: gym ? { x: at.x, y: at.y + 1, facing: 'down' } : at }));
+          if (doorOfRival(at.x, at.y)) return go({ name: 'rival' });
           if (gym) go({ name: 'gym', gymId: gym.id });
         }}
       >
@@ -68,6 +72,11 @@ export function Overworld() {
             </Fragment>
           );
         })}
+        {overworld.shops.map((s) => {
+          const keeper = shops.find((x) => x.id === s.shop)?.keeper;
+          return keeper ? <MapFace key={s.shop} face={keeper.art} label={keeper.name} x={s.x} y={s.y} size={10} /> : null;
+        })}
+        <MapFace face={game.rival.art} label={game.rival.name} x={game.rival.door.x} y={game.rival.door.y} />
       </TileMap>
       {mode.is === 'say' && <Dialogue lines={mode.lines} onDone={walk} />}
       {mode.is === 'menu' && (

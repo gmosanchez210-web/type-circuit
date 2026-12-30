@@ -3002,5 +3002,89 @@
         "count": 18
       }
     ]
+  },
+  {
+    "id": "isolde-c3",
+    "name": "Cold Ledger",
+    "tier": 0,
+    "difficulty": "hard",
+    "cards": [
+      {
+        "card": "cinderquill",
+        "count": 3
+      },
+      {
+        "card": "harbormoth",
+        "count": 3
+      },
+      {
+        "card": "slypin",
+        "count": 3
+      },
+      {
+        "card": "tideferry",
+        "count": 3
+      },
+      {
+        "card": "cinderlock",
+        "count": 2
+      },
+      {
+        "card": "sootveil",
+        "count": 2
+      },
+      {
+        "card": "crocklet",
+        "count": 2
+      },
+      {
+        "card": "wickit",
+        "count": 2
+      },
+      {
+        "card": "quartermaster-odile",
+        "count": 3
+      },
+      {
+        "card": "courier-tam",
+        "count": 2
+      },
+      {
+        "card": "seek-whistle",
+        "count": 3
+      },
+      {
+        "card": "field-poultice",
+        "count": 3
+      },
+      {
+        "card": "medic-bram",
+        "count": 2
+      },
+      {
+        "card": "iron-rations",
+        "count": 2
+      },
+      {
+        "card": "slag-yard",
+        "count": 2
+      },
+      {
+        "card": "kiln-energy",
+        "count": 9
+      },
+      {
+        "card": "tarn-energy",
+        "count": 7
+      },
+      {
+        "card": "loom-energy",
+        "count": 4
+      },
+      {
+        "card": "hollow-energy",
+        "count": 3
+      }
+    ]
   }
 ]

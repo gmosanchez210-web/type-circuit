@@ -12,6 +12,8 @@ export type Screen =
   | { name: 'gym'; gymId: string; result?: 'first-win' | 'win' | 'lose' }
   | { name: 'preduel'; gymId: string }
   | { name: 'duel'; gymId: string; deckId: string; seed: number }
+  /** The rival's own door on the overworld. */
+  | { name: 'rival' }
   /** Packs already paid for and added to the collection. */
   | { name: 'pack'; packs: OpenedPack[]; shopId: string; next: Screen }
   /** `focus` is a card to jump to, for example from the deck editor's Buy button. */

@@ -11,6 +11,10 @@ export type Modifier =
   | { stat: 'damageDealt'; amount: number; vs?: 'grand' }
   | { stat: 'damageTaken' | 'maxHp' | 'retreatCost'; amount: number }
   | { stat: 'noWeakness' | 'retreatLock' | 'benchImmune' }
+  /** No attack damage at all this turn. */
+  | { stat: 'shieldAll' }
+  /** No attack damage from Basic creatures this turn. */
+  | { stat: 'blockBasic' }
   | { stat: 'attackLock'; attack?: string }
   | { stat: 'prizeValue'; value?: number; delta?: number };
 
@@ -93,7 +97,7 @@ export interface GameState {
   phase: 'setup' | 'main' | 'over';
   players: [PlayerState, PlayerState];
   stadium: { inst: CardInst; owner: PlayerId } | null;
-  attack: { uid: number; damage: number; pierce?: boolean } | null;
+  attack: { uid: number; damage: number; pierce?: boolean | 'effects' | 'resist' | 'wr' } | null;
   queue: Frame[];
   prompt: Prompt | null;
   winner: PlayerId | 'draw' | null;

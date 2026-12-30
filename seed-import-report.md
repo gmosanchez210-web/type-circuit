@@ -2,8 +2,8 @@
 
 Every seed card, printed in the importer's input format, imported, and compared with its real effects. Regenerate with `npm run audit:seed`.
 
-- Cards: 186. Fully mapped: 149. At least one manual text: 37
-- Texts with effects: 203. Mapped: 166. Manual: 37. Wrong: 0
+- Cards: 190. Fully mapped: 158. At least one manual text: 32
+- Texts with effects: 207. Mapped: 175. Manual: 32. Wrong: 0
 
 These cards all play correctly in the game. "Manual" means the importer would not recognise the same wording on a real card.
 
@@ -12,18 +12,18 @@ These cards all play correctly in the game. "Manual" means the importer would no
 | Keyword | Ops | Texts | Manual | Importer |
 |---|---|---|---|---|
 | Grounds | `stadium`, `stadium_damage_mod` | 8 | 8 | **Manual** |
-| Reflex | `triggeredAbility` | 6 | 6 | **Manual** |
 | Bounty | `prizeValue`, `prize_take_extra` | 3 | 3 | **Manual** |
 | Unbound | `mega_end_turn` | 1 | 1 | **Manual** |
 | Rally | `hand_reset` | 1 | 1 | **Manual** |
 | Recycle | `recycle_item` | 1 | 1 | **Manual** |
+| Reflex | `triggeredAbility` | 6 | 3 | Partly manual |
 | Kit | `tool`, `tool_damage_bonus` | 6 | 3 | Partly manual |
 | Crowd | `damage_per_bench` | 2 | 1 | Partly manual |
 | Solo | `ace_spec` | 2 | 1 | Partly manual |
 | Aura | `passiveAbility`, `noWeakness` | 10 | 4 | Partly manual |
 | Salvage | `attachFromDiscard` | 8 | 3 | Partly manual |
-| Scout | `draw`, `searchDeck` | 29 | 10 | Partly manual |
 | (plain damage) | `damage` | 16 | 3 | Partly manual |
+| Scout | `draw`, `searchDeck` | 29 | 5 | Partly manual |
 | Routine | `oncePerTurnAbility` | 7 | 1 | Partly manual |
 | Brace | `shield` | 10 | 1 | Partly manual |
 | Afflict | `inflictStatus` | 21 | 1 | Partly manual |
@@ -39,7 +39,7 @@ These cards all play correctly in the game. "Manual" means the importer would no
 | Summons | `gust` | 9 | 0 | Maps |
 | Glazed | `tera_bench_immune` | 2 | 0 | Maps |
 | Seal Lock | `attack_lock` | 1 | 0 | Maps |
-| Flue Shot | `pierce` | 1 | 0 | Maps |
+| Flue Shot | `pierce` | 2 | 0 | Maps |
 | Top Up | `draw_until` | 1 | 0 | Maps |
 | Payoff | `damage_if` | 1 | 0 | Maps |
 | Dampen | `damage_reduce_next` | 1 | 0 | Maps |
@@ -52,12 +52,14 @@ These cards all play correctly in the game. "Manual" means the importer would no
 | Shower | `bench_all` | 1 | 0 | Maps |
 | Clear Weather | `discard_stadium` | 1 | 0 | Maps |
 | Reshuffle | `foe_reset` | 1 | 0 | Maps |
+| Ward | `prevent` | 1 | 0 | Maps |
+| Pilfer | `foe_discard` | 1 | 0 | Maps |
+| Ferry | `energy_move` | 1 | 0 | Maps |
 
 ## Every manual text
 
 | Card | Where | Ops | Text |
 |---|---|---|---|
-| Fogstag | ability: Clearing | `triggeredAbility`, `draw` | When you play this creature from your hand to evolve 1 of your creatures, draw 2 cards. |
 | Bogbastion | ability: Sucking Mud | `passiveAbility` | Your opponent's Active creature pays 1 more Energy to retreat. |
 | Gearling | attack: Claim Check | `prizeValue` | If your opponent's Active creature is Knocked Out this turn, take 1 more Prize card. |
 | Ash Scoop | item | `attachFromDiscard` | Attach a Basic Energy card from your discard pile to your Active creature. |
@@ -67,18 +69,14 @@ These cards all play correctly in the game. "Manual" means the importer would no
 | Saggerhorn | ability: Heat Soak | `triggeredAbility`, `damage` | When this creature is damaged by an attack, do 10 damage to the Attacking creature. |
 | Nettlemane | ability: Stinging Coat | `triggeredAbility`, `inflictStatus` | When this creature is damaged by an attack, your opponent's Active creature is now Poisoned. |
 | Masonjay | ability: Foreman | `passiveAbility` | The attacks of your Quarry creatures do 10 more damage to your opponent's Active creature (before applying Weakness and Resistance). |
-| Parcelot | attack: Drop Off | `searchDeck` | Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck. |
 | Foreman Greta | supporter | `attachFromDiscard`, `draw` | Attach a Basic Energy card from your discard pile to your Active creature. Draw 2 cards. |
 | Windbreak | stadium | `stadium` | All Orchard creatures get +20 HP. |
 | Cut Face | stadium | `stadium` | All Quarry creatures take 10 less damage from attacks (after applying Weakness and Resistance). |
-| Tailorhound | ability: Measure Twice | `triggeredAbility`, `draw` | When you play this creature from your hand to evolve 1 of your creatures, draw 2 cards. |
-| Toolbox Ticket | item | `searchDeck` | Search your deck for a Tool card, reveal it, and put it into your hand. Then, shuffle your deck. |
 | Sandbag Wall | item | `shield` | During your opponent's next turn, your Active creature takes 30 less damage from attacks (after applying Weakness and Resistance). |
 | Scout Petra | supporter | `searchDeck` | Search your deck for up to 2 Stage 1 creatures, reveal them, and put them into your hand. Then, shuffle your deck. |
 | Live Rail | stadium | `stadium` | The attacks of all Dynamo creatures do 10 more damage (before applying Weakness and Resistance). |
 | Quick Laces | tool | `tool` | The creature this card is attached to pays 2 less Energy to retreat. |
 | Carillion | ability: Overtone | `passiveAbility` | The attacks of your Belfry creatures do 10 more damage to your opponent's Active creature (before applying Weakness and Resistance). |
-| Campanarch | ability: Call to Order | `triggeredAbility`, `draw` | When you play this creature from your hand to evolve 1 of your creatures, draw 3 cards. |
 | Bellwether | ability: Steady Lead | `passiveAbility` | Your Belfry creatures get +10 HP. |
 | Nocturnarch | ability: Creeping Dark | `oncePerTurnAbility`, `damage` | Once during your turn, you may do 10 damage to your opponent's Active creature. |
 | Barrowight | ability: Ill Will | `triggeredAbility`, `damage` | When this creature is damaged by an attack, do 20 damage to the Attacking creature. |

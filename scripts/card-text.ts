@@ -30,6 +30,8 @@ export function cardText(chart: TypeChart) {
       case 'noWeakness': return `${cap(who)} ha${plural ? 've' : 's'} no Weakness.`;
       case 'retreatLock': return `${cap(who)} can't retreat.`;
       case 'attackLock': return `${cap(who)} can't ${m.attack ? `use ${m.attack}` : 'use attacks'}.`;
+      case 'shieldAll': return `${cap(who)} take${is} no damage from attacks this turn.`;
+      case 'blockBasic': return `${cap(who)} take${is} no damage from Basic creatures this turn.`;
       case 'prizeValue': return `${cap(who)} ${plural ? 'are' : 'is'} worth ${m.value ?? `${m.delta} more`} Prize cards.`;
     }
   }).join(' ');
@@ -92,7 +94,15 @@ export function cardText(chart: TypeChart) {
       case 'attack_lock': return e.target === 'defender'
         ? `During your opponent's next turn, the Defending creature can't ${e.attack ? `use ${e.attack}` : 'use attacks'}.`
         : `During your next turn, this creature can't ${e.attack ? `use ${e.attack}` : 'use attacks'}.`;
-      case 'pierce': return `This attack's damage isn't affected by Weakness, Resistance, or any other effects on ${FOE}.`;
+      case 'pierce': return (e.scope ?? 'all') === 'effects' ? `This attack's damage isn't affected by any effects on ${FOE}.`
+        : e.scope === 'resist' ? "This attack's damage isn't affected by Resistance."
+          : e.scope === 'wr' ? "This attack's damage isn't affected by Weakness or Resistance."
+            : `This attack's damage isn't affected by Weakness, Resistance, or any other effects on ${FOE}.`;
+      case 'prevent': return e.from === 'basic'
+        ? `During your opponent's next turn, prevent all damage done to ${self} by attacks from Basic creatures.`
+        : `During your opponent's next turn, prevent all damage done to ${self} by attacks.`;
+      case 'foe_discard': { const n = e.count ?? 1; return `Discard ${n === 1 ? 'a random card' : `${n} random cards`} from your opponent's hand.`; }
+      case 'energy_move': { const n = e.count ?? 1; return `Move ${n === 1 ? 'an Energy' : `${n} Energy`} from ${self} to 1 of your Benched creatures.`; }
       case 'draw_until': return `Draw until you have ${e.hand} cards in your hand.`;
       case 'damage_if': return `If ${(CONDITION[e.when as string])}, this attack does ${e.amount} more damage.`;
       case 'damage_reduce_next': return `During your opponent's next turn, attacks used by the Defending creature do ${e.amount} less damage.`;

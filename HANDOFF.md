@@ -225,3 +225,15 @@ Win rate of a normal-level AI playing the unmodified starter deck, 40 duels each
 - Tests: `scripts/import-tcg-art.test.ts` (matching rules, determinism, no reuse, crop stays on the scan and keeps 63:88, PNG round trip, and that the committed map + files + manifest agree for all 186).
 - To re-run: `npm run art:cards` (scans cache in the OS temp folder, so a second run is offline).
 
+
+## M15: pass 6 ops, rival's own door, map-face sprites, shop/rival music
+
+- Ops (pass 6): prevent (no attack damage next turn, or only from Basic attackers), foe_discard (random card out of the opposing hand), energy_move (move Energy to a benched ally); pierce grew a scope: all | effects | wr | resist. Registry is 52 ops; seed set is 190 cards (content/cards.m15.json: Cinderquill, Harbormoth, Slypin, Tideferry). Challenge deck isolde-c3 "Cold Ledger" (60 cards, hard) on Sluice Hall.
+- Importer pass 6: 15 wording rules added (three pierce scopes, prevent x2 and its coin-flip form, "you may draw until", random discard, move Energy, hand reset outside trainers, evolve-trigger draw x2, "once during your turn, you may use this Ability", "Before doing damage, discard all Tools", generic Item/Supporter/Tool/Stadium/Energy search). Mega Evolution ex cards now import with prizeValue 3 (two printed prize rules; the later wins), ex/MEGA/Tera subtype tags no longer block a card, the tool-attach line is boilerplate on creatures too, and "discard the top card" without a number maps to mill.
+- Live Mega Evolution measurement (1,311 cards, 9 sets, run on the build machine): 453 ready to play (was 394), 1,036 unmapped texts (was 1,310). Seed audit: 175 of 207 texts map, 32 manual, 0 wrong.
+- Rival's own door: game.json rival.door {x:14,y:18} on the harbour ring. Stepping on it, or pressing A facing it, opens src/ui/world/RivalGate.tsx. Her decks open at 3, 5 and 8 seals; each duel runs through the host hall so rewards and cleared tracking still work.
+- Map sprite pass: src/ui/world/MapFace.tsx draws a portrait cropped to the head as a pixel map sprite. Leaders and the rival in halls, the rival on her door, and a 10px keeper face in each shop window now match their portrait.
+- Music: public/audio/music-shop.mp3 (40s loop) plays in shops and in rival duels (music.ts trackFor(name, boss)); title and save stay silent.
+- First-hour check on real content (starter deck, AI both seats): starter beats marl-1 20/20, isolde-1 18/20, juno-1 19/20, juno-2 10/20, juno-3 10/20; three first clears = 900 coins = nine packs. isolde-c3 (hard) beat marl-2 8/12.
+- npm run check: 204 tests pass, lines 100%, functions 100%, content check passed, build passed.
+- TODO(M16): optional "you may" choice prompts; more live wordings (per-Pokemon energy attach, damage from last turn, "if this Pokemon would be knocked out" coin saves); rival's art on her own map tile instead of a face crop.

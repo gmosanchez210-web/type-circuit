@@ -243,5 +243,9 @@
   "art:card:grounds-sweep": "art/cards/grounds-sweep.png",
   "art:card:cold-audit": "art/cards/cold-audit.png",
   "art:card:cinderlock": "art/cards/cinderlock.png",
-  "art:card:sootveil": "art/cards/sootveil.png"
+  "art:card:sootveil": "art/cards/sootveil.png",
+  "art:card:cinderquill": "art/cards/cinderquill.png",
+  "art:card:harbormoth": "art/cards/harbormoth.png",
+  "art:card:slypin": "art/cards/slypin.png",
+  "art:card:tideferry": "art/cards/tideferry.png"
 }

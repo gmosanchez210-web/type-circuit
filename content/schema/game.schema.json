@@ -25,12 +25,57 @@
         "sprite": {
           "type": "string",
           "pattern": "^art:(card:[a-z0-9][a-z0-9_.-]*|pack:[a-z0-9][a-z0-9_.-]*|leader:\\d+|tile:\\d+|splash:title)$"
+        },
+        "door": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "decks": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "deck": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9_.-]*$"
+              },
+              "seals": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "deck",
+              "seals"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
         "name",
         "art",
-        "sprite"
+        "sprite",
+        "door",
+        "decks"
       ],
       "additionalProperties": false
     },

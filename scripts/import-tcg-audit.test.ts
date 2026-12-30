@@ -7,8 +7,8 @@ it('the importer never turns a seed text into different effects', () => {
   expect(findings.filter((f) => f.result === 'wrong')).toEqual([]);
   expect(findings.filter((f) => f.result === 'mapped').length).toBeGreaterThan(80);
 });
-it('the seed set is 186 cards and uses every op', () => {
-  expect(cards).toHaveLength(186);
+it('the seed set is 190 cards and uses every op', () => {
+  expect(cards).toHaveLength(190);
   const used = new Set(findings.flatMap((f) => f.ops));
   expect(Object.keys(registry).filter((op) => !used.has(op))).toEqual([]);
 });

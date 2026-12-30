@@ -3,6 +3,8 @@
 .wmap .land > img, .wmap .land > .at { position: absolute; }
 .wmap .walker { position: absolute; left: 0; top: 0; }
 .doorplate { display: flex; align-items: center; justify-content: center; width: 9px; height: 9px; background: var(--paper); box-shadow: 0 0 0 1px var(--ink); }
+/* Portrait cropped to the head, drawn tiny like a pixel sprite. */
+.facepix { background-size: 340%; background-position: 50% 12%; background-repeat: no-repeat; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--ink); border-radius: 1px; }
 
 .wtalk { position: absolute; inset: 0; z-index: 15; cursor: pointer; }
 .wtalk .box { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 44px; padding: 9px 9px 0; animation: settle var(--settle); }

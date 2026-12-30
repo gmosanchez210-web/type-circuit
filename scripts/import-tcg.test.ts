@@ -133,6 +133,18 @@ it('recognises each supported phrase, and output passes engine review', () => {
     ["This attack does 30 damage to each of your opponent's Benched Pokémon.", 'attack', 'bench_all'],
     ['Discard a Stadium in play.', 'trainer', 'discard_stadium'],
     ['Your opponent shuffles their hand into their deck and draws 4 cards.', 'trainer', 'foe_reset'],
+    ["This attack's damage isn't affected by any effects on your opponent's Active Pokémon.", 'attack', 'pierce'],
+    ["This attack's damage isn't affected by Resistance.", 'attack', 'pierce'],
+    ["This attack's damage isn't affected by Weakness or Resistance.", 'attack', 'pierce'],
+    ["During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon.", 'attack', 'prevent'],
+    ["Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.", 'attack', 'coinFlip'],
+    ['You may draw cards until you have 6 cards in your hand.', 'attack', 'draw_until'],
+    ["Discard a random card from your opponent's hand.", 'attack', 'foe_discard'],
+    ['Move an Energy from this Pokémon to 1 of your Benched Pokémon.', 'attack', 'energy_move'],
+    ['Shuffle your hand into your deck. Then, draw 6 cards.', 'trainer', 'hand_reset'],
+    ["Discard the top card of your opponent's deck.", 'attack', 'mill'],
+    ['When you play this Pokémon from your hand to evolve 1 of your Pokémon, draw 2 cards.', 'static', 'triggeredAbility'],
+    ['Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 2 cards.', 'static', 'triggeredAbility'],
   ];
   const { card } = one(mon());
   for (const [text, where, op] of cases) {

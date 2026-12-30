@@ -1,13 +1,15 @@
 import { soundOn } from './sfx.ts';
 
 /** Background music: one looping track for the whole app, chosen by the current screen. */
-export type Track = 'world' | 'duel';
-export type ScreenName = 'title' | 'overworld' | 'gym' | 'preduel' | 'duel' | 'pack' | 'shop' | 'collection' | 'deck' | 'save';
+export type Track = 'world' | 'duel' | 'shop';
+export type ScreenName = 'title' | 'overworld' | 'gym' | 'preduel' | 'duel' | 'rival' | 'pack' | 'shop' | 'collection' | 'deck' | 'save';
 
-/** Which track a screen asks for, or null for silence. */
-export function trackFor(name: ScreenName): Track | null {
+/** Which track a screen asks for, or null for silence. `boss` swaps a duel to the shop loop for the rival's decks. */
+export function trackFor(name: ScreenName, boss = false): Track | null {
   if (name === 'title' || name === 'save') return null;
-  return name === 'duel' ? 'duel' : 'world';
+  if (boss) return 'shop';
+  if (name === 'duel') return 'duel';
+  return name === 'shop' ? 'shop' : 'world';
 }
 
 let current: Track | null = null;
